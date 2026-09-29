@@ -11,6 +11,7 @@ Kaan'ın kişisel canlı çalışma paneli: bootcamp planı (54 takvim haftası:
   4. Teşhis için Kaan'dan `deploy\windows\doctor.ps1` çıktısını iste (panoya kopyalanır, şifreler maskeli). Tahminle yama yapma; rapordan kanıt göster.
   5. VDS'te elle çalışacak her komutu **kopyala-yapıştır PowerShell bloğu** olarak ver. PowerShell 5.1: `??`, `&&` yok; `$args` otomatik değişken; betikler UTF-8 BOM ile kaydedilir.
 - `.env` repo kökünde; `app/db.py` ve `worker/__init__.py` python-dotenv ile yükler. `.env` asla commit edilmez; Kaan'dan `.env` değerlerini **isteme**.
+- PostgreSQL VDS'te `C:\\pgdata16` klasöründe, servis adı `postgresql-x64-16` (Türkçe bölge ayarı yüzünden `initdb --locale=C` ile elle kuruldu; README-windows §2).
 - `/healthz` şifresizdir ve yalnızca sayı döner; oraya gizli bilgi ekleme.
 
 ## Kod haritası

@@ -11,22 +11,27 @@ winget --version        # yoksa: Microsoft Store'dan "App Installer" veya winget
 ```powershell
 winget install -e --id Python.Python.3.12
 winget install -e --id Git.Git
-winget install -e --id PostgreSQL.PostgreSQL.16     # kurulumda postgres süper kullanıcı şifresini NOT AL
+winget install -e --id PostgreSQL.PostgreSQL.16     # exit code 1 verebilir — normal, 2. adıma bak
 winget install -e --id NSSM.NSSM
 winget install -e --id CaddyServer.Caddy            # alan adın varsa (HTTPS için)
 ```
 Kurulumdan sonra PowerShell'i kapatıp yeniden aç (PATH güncellensin).
 
 ## 2. Veritabanı
+> **Bilinen sorun (Türkiye bölge ayarlı Windows):** `winget install PostgreSQL...` "Installation completed" der ama **exit code 1** ile biter. Nedeni: kurulum `initdb`'yi dil vermeden çalıştırır, Windows "Turkish_Türkiye.1252" döner, `initdb` `ü` yüzünden reddeder (`locale name ... contains non-ASCII characters`). Sonuç: program dosyaları var, **veritabanı klasörü ve servis yok**. Aşağıdaki adımlar bu durumu da düzeltir; winget "başarılı" dese bile aynen uygula.
+
+Program dosyaları kurulduktan sonra veritabanını ve servisi elle oluştur:
 ```powershell
-& "C:\Program Files\PostgreSQL\16\bin\psql.exe" -U postgres
+$pg   = "C:\Program Files\PostgreSQL\16"
+$data = "C:\pgdata16"
+& "$pg\bin\initdb.exe" -D $data -U postgres -A scram-sha-256 -E UTF8 --locale=C --pwprompt   # postgres şifresi (harf+rakam)
+icacls $data /grant "*S-1-5-20:(OI)(CI)F" /T | Out-Null                                          # Network Service'e izin
+& "$pg\bin\pg_ctl.exe" register -N postgresql-x64-16 -U "NT AUTHORITY\NetworkService" -D $data -S auto
+Start-Service postgresql-x64-16
+& "$pg\bin\psql.exe" -U postgres -h 127.0.0.1 -c "CREATE USER studyhub WITH PASSWORD 'STUDYHUB_SIFRESI';" -c "CREATE DATABASE studyhub OWNER studyhub;"
+& "$pg\bin\psql.exe" -U studyhub -h 127.0.0.1 -d studyhub -c "select current_user, version();"      # doğrulama
 ```
-psql içinde:
-```sql
-CREATE USER studyhub WITH PASSWORD 'guclu-bir-sifre';
-CREATE DATABASE studyhub OWNER studyhub;
-\q
-```
+Şifrelerde `@ : / #` kullanma (`.env`'deki bağlantı adresini bozar). `initdb` ile kurulan sunucu yalnızca `localhost`'u dinler — dışarıya kapalı, doğru olan bu.
 
 ## 3. Repo
 ```powershell
