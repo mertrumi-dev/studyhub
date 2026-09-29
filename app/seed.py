@@ -30,7 +30,8 @@ def seed():
         row = s.get(Week, w["n"])
         if not row:
             row = Week(n=w["n"]); s.add(row)
-            row.lab_week = (w["semester"] == "fall" and w["n"] % 2 == 1)
+            row.lab_week = bool(w.get("lab_default"))
+        row.kind = w.get("kind", "content")
         for k in ("title", "dates", "template", "month", "semester", "badge", "plain", "goal", "why", "topics", "resources", "practice", "counts", "assignment", "project", "uni", "gate"):
             setattr(row, k, w[k])
         row.start = date.fromisoformat(w["start"])
@@ -43,7 +44,8 @@ def seed():
             row_b.weekday = b["day"]; row_b.minutes = b["minutes"]; row_b.role = b.get("role", "")
             row_b.text = b["text"]; row_b.steps = b["steps"]; row_b.links = b["links"]; row_b.how = b["how"]; row_b.lab_note = b.get("lab_note")
 
-    for k, v in (("semester_start", uni["semester_start"]), ("lab_start", uni["lab_start"]), ("calendar", json.dumps(uni["calendar"])), ("glossary", json.dumps(uni["glossary"], ensure_ascii=False))):
+    for k, v in (("semester_start", uni["semester_start"]), ("lab_start", uni["lab_start"]), ("calendar", json.dumps(uni["calendar"])), ("glossary", json.dumps(uni["glossary"], ensure_ascii=False)),
+                 ("camps", json.dumps(uni.get("camps", []))), ("videos", json.dumps(uni.get("videos", {}), ensure_ascii=False)), ("video_map", json.dumps(uni.get("video_map", {}), ensure_ascii=False)), ("program_end", uni.get("program_end", ""))):
         st = s.get(Setting, k)
         if not st:
             s.add(Setting(key=k, value=v))

@@ -50,7 +50,8 @@ def create_app():
 
     def ser_item(i):
         return dict(id=i.id, course=i.course_code, cmid=i.cmid, modtype=i.modtype, name=i.name, url=i.url, file_name=i.file_name, file_url=i.file_url, mime=i.mime,
-                    section=i.section, first_seen=i.first_seen.isoformat() if i.first_seen else None, summary=i.summary, lecture_date=i.lecture_date.isoformat() if i.lecture_date else None, seen=bool(i.seen))
+                    section=i.section, first_seen=i.first_seen.isoformat() if i.first_seen else None, summary=i.summary, lecture_date=i.lecture_date.isoformat() if i.lecture_date else None, seen=bool(i.seen),
+                    explainer=bool(i.explainer_path), explainer_url=(f"/api/lms/{i.id}/explainer" if i.explainer_path else None))
 
     def day_payload(s, d):
         wd = d.weekday()
@@ -113,6 +114,8 @@ def create_app():
         return jsonify(dict(n=w.n, title=w.title, dates=w.dates, start=w.start.isoformat(), badge=w.badge, month=w.month, plain=w.plain, goal=w.goal, why=w.why,
                             topics=w.topics, resources=w.resources, practice=w.practice, counts=w.counts, assignment=w.assignment, project=w.project, uni=w.uni,
                             gate=[dict(idx=i, text=g, checked=bool(gates.get(i))) for i, g in enumerate(w.gate or [])], lab_week=bool(w.lab_week), review=review, days=days,
+                            kind=w.kind or "content", prev_n=(lambda p: p.n if p else None)(s.query(Week).filter(Week.start < w.start).order_by(Week.start.desc()).first()),
+                            next_n=(lambda p: p.n if p else None)(s.query(Week).filter(Week.start > w.start).order_by(Week.start.asc()).first()),
                             total=s.query(Week).count()))
 
     @app.post("/api/week/<int:n>/lab")
@@ -203,6 +206,16 @@ def create_app():
         q = s.query(LmsItem).order_by(LmsItem.first_seen.desc())
         if request.args.get("course"): q = q.filter_by(course_code=request.args["course"])
         return jsonify([ser_item(i) for i in q.limit(int(request.args.get("limit", 100))).all()])
+
+    @app.get("/api/lms/<int:iid>/explainer")
+    @auth_required
+    def api_lms_explainer(iid):
+        """Hoca materyalinden üretilen konu anlatımı (PDF; PDF üretilemediyse Markdown)."""
+        s = SessionLocal(); i = s.get(LmsItem, iid)
+        if not i or not i.explainer_path or not os.path.exists(i.explainer_path):
+            return jsonify({"error": "explainer yok"}), 404
+        from flask import send_file
+        return send_file(i.explainer_path, as_attachment=False, download_name=f"{i.course_code}_{(i.name or 'konu')[:40]}.{i.explainer_path.rsplit('.',1)[-1]}")
 
     @app.post("/api/lms/<int:iid>/seen")
     @auth_required

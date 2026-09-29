@@ -3,7 +3,7 @@ import os, sys, time, logging, re
 from datetime import datetime, date, timedelta
 from app.db import SessionLocal, init_db
 from app.models import Course, LmsItem, Assignment, Mail, Note, SyncLog, Block, Week, Setting
-from . import moodle, extract, summarize, outlook
+from . import moodle, extract, summarize, outlook, explain
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 log = logging.getLogger("worker")
@@ -138,6 +138,35 @@ def summarize_pending(s, limit=6):
     return n
 
 
+# ---------------- Konu anlatımı PDF'leri ----------------
+def explain_pending(s, limit=4):
+    """LMS'e yeni düşen her hoca dosyası için Türkçe konu anlatımı (Markdown + PDF). Metin yoksa slayt görselleri modele verilir."""
+    n = 0; m = None
+    q = s.query(LmsItem).filter(LmsItem.explainer_md == None, LmsItem.modtype == "resource").order_by(LmsItem.first_seen.desc()).limit(limit).all()
+    for it in q:
+        c = s.query(Course).filter_by(code=it.course_code).one_or_none()
+        fn = (it.file_name or "").lower()
+        data = None
+        if not (it.text and len(it.text.strip()) >= 200) and fn.endswith((".pptx", ".pdf")) and it.file_url:
+            try:
+                m = m or moodle.Moodle(); (m.login() if not getattr(m, "_logged", False) else None); m._logged = True
+                data = m.download(it.file_url, MAX_FILE)
+            except Exception as e:
+                log.warning("explain: dosya indirilemedi %s: %s", it.name, e)
+        try:
+            md = explain.explain(c.name if c else it.course_code, it.name, it.text, data=data, file_name=it.file_name or "")
+        except Exception as e:
+            log.warning("explain hatası %s: %s", it.name, e); break
+        if not md:
+            it.explainer_md = ""; s.commit(); continue
+        it.explainer_md = md
+        it.explainer_path = explain.save_pdf(it.cmid, md, f"{it.course_code} · {it.name}")
+        s.commit(); n += 1
+        _note(s, it.course_code, f"Konu anlatımı hazır: {it.course_code} — {it.name}", f"Hocanın dosyasından üretilen Türkçe konu anlatımı (PDF): /api/lms/{it.id}/explainer\n{it.url}", ref_type="lms_item", ref_id=it.id)
+        s.commit()
+    return n
+
+
 # ---------------- Outlook ----------------
 def sync_outlook(s):
     mails = outlook.fetch_recent(40)
@@ -166,7 +195,7 @@ def sync_outlook(s):
 
 def once():
     init_db(); s = SessionLocal()
-    for name, fn in (("lms", sync_lms), ("outlook", sync_outlook), ("summarize", summarize_pending)):
+    for name, fn in (("lms", sync_lms), ("outlook", sync_outlook), ("summarize", summarize_pending), ("explain", explain_pending)):
         try:
             r = fn(s); _log(s, name, True, f"{r} yeni")
             log.info("%s: %s", name, r)

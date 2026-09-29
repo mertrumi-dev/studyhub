@@ -43,7 +43,7 @@
         <span style="margin-left:auto"><button class="btn small" id="toWeek">Hafta görünümü</button></span>
       </div>
       <div class="weekstrip">${wk.days.map(x => `<button data-d="${x.date}" class="${x.date === state.date ? 'cur' : ''}">${DAYS[new Date(x.date + 'T00:00:00').getDay() === 0 ? 6 : new Date(x.date + 'T00:00:00').getDay() - 1]}<span class="d">${x.date.slice(8)}.${x.date.slice(5, 7)}</span></button>`).join('')}</div>
-      ${wk.plain ? `<div class="plain"><strong>Week ${wk.n} — ${esc(wk.title)}.</strong> ${esc(wk.plain)}</div>` : ''}
+      ${wk.plain ? `<div class="plain"><strong>${wk.kind === 'camp' ? 'KAMP' : 'Week ' + wk.n} — ${esc(wk.title)}.</strong> ${esc(wk.plain)}</div>` : ''}
       <h3>Üniversite dersleri</h3>
       ${d.classes.length ? d.classes.map(classCard.bind(null, d.date)).join('') : '<div class="muted">Bugün ders yok.</div>'}
       <h3>Çalışma blokları</h3>
@@ -63,6 +63,7 @@
         <div class="head"><span class="name">${esc(c.name)}</span><span class="mono">${c.start}–${c.end}</span><span class="room">${esc(c.room || 'sınıf belirsiz')}</span></div>
         ${c.topic ? `<div class="topic"><strong>Bu hafta (üni W${c.uni_week}):</strong> ${esc(c.topic)}</div>` : '<div class="topic muted">Syllabus\'ta bu hafta için konu yok.</div>'}
         ${latest ? `<div class="lms-mini"><span class="n">LMS'te son materyal:</span> <a href="${esc(latest.url)}" target="_blank" rel="noopener">${esc(latest.name)}</a>${latest.seen ? '' : '<span class="new">yeni</span>'}
+          ${latest.explainer_url ? ` · <a href="${esc(latest.explainer_url)}" target="_blank" rel="noopener"><strong>📄 Konu anlatımı (PDF)</strong></a>` : ''}
           ${latest.summary ? `<details><summary>Ne işleniyor (özet)</summary><div class="summ">${esc(latest.summary)}</div></details>` : '<span class="muted"> · özet yok (metin çıkarılamadı ya da henüz işlenmedi)</span>'}</div>` : ''}
         <div class="att">
           <button class="att-yes ${c.attended === true ? 'on' : ''}">Katıldım</button>
@@ -75,7 +76,7 @@
   function blockCard(b) {
     const cls = { bootcamp: 'bc', uni_study: 'us', review: 'rv', holiday: 'hol' }[b.kind] || '';
     const steps = (b.steps && b.steps.length > 1) ? `<ol class="steps">${b.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : `<div class="txt">${esc(b.text)}</div>`;
-    const links = (b.links && b.links.length) ? `<div class="links"><span class="k">Nereden açılır</span><ul>${b.links.map(l => `<li><a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>${l[2] ? ' — ' + esc(l[2]) : ''}</li>`).join('')}</ul></div>` : '';
+    const links = (b.links && b.links.length) ? `<div class="links"><span class="k">${b.kind === 'uni_study' ? 'İzlenecek videolar (Türkçe)' : 'Nereden açılır'}</span><ul>${b.links.map(l => `<li><a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>${l[2] ? ' — ' + esc(l[2]) : ''}</li>`).join('')}</ul></div>` : '';
     const how = (b.how && b.how.length) ? `<div class="how">${b.how.map(esc).join('<br>')}</div>` : '';
     const summ = b.summary ? `<details><summary>Derse girmeden önce oku (konu özeti)</summary><div class="summ">${esc(b.summary)}</div></details>` : '';
     const lab = b.lab_note ? `<div class="labnote">Lab haftasında: ${esc(b.lab_note)}</div>` : '';
@@ -112,7 +113,7 @@
     main.innerHTML = `
       <div class="day-nav">
         <button class="btn" id="wprev">‹</button><button class="btn" id="wnext">›</button>
-        <span class="title">Week ${wk.n} · ${esc(wk.dates)}</span><span class="muted">${esc(wk.badge)}</span>
+        <span class="title">${wk.kind === 'camp' ? 'KAMP (bootcamp durdu)' : 'Week ' + wk.n} · ${esc(wk.dates)}</span><span class="muted">${esc(wk.badge)}</span>
         <span style="margin-left:auto"><button class="btn small" id="toDay">Gün görünümü</button></span>
       </div>
       <div class="row"><label class="toggle"><input type="checkbox" id="labsw" ${wk.lab_week ? 'checked' : ''}> Lab haftası (Pzt Fizik I Lab, Per Fizik II Lab)</label><span class="progress" id="wprog"></span></div>
@@ -126,7 +127,7 @@
         <h3>Üniversite ile bağ</h3><p>${esc(wk.uni)}</p></div>
       ${wk.days.map(d => `<h2>${esc(fmtDate(d.date))}</h2>${d.classes.map(classCard.bind(null, d.date)).join('')}${d.blocks.map(blockCard).join('')}`).join('')}
       <div class="card gate"><h3>Mastery Gate — bir sonraki haftaya geçmeden</h3>${wk.gate.map(g => `<label><input type="checkbox" data-gate="${g.idx}" ${g.checked ? 'checked' : ''}><span>${esc(g.text)}</span></label>`).join('')}</div>
-      <div class="card form" id="review"><h3>Weekly Review — Week ${wk.n}</h3>
+      <div class="card form" id="review"><h3>Weekly Review — ${wk.kind === 'camp' ? 'Kamp haftası' : 'Week ' + wk.n}</h3>
         <div class="grid"><label>Gerçek deep-work saati<input data-rv="hours" type="number" step="0.5" value="${esc(rv.hours || '')}"></label><label>Çözülen problem/egzersiz<input data-rv="problems" type="number" value="${esc(rv.problems || '')}"></label>
         <label>Mastery Gate geçiyor mu?<select data-rv="gate"><option value="">—</option>${['Evet', 'Kısmen', 'Hayır'].map(v => `<option ${rv.gate === v ? 'selected' : ''}>${v}</option>`).join('')}</select></label></div>
         <label>En zorlandığım 3 konu<textarea data-rv="hard" rows="2">${esc(rv.hard || '')}</textarea></label>
@@ -134,8 +135,8 @@
         <label>Sürekli yaptığım hatalar<textarea data-rv="errors" rows="2">${esc(rv.errors || '')}</textarea></label>
         <div class="grid">${scoreSel('concept', 'Concept understanding')}${scoreSel('coding', 'Coding independently')}${scoreSel('debugging', 'Debugging')}${scoreSel('problem', 'Problem solving')}${scoreSel('consistency', 'Consistency')}</div>
         <div class="row" style="margin-top:8px"><button class="btn primary" id="rvsave">Kaydet</button><span class="muted" id="rvmsg"></span></div></div>`;
-    $('#wprev').onclick = () => { state.weekN = Math.max(1, wk.n - 1); render(); };
-    $('#wnext').onclick = () => { state.weekN = Math.min(wk.total, wk.n + 1); render(); };
+    $('#wprev').onclick = () => { if (wk.prev_n) { state.weekN = wk.prev_n; render(); } };
+    $('#wnext').onclick = () => { if (wk.next_n) { state.weekN = wk.next_n; render(); } };
     $('#toDay').onclick = () => { state.mode = 'day'; state.date = wk.start; render(); };
     $('#labsw').onchange = async (e) => { await api('/api/week/' + wk.n + '/lab', { lab_week: e.target.checked }); render(); };
     main.querySelectorAll('[data-gate]').forEach(c => c.onchange = () => api('/api/gate', { week_n: wk.n, idx: +c.dataset.gate, checked: c.checked }));
@@ -178,6 +179,7 @@
         <div class="muted">${esc(m.sender)}</div><div style="margin-top:4px">${esc(m.summary || m.preview || '')}</div>${m.action ? `<div><strong>Yapılacak:</strong> ${esc(m.action)}${m.action_due ? ' — ' + m.action_due.slice(0, 10) : ''}</div>` : ''}</div>`).join('') || '<div class="muted">Mail senkronu henüz yok (Outlook bağlantısı için README).</div>'}
       <h2>LMS'e son eklenenler</h2>
       ${lms.map(i => `<div class="card" data-lms="${i.id}"><div class="row"><strong>${esc(i.course)}</strong><span class="mono">${esc(i.modtype)}</span><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>${i.seen ? '' : '<span class="new" style="background:var(--bad);color:#fff;padding:0 6px;border-radius:999px;font-size:.7rem">yeni</span><button class="btn small l-seen" style="margin-left:auto">Gördüm</button>'}<span class="muted mono">${i.first_seen ? new Date(i.first_seen + 'Z').toLocaleString('tr-TR') : ''}</span></div>
+        ${i.explainer_url ? `<div><a href="${esc(i.explainer_url)}" target="_blank" rel="noopener"><strong>📄 Konu anlatımı (PDF)</strong></a> <span class="muted">— hocanın dosyasından üretildi</span></div>` : ''}
         ${i.summary ? `<details><summary>Özet</summary><div class="summ">${esc(i.summary)}</div></details>` : ''}</div>`).join('') || '<div class="muted">LMS senkronu henüz çalışmadı.</div>'}`;
     $('#n-add').onclick = async () => { await api('/api/notes', { title: $('#n-title').value || 'Not', body: $('#n-body').value, course: $('#n-course').value || null }); render(); };
     main.querySelectorAll('[data-note]').forEach(el => { $('.n-pin', el).onclick = async () => { await api('/api/notes/' + el.dataset.note, { pinned: !$('.n-pin', el).textContent.includes('✓') }); render(); }; $('.n-del', el).onclick = async () => { await api('/api/notes/' + el.dataset.note, { delete: true }); render(); }; });

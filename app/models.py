@@ -63,6 +63,7 @@ class Week(Base):
     uni = Column(Text)
     gate = Column(JSON)
     lab_week = Column(Boolean, default=False)
+    kind = Column(String(10), default="content")               # content | camp (vize/final kampı: bootcamp durur)
 
 
 class Block(Base):
@@ -128,6 +129,8 @@ class LmsItem(Base):
     summary = Column(Text)                                     # modelin özeti
     lecture_date = Column(Date)                                # hangi derse ait (tahmin)
     seen = Column(Boolean, default=False)                      # kullanıcı gördü
+    explainer_md = Column(Text)                                # modelin ürettiği konu anlatımı (Markdown); "" = üretilemedi
+    explainer_path = Column(String(400))                       # PDF dosya yolu (EXPLAINER_DIR altında)
 
 
 class Assignment(Base):

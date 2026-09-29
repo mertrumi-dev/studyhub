@@ -48,3 +48,15 @@ python -m app.seed && flask --app wsgi run --debug     # http://127.0.0.1:5000
 python -m worker.run once                              # LMS/Outlook denemesi (.env'i export et)
 ```
 Kurallar: model çağrıları yalnızca okul materyali ve mail için; bootcamp problemlerine çözüm üretmez (`worker/summarize.py`). Plan metinleri `data/weeks.json`'dan gelir; elle düzenleme yerine üretim scriptiyle yenile.
+
+## Kamp haftaları ve Türkçe video linkleri (Eylül 2026 güncellemesi)
+- Vize/finalden 2 hafta önce başlayan **kamp haftaları** (bootcamp durur) `data/weeks.json` içinde `kind: "camp"` (n = 100 + takvim haftası) olarak gelir; Haftalık program sekmesi tarihe göre doğru haftayı gösterir, ileri/geri okları takvim sırasını izler.
+- Her üniversite çalışma bloğunda (`kind: uni_study`) o haftanın konusuna ait Türkçe videolar `links` alanındadır (BUders, Rehber Mühendis, Akkaya, Demirtaş). Kaynak listesi ve hafta→video eşlemesi `data/university.json` → `videos`, `video_map`.
+- Plan verisi bootcamp reposundaki `export.py` ile üretilir; yeniden üretince `python -m app.seed` (kullanıcı verisi korunur).
+
+## Konu anlatımı PDF'leri (hoca dosyalarından)
+Worker her turda LMS'e yeni düşen `resource` dosyaları için (`worker/explain.py`):
+1. `extract.py` metni çıkarır; metin yoksa (resim-tabanlı slaytlar, ör. CS 1001) pptx/pdf içindeki slayt görsellerini modele **görsel** olarak verir (`EXPLAIN_MAX_IMAGES`, varsayılan 24).
+2. Model Türkçe **konu anlatımı** üretir (Markdown; sabit 8 başlık: ne anlatıyor, ön bilgi, kavramlar, formüller, çözümlü örnekler, sık hatalar, sınav soru tipleri, kendini test et).
+3. `fpdf2` ile PDF'e çevrilir (`EXPLAINER_DIR`, Docker'da paylaşılan `workerdata` volume'unda `/data/explainers/<cmid>.pdf`); ders kartında ve LMS sekmesinde **📄 Konu anlatımı (PDF)** linki çıkar; Önemli notlar'a sistem notu düşer.
+Model çağrısı yalnızca üniversite materyali içindir; bootcamp görevleri için hiçbir zaman çözüm üretilmez.

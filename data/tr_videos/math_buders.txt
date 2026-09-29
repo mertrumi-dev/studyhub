@@ -1,0 +1,123 @@
+# BUders Calculus-1 (Analiz-1) — playlist PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C — 122 video (index|title|videoId)
+1|Calculus Dersinde Lise Yıllarından Bilinmesi Gereken Konular|jDZAAWzEH4k
+2|Parçalı Fonksiyonların Grafiğini Çizme|aJqqnng3gE4
+3|Parçalı Fonksiyon Grafiği Çizme Örnek Soru-1|tcF61ho_E78
+4|Calculus Dersinde Bilinmesi Gereken Trigonometrik Bağıntılar|btftwzl1tnI
+5|Fonksiyonlarda Tanım Kümesi Bulma (Domain)|0sP8iFGWR0Q
+6|Fonksiyonlarda Görüntü Kümesi Bulma (Range)|1WhbC3aOMTw
+7|Limit Nedir?|x5gre8Pf-ZY
+8|Bir Noktada Limit Olma Şartı|dsr-1Z268fA
+9|Parçalı Fonksiyonlarda Limit|XYrnu3mAjfk
+10|Mutlak Değerli Fonksiyonlarda Limit|043GuX5bu_U
+11|Tanımsızlık Noktalarında Limit|aGHnZW2rePU
+12|Çarpanlara Ayırma Yardımıyla Çözülebilen Belirsizlikler|v_vYqDchk7M
+13|Eşlenik Çarpımı Yardımıyla Çözülebilen Belirsizlikler|FL0tjCiO3nA
+14|Trigonometrik Kurallar Yardımıyla Çözülebilen Belirsizlikler|dPL3nBb7EPI
+15|Sıkıştırma Teoremi (Squeeze Theorem)|3tvtw-6lFAo
+16|Sonsuza Giden Limitler Neyi Hesaplar?|93kbvifoNrU
+17|Sonsuza Giden Limit Kuralları (Limit at Infinity)|L_g1oV4WN7Y
+18|Kök ve Mutlak Değer İçeren Sonsuza Giden Limitler|4cUT3XTdLqU
+19|Limit Çözümlü Örnek Sorular-1|5uFZVjueVV8
+20|Süreklilik Nedir? (Continuity)|HsQV6bqmetU
+21|Bir Noktada Süreklilik Olma Şartı|IHSln7HviBI
+22|Süreklilik Çözümlü Örnek Sorular|H_HyZYv59OA
+23|Süreksizlik Çeşitleri|-mfYnyp5j2A
+24|Ara Değer Teoremi (Intermediate Value Theorem)|JQyGeTrkWps
+25|Ara Değer Teoremi ile Kök Olduğunu İspatlama|psCjvV4Yi64
+26|Ara Değer Teoremi ile İki Fonksiyonun Kesiştiğini İspatlama|sqNbyyCyTUA
+27|Bir Aralıkta Tek Kök Olduğunu İspatlama|GZjRRTyprlw
+28|Bir Noktada Türevin Var Olma Şartları|3fEn64MDM1c
+29|Türevin Tanım Kuralları|Qa8A0qjh27Y
+30|Türev Kuralları (53 dk)|9xzVkoNEfiw
+31|Çarpımın ve Bölümün Türevi|A2HKauJpFkU
+32|Mutlak Değerli Fonksiyonun Türevi|AF-qZ82eisk
+33|Parametrik Fonksiyonun Türevi|F9a4hh98kJk
+34|Zincir Kuralı (Chain Rule)|bc3SIRH51rs
+35|Bileşke Fonksiyonun Türevi|CyZRb5DRUuo
+36|Ters Fonksiyonun Türevi|Kwy_YRONHso
+37|Logaritma Yardımıyla Türev Alma|OnUNEPO7oao
+38|Kapalı Fonksiyonun Türevi (Implicit Differentiation)|CREPsKSV5QE
+39|Ortalama Değer Teoremi (Mean Value Theorem)|5LkxLs8MiMs
+40|Rolle Teoremi|RwQAWifpimA
+41|Teğetin Eğimi ve Denklemi (Tangent Line)|YxPUaharl5M
+42|Normalin Eğimi ve Denklemi|er4sWjNr340
+43|Belirsizlik Çeşitleri ve L'Hospital Kuralı|h1iQlw0OOjc
+44|0/0 Belirsizliği L'Hospital|0sQ8fnYR2UY
+45|∞/∞ Belirsizliği L'Hospital|lvr7OUbLWQs
+46|∞-∞ Belirsizliği L'Hospital|QQB7VaIgPM0
+47|0·∞ Belirsizliği L'Hospital|4T4n0vQR9rQ
+48|1^∞, 0^0, ∞^0 Belirsizlikleri L'Hospital|TqIxWhzbZ8c
+49|1. ve 2. Türevin Yorumu Neyi Amaçlar?|TeRoIhEx4s0
+50|1. Türevin Yorumu|JgpN-A2LFsw
+51|Daima Artan ve Daima Azalan Fonksiyonlar|9XHBpauMCrM
+52|Yerel ile Mutlak Maksimum/Minimum Farkı|ukH48VtJ9og
+53|Aralıkta Mutlak Maks/Min Bulma|Sjh9mPrO9ok
+54|2. Türev Testi (Second Derivative Test)|sJLPmw5bjfg
+55|2. Türevin Yorumu|hUXibtM7T1A
+56|Optimizasyon Problemleri|q7JTh2eOYlo
+57|Optimizasyon Örneği-1|3ItuAbdU--4
+58|Optimizasyon Örneği-2|q9a-_a5SfFM
+59|Asimptot Nedir ve Çeşitleri|OfdZ-eGkY6I
+60|Düşey Asimptot|RDFliZG-zbY
+61|Yatay Asimptot|bSdAts-vr9E
+62|Eğik ve Eğri Asimptot|POxzQiTaUGA
+63|Türev Kullanarak Fonksiyon Grafiği Çizme (Curve Sketching, 44 dk)|KVvx5ufL7m8
+64|Curve Sketching Örneği-1|OKopyuV8UKg
+65|Curve Sketching Örneği-2|bUmV2ltrJFo
+66|Curve Sketching Örneği-3|p874gqpZefc
+67|İntegral Temel Bilgiler|IiFc9w127Kw
+68|İntegral Alma Kuralları (49 dk)|y-vBcb6k_vk
+69|İntegral Alma Yöntemleri|txkRgRRWKFE
+70|Değişken Değiştirme Yöntemi (u Substitution)|vSXy0RvJh0g
+71|Kısmi İntegral Yöntemi (Integration by Parts)|1gQpfwapdA8
+72|Polinom Bölmesi Yardımıyla İntegral|5J3f_08mbOE
+73|Basit Kesirlere Ayırma ile İntegral (Partial Fractions)|jMapEaADrXQ
+74|Trigonometrik Dönüşüm ile İntegral (1)|SlGBLYpyVno
+75|Trigonometrik Dönüşüm ile İntegral (2)|heAb_UOiN9g
+76|Trigonometrik Dönüşüm ile İntegral (3)|kPC6fqA31eA
+77|Trigonometrik Dönüşüm ile İntegral (4)|R2Cx8ovJwJw
+78|Trigonometrik Dönüşüm ile İntegral (5)|F04ujRWIHyw
+79|Trigonometrik Dönüşüm ile İntegral (6)|N2Bz6DiE9uA
+80|Ters Trigonometrik Dönüşüm ile İntegral|3SqzFdNFX7o
+81|İntegral Örnek Sorular ve Çözümleri-1|RBIEtJZX970
+82|İntegral Örnek Sorular ve Çözümleri-2|KR4inyu5mp0
+83|Değişken Değiştirme Ardından Kısmi İntegral|RpkURJPlVys
+84|Değişken Değiştirme Ardından Basit Kesirler|iA7kYzY-M5o
+85|Özel İntegral Soruları-1|MnbrJtkT7nQ
+86|Özel İntegral Soruları-2 (sec^3)|FOa5HiYckSM
+87|Özel İntegral Soruları-3|UKszfZIG_NU
+88|Belirli İntegral (Definite Integral)|FhKnxSdSUko
+89|Belirli İntegral Özellikleri|xQNMfOPbClY
+90|Mutlak Değerli Belirli İntegraller|bIrEA1uIBRw
+91|Parçalı Fonksiyon İçeren Belirli İntegraller|_DZtw_7B8QI
+92|Belirli İntegralin Türevi (Fundamental Theorem of Calculus)|e_-ww29CRuc
+93|Çember Yardımıyla Belirli İntegral|tq6-kbOdXpM
+94|Hiperbolik Fonksiyonlar|iHfWQ49MQis
+95|Hiperbolik Fonksiyonların Türevi|sTA74R3Tzw4
+96|Hiperbolik Fonksiyonların İntegrali|qrWf6eHvebw
+97|İntegralde Alan Çeşitleri|TPj9armytgI
+98|Alan Hesaplamada Çizimi Bilinmesi Gereken Fonksiyonlar|Fy4-QRwMn2g
+99|x-ekseni ile Grafik Arasında Kalan Alan|bDa3ELie0LE
+100|y-ekseni ile Grafik Arasında Kalan Alan|nf3FL2j-tRs
+101|İki Grafik Arasında Kalan Alan|grXKTgICcn4
+102|İntegralde Alan Örnek Sorular|nezL-q_uwy0
+103|Genelleştirilmiş İntegral Nedir? (Improper Integral)|B5HtvsHYYBk
+104|Sınırlarında Sonsuz İçeren Genelleştirilmiş İntegraller|8c5oRJQ8eoM
+105|Sınırlarında Tanımsızlık İçeren Genelleştirilmiş İntegraller|WYT1-Ixydr4
+106|Genelleştirilmiş İntegral Örnekleri|yQESHBfIgz8
+107|İntegralde Hacim Hesaplama Çeşitleri|BTr8DYO0Kz0
+108|Disk/Washer ile Hacim (x-ekseni)|Zter8dFE3hY
+109|Disk/Washer ile Hacim (y-ekseni)|p_39zZkbOHw
+110|Disk ile Hacim (Yatay Doğru)|JdT7kYMk4s4
+111|Disk ile Hacim (Düşey Doğru)|Wymq8Zp7fiM
+112|Washer ile Hacim (Yatay Doğru)|rgZGg9lRn7w
+113|Washer ile Hacim (Düşey Doğru)|wq6zJZ61u1g
+114|Shell Metodu (y ekseni)|I7PVgFLsKeg
+115|Shell Metodu (x ekseni)|Dp9TcdSu6fQ
+116|Hacim Örnek Soru-1|U9-rtJ227UY
+117|Hacim Örnek Soru-2|Y2kc6x5aEws
+118|Hacim Örnek Soru-3|SkohVjBzblQ
+119|Hacim Örnek Soru-4|kuxcDCktrN8
+120|Yay Uzunluğu (Arc Length)|pw8bRvZ6_Mc
+121|Parametrik Eğrilerde Yay Uzunluğu|AeI4Cu_n6hI
+122|İntegral ile Ortalama Değer|Nbgz1o7VhFA
