@@ -1,0 +1,191 @@
+"""SQLAlchemy modelleri. Tek kullanıcı (Kaan) — kullanıcı tablosu yok."""
+from datetime import datetime, date
+from sqlalchemy import (Column, Integer, String, Text, Boolean, Date, DateTime, ForeignKey, JSON, UniqueConstraint)
+from sqlalchemy.orm import declarative_base, relationship
+
+Base = declarative_base()
+
+
+class Course(Base):
+    __tablename__ = "courses"
+    id = Column(Integer, primary_key=True)
+    code = Column(String(16), unique=True, nullable=False)     # CS1001
+    name = Column(String(200), nullable=False)
+    lms_id = Column(Integer)                                   # Moodle course id
+    instructor = Column(String(120))
+    grading = Column(String(200))
+    syllabus = Column(JSON)                                    # {uni_week: topic}
+
+
+class ClassSlot(Base):
+    """Haftalık ders programındaki sabit bir slot (her hafta tekrar eder)."""
+    __tablename__ = "class_slots"
+    id = Column(Integer, primary_key=True)
+    course_code = Column(String(16), ForeignKey("courses.code"), nullable=False)
+    weekday = Column(Integer, nullable=False)                  # 0=Pazartesi
+    start = Column(String(5), nullable=False)
+    end = Column(String(5), nullable=False)
+    room = Column(String(120))
+    biweekly = Column(Boolean, default=False)                  # lab
+    active = Column(Boolean, default=True)
+
+
+class Attendance(Base):
+    """Belirli bir tarihte bir slota katıldım mı + o güne ait not."""
+    __tablename__ = "attendance"
+    id = Column(Integer, primary_key=True)
+    slot_id = Column(Integer, ForeignKey("class_slots.id"), nullable=False)
+    on_date = Column(Date, nullable=False)
+    attended = Column(Boolean)
+    note = Column(Text)
+    __table_args__ = (UniqueConstraint("slot_id", "on_date"),)
+
+
+class Week(Base):
+    __tablename__ = "weeks"
+    n = Column(Integer, primary_key=True)
+    title = Column(String(300))
+    dates = Column(String(80))
+    start = Column(Date)
+    template = Column(String(30))
+    month = Column(Integer)
+    semester = Column(String(10))
+    badge = Column(String(200))
+    plain = Column(Text)
+    goal = Column(Text)
+    why = Column(Text)
+    topics = Column(JSON)
+    resources = Column(JSON)
+    practice = Column(JSON)
+    counts = Column(JSON)
+    assignment = Column(Text)
+    project = Column(Text)
+    uni = Column(Text)
+    gate = Column(JSON)
+    lab_week = Column(Boolean, default=False)
+
+
+class Block(Base):
+    """Bir günün tek bloğu (bootcamp / üniversite çalışması / review / tatil)."""
+    __tablename__ = "blocks"
+    id = Column(Integer, primary_key=True)
+    week_n = Column(Integer, ForeignKey("weeks.n"), nullable=False)
+    on_date = Column(Date, nullable=False)
+    weekday = Column(Integer)
+    kind = Column(String(16))                                  # bootcamp | uni_study | review | holiday
+    time = Column(String(16))
+    minutes = Column(Integer)
+    role = Column(String(16))
+    text = Column(Text)
+    steps = Column(JSON)
+    links = Column(JSON)
+    how = Column(JSON)
+    lab_note = Column(Text)
+    summary = Column(Text)                                     # modelin ürettiği konu özeti (bootcamp dersleri için)
+    done = Column(Boolean, default=False)
+    done_at = Column(DateTime)
+    note = Column(Text)
+
+
+class GateCheck(Base):
+    __tablename__ = "gate_checks"
+    id = Column(Integer, primary_key=True)
+    week_n = Column(Integer, ForeignKey("weeks.n"))
+    idx = Column(Integer)
+    checked = Column(Boolean, default=False)
+    __table_args__ = (UniqueConstraint("week_n", "idx"),)
+
+
+class Review(Base):
+    __tablename__ = "reviews"
+    week_n = Column(Integer, ForeignKey("weeks.n"), primary_key=True)
+    hours = Column(String(10))
+    problems = Column(String(10))
+    hard = Column(Text)
+    cannot = Column(Text)
+    errors = Column(Text)
+    gate = Column(String(10))
+    scores = Column(JSON)                                      # {concept:1..5, coding:.., debugging:.., problem:.., consistency:..}
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
+class LmsItem(Base):
+    """LMS'te bir kursa eklenmiş her şey (kaynak, ödev, forum, quiz...)."""
+    __tablename__ = "lms_items"
+    id = Column(Integer, primary_key=True)
+    course_code = Column(String(16), ForeignKey("courses.code"))
+    cmid = Column(Integer, unique=True)                        # Moodle course-module id
+    modtype = Column(String(30))                               # resource, assign, quiz, forum, url, page, folder
+    name = Column(String(300))
+    url = Column(String(500))
+    file_name = Column(String(300))
+    file_url = Column(String(600))
+    mime = Column(String(120))
+    size = Column(Integer)
+    section = Column(String(120))
+    first_seen = Column(DateTime, default=datetime.utcnow)
+    text = Column(Text)                                        # çıkarılmış metin (özet için)
+    summary = Column(Text)                                     # modelin özeti
+    lecture_date = Column(Date)                                # hangi derse ait (tahmin)
+    seen = Column(Boolean, default=False)                      # kullanıcı gördü
+
+
+class Assignment(Base):
+    """Ödev/quiz/sınav teslim tarihleri (LMS takvim + assign modülleri + mailden çıkarılanlar)."""
+    __tablename__ = "assignments"
+    id = Column(Integer, primary_key=True)
+    course_code = Column(String(16), ForeignKey("courses.code"))
+    source = Column(String(20))                                # lms_calendar | lms_assign | mail | manual
+    source_key = Column(String(300), unique=True)
+    title = Column(String(300))
+    due = Column(DateTime)
+    url = Column(String(500))
+    description = Column(Text)
+    status = Column(String(16), default="open")                # open | done | ignored
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+
+class Mail(Base):
+    __tablename__ = "mails"
+    id = Column(Integer, primary_key=True)
+    graph_id = Column(String(300), unique=True)
+    received = Column(DateTime)
+    sender = Column(String(300))
+    subject = Column(String(500))
+    preview = Column(Text)
+    body_text = Column(Text)
+    importance = Column(String(10))                            # modelin kararı: high | normal | low
+    category = Column(String(30))                              # exam | assignment | schedule | admin | other
+    summary = Column(Text)
+    action = Column(Text)                                      # "yapılacak" varsa
+    action_due = Column(DateTime)
+    read = Column(Boolean, default=False)
+
+
+class Note(Base):
+    """Önemli notlar sekmesi: sistemin ürettiği + kullanıcının yazdığı."""
+    __tablename__ = "notes"
+    id = Column(Integer, primary_key=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    kind = Column(String(20))                                  # system | user
+    course_code = Column(String(16))
+    title = Column(String(300))
+    body = Column(Text)
+    pinned = Column(Boolean, default=False)
+    ref_type = Column(String(20))                              # lms_item | mail | block
+    ref_id = Column(Integer)
+
+
+class Setting(Base):
+    __tablename__ = "settings"
+    key = Column(String(60), primary_key=True)
+    value = Column(Text)
+
+
+class SyncLog(Base):
+    __tablename__ = "sync_log"
+    id = Column(Integer, primary_key=True)
+    at = Column(DateTime, default=datetime.utcnow)
+    source = Column(String(20))
+    ok = Column(Boolean)
+    message = Column(Text)

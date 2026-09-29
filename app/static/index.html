@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>studyhub</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">studyhub</div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="program" class="active">Program</button>
+    <button data-tab="assignments">Ödevler <span class="pill" id="pill-assign"></span></button>
+    <button data-tab="notes">Önemli Notlar <span class="pill" id="pill-notes"></span></button>
+    <button data-tab="reviews">Reviewler</button>
+  </nav>
+  <div class="sync" id="sync"></div>
+</header>
+<div class="banner" id="banner" hidden></div>
+<main id="main"></main>
+<script src="/static/app.js"></script>
+</body>
+</html>

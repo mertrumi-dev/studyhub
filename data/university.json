@@ -1,0 +1,445 @@
+{
+ "schedule": [
+  {
+   "code": "PHYL1001",
+   "name": "Fizik I Laboratuvarı",
+   "day": 0,
+   "start": "09:00",
+   "end": "12:00",
+   "room": "AG-14/15/16 Fizik Lab",
+   "biweekly": true
+  },
+  {
+   "code": "CS1011",
+   "name": "Bilgisayar Mühendisliğine Giriş ve Etik",
+   "day": 0,
+   "start": "12:00",
+   "end": "14:00",
+   "room": "A1-76 Amfi",
+   "biweekly": false
+  },
+  {
+   "code": "CS1001",
+   "name": "Programlamaya Giriş I",
+   "day": 0,
+   "start": "16:00",
+   "end": "17:50",
+   "room": "A1-12 Sanal 1 (sanal derslik)",
+   "biweekly": false
+  },
+  {
+   "code": "PHYS1002",
+   "name": "Fizik II",
+   "day": 1,
+   "start": "14:00",
+   "end": "16:00",
+   "room": "A2-89/90 Amfi",
+   "biweekly": false
+  },
+  {
+   "code": "PHYS1002",
+   "name": "Fizik II",
+   "day": 2,
+   "start": "11:00",
+   "end": "12:00",
+   "room": "A2-89/90 Amfi",
+   "biweekly": false
+  },
+  {
+   "code": "MATH1001",
+   "name": "Matematik I",
+   "day": 3,
+   "start": "09:00",
+   "end": "11:00",
+   "room": "A2-89/90 Amfi",
+   "biweekly": false
+  },
+  {
+   "code": "PHYL1002",
+   "name": "Fizik II Laboratuvarı",
+   "day": 3,
+   "start": "09:00",
+   "end": "12:00",
+   "room": "AG-14/15/16 Fizik Lab",
+   "biweekly": true
+  },
+  {
+   "code": "PHYS1001",
+   "name": "Fizik I",
+   "day": 3,
+   "start": "11:00",
+   "end": "13:00",
+   "room": "A2-89/90 Amfi",
+   "biweekly": false
+  },
+  {
+   "code": "ENEN1001",
+   "name": "Mühendisler için İngilizce I",
+   "day": 3,
+   "start": "13:00",
+   "end": "16:00",
+   "room": "A1-04 / A1-05",
+   "biweekly": false
+  },
+  {
+   "code": "CS1001",
+   "name": "Programlamaya Giriş I",
+   "day": 3,
+   "start": "16:00",
+   "end": "16:50",
+   "room": "",
+   "biweekly": false
+  },
+  {
+   "code": "MATH1001",
+   "name": "Matematik I",
+   "day": 4,
+   "start": "09:00",
+   "end": "11:00",
+   "room": "A2-89/90 Amfi",
+   "biweekly": false
+  },
+  {
+   "code": "PHYS1001",
+   "name": "Fizik I",
+   "day": 4,
+   "start": "11:00",
+   "end": "12:00",
+   "room": "A2-89/90 Amfi",
+   "biweekly": false
+  },
+  {
+   "code": "CS1001",
+   "name": "Programlamaya Giriş I",
+   "day": 4,
+   "start": "14:00",
+   "end": "15:50",
+   "room": "",
+   "biweekly": false
+  }
+ ],
+ "courses": [
+  {
+   "code": "CS1001",
+   "name": "CS 1001 Introduction to Programming I",
+   "lms_id": 9421,
+   "instructor": "Aslı Bay",
+   "grading": "Quiz %10 · Lab %15 · Vize %30 · Final %45"
+  },
+  {
+   "code": "CS1011",
+   "name": "CS 1011 Intro to Computer Engineering and Ethics",
+   "lms_id": 9310,
+   "instructor": "Hilal Kazan",
+   "grading": "Ödev %15 · Vize %35 · Final %50"
+  },
+  {
+   "code": "ENEN1001",
+   "name": "ENEN 1001 English for Engineers",
+   "lms_id": 9247,
+   "instructor": "Şenol Sarı",
+   "grading": "Vize %40 · Final %40 · Speaking %10 · Teacher %10"
+  },
+  {
+   "code": "MATH1001",
+   "name": "MATH 1001 Calculus 1",
+   "lms_id": 9187,
+   "instructor": "Sevgi Şengül Ayan",
+   "grading": "Vize %50 · Final %50"
+  },
+  {
+   "code": "PHYS1001",
+   "name": "PHYS 1001 Physics I",
+   "lms_id": 9271,
+   "instructor": "Gençay Sevim",
+   "grading": "Vize %40 · Final %60"
+  },
+  {
+   "code": "PHYS1001B",
+   "name": "PHYS 1001 Physics I (Fatih Bay şubesi — materyal)",
+   "lms_id": 9624,
+   "instructor": "M. Fatih Bay",
+   "grading": "Vize %40 · Final %60"
+  },
+  {
+   "code": "PHYS1002",
+   "name": "PHYS 1002 Physics II",
+   "lms_id": 9572,
+   "instructor": "Murat Serhatlıoğlu",
+   "grading": "—"
+  },
+  {
+   "code": "PHYL1001",
+   "name": "Fizik I Laboratuvarı",
+   "lms_id": null,
+   "instructor": "",
+   "grading": "Lab"
+  },
+  {
+   "code": "PHYL1002",
+   "name": "Fizik II Laboratuvarı",
+   "lms_id": null,
+   "instructor": "",
+   "grading": "Lab"
+  }
+ ],
+ "syllabus": {
+  "CS1001": {
+   "3": "Data types, variables, casting",
+   "4": "Operators & conditionals (decision making)",
+   "5": "Loops",
+   "6": "Loops & functions (advanced control)",
+   "7": "Functions deep dive",
+   "8": "Strings + QUIZ 1 (Strings'e kadar)",
+   "9": "Strings & lists + MIDTERM (Lists'e kadar, %30)",
+   "10": "Lists",
+   "11": "Tuples",
+   "12": "Sets",
+   "13": "Dictionaries + QUIZ 2 (Dictionaries'e kadar)",
+   "14": "File I/O (persistence)",
+   "15": "Dönem sonu / final hazırlığı"
+  },
+  "MATH1001": {
+   "3": "Tangents and derivative, differentiation rules",
+   "4": "Applications of differentiation: max/min, mean value theorem",
+   "5": "Curve sketching, L'Hospital, optimization",
+   "6": "Area/distance, definite integrals, Fundamental Theorem of Calculus",
+   "7": "Area between curves, volume",
+   "8": "Area between curves, volume (devam)",
+   "9": "Integration techniques: substitution, by parts",
+   "10": "Midterm (syllabus W10) / integration techniques",
+   "11": "Trigonometric integrals, rational functions",
+   "12": "Improper integrals, applications",
+   "13": "Further applications of integration",
+   "14": "Further applications of integration",
+   "15": "Final tekrarı"
+  },
+  "PHYS1001": {
+   "3": "Motion in one dimension, kinematic equations, free fall",
+   "4": "Vectors: components, addition, scalar multiplication",
+   "5": "Motion in two dimensions, projectile",
+   "6": "Uniform circular motion, centripetal/tangential acceleration",
+   "7": "Laws of motion: Newton 1–2, force, mass",
+   "8": "Newton 3, friction — MIDTERM dönemi",
+   "9": "Circular motion, centripetal force, accelerated frames",
+   "10": "Energy: work, scalar product, variable force, spring",
+   "11": "Kinetic energy, work–energy theorem, potential energy",
+   "12": "Conservation of energy, power, linear momentum",
+   "13": "Collisions, center of mass",
+   "14": "Rotation of a rigid object",
+   "15": "Final tekrarı"
+  },
+  "ENEN1001": {
+   "3": "Evolution of engineering; instructional writing; past tense",
+   "4": "Descriptive paragraph",
+   "5": "Process writing; passive voice",
+   "6": "Space exploration; plagiarism; reflection paragraph",
+   "7": "Midterm practice (29 Ekim tatil)",
+   "8": "Midterm week (ders yok)",
+   "9": "Cause and effect paragraph",
+   "10": "Energy",
+   "11": "Problem–solution paragraph",
+   "12": "AI revolutionizing our world",
+   "13": "Space elevators",
+   "14": "Speaking task (group debates)",
+   "15": "Final exam practice"
+  },
+  "CS1011": {
+   "3": "Computing & computation: digital vs analog; switches, transistors, gates",
+   "4": "Basic gates, Boolean logic, truth tables",
+   "5": "Binary representation: 2's complement, ASCII, strings",
+   "6": "Von Neumann architecture: machine instructions, fetch–decode–execute",
+   "7": "Registers (MAR/MDR/IR/PC); assemblers, higher-level languages",
+   "8": "Vize dönemi",
+   "9": "Other components: BIOS, boot, MBR, OS",
+   "10": "Interrupts; virtual memory, physical/logical addresses",
+   "11": "Computer networks",
+   "12": "Limits of computing",
+   "13": "Computing and ethics",
+   "14": "Dönem sonu",
+   "15": "Final hazırlığı"
+  }
+ },
+ "semester_start": "2026-09-14",
+ "lab_start": "2026-09-28",
+ "calendar": {
+  "fall_midterm": [
+   "2026-10-31",
+   "2026-11-08"
+  ],
+  "fall_final": [
+   "2027-01-04",
+   "2027-01-17"
+  ],
+  "spring_start": "2027-02-22",
+  "spring_midterm": [
+   "2027-04-10",
+   "2027-04-18"
+  ],
+  "spring_final": [
+   "2027-06-05",
+   "2027-06-18"
+  ],
+  "holidays": [
+   "2026-10-29",
+   "2027-01-01",
+   "2027-03-08",
+   "2027-03-09",
+   "2027-03-10",
+   "2027-03-11",
+   "2027-04-23",
+   "2027-05-01",
+   "2027-05-15",
+   "2027-05-16",
+   "2027-05-17",
+   "2027-05-18",
+   "2027-05-19"
+  ]
+ },
+ "glossary": [
+  [
+   "Deep work / blok",
+   "Telefonsuz, bildirimsiz, tek işe odaklı 60–90 dakikalık çalışma. Plandaki her bootcamp satırı bir bloktur."
+  ],
+  [
+   "Lecture",
+   "Ders videosu. 'Lecture 3' = o kursun 3. dersi. Pasif izlenmez: 20 dakikada bir durdurup kendi cümlelerinle not alırsın."
+  ],
+  [
+   "Finger exercise",
+   "MIT'nin ders sonrası 5–10 dakikalık minik alıştırmaları; parmak ısıtma gibi."
+  ],
+  [
+   "Mikro egzersiz",
+   "5–15 satırlık, tek kavramı çalıştıran küçük program. '8 mikro egzersiz' = o gün 8 tane böyle program yazacaksın."
+  ],
+  [
+   "Problem set (PS)",
+   "Birkaç kavramı birleştiren 20–60 satırlık problemler listesi. 'Problem Set W2' bu programın kendi problem seti; 'MIT PS1' MIT'nin ödevi."
+  ],
+  [
+   "Trace / trace table",
+   "Kodu çalıştırmadan, satır satır kağıtta izleyip her adımda değişkenlerin değerini tabloya yazmak. Programcılığın en önemli alışkanlığı."
+  ],
+  [
+   "Retrieval practice",
+   "Not bakmadan hatırlamaya çalışmak: 'bu haftanın 5 kavramını yaz' gibi. Yeniden okumaktan çok daha etkili öğrenme yöntemi."
+  ],
+  [
+   "Spaced repetition",
+   "Bir konuyu öğrendikten 1 hafta, 1 ay sonra tekrar sormak. Bu yüzden her haftada önceki haftalardan sorular var."
+  ],
+  [
+   "Kod okuma",
+   "Başkasının yazdığı (ders) kodu satır satır okuyup her satırın ne yaptığını yorum olarak yazmak. Yazmak kadar önemli."
+  ],
+  [
+   "Debugging",
+   "Hata bulma. Plandaki 6 adım: belirti → tahmin (hipotez) → kanıt topla → asıl neden → en küçük düzeltme → doğrula."
+  ],
+  [
+   "Debugger",
+   "Programı satır satır durdurup değişkenleri gösteren araç (VS Code'da F5, C'de lldb). 'Breakpoint' = durma noktası."
+  ],
+  [
+   "Guided assignment",
+   "Adımları verilen kontrollü ödev: ne yapacağın belli, sen kodlarsın."
+  ],
+  [
+   "Semi-guided assignment",
+   "Şartname (ne istendiği) verilir, tasarım (nasıl yapılacağı) senden."
+  ],
+  [
+   "Independent project",
+   "Her şey senden: problem, tasarım, kod. Yalnızca son ayda."
+  ],
+  [
+   "Mastery Gate",
+   "Haftanın sonunda 'geçtim mi?' listesi. Hepsini işaretleyemiyorsan sonraki haftanın ilk iki bloğu tekrar olur; sıra değişmez."
+  ],
+  [
+   "Checkpoint",
+   "Her 4 haftada bir, kendine uyguladığın kapalı kitap sınav: kavram soruları + kod yazma + hata bulma + sesli anlatma. %75 altı → tekrar planı."
+  ],
+  [
+   "Weekly Review",
+   "Pazar 45 dakika: kaç saat çalıştım, kaç problem çözdüm, en zor 3 konu, açıklayamadığım konu, sürekli hatalarım, 1–5 puanlar."
+  ],
+  [
+   "Exam Mode",
+   "Vize/final haftalarında bootcamp'in günde 60 dakikaya indiği, üniversitenin öne geçtiği düzen."
+  ],
+  [
+   "Lab haftası",
+   "Fizik labının olduğu hafta; sayfadaki anahtarı açınca Pazartesi ve Perşembe blokları buna göre kayar."
+  ],
+  [
+   "US bloğu (university self-study)",
+   "Ders dışında üniversite için kendi çalışman: problem çözme, ödev, sınav tekrarı. Bootcamp saatine sayılmaz."
+  ],
+  [
+   "25 dakika kuralı",
+   "Bir problemde çözüme bakmadan en az 25 dakika uğraş. Baktıysan kapat, ertesi gün sıfırdan yaz."
+  ],
+  [
+   "Problem şablonu (4 soru)",
+   "Week 13'ten itibaren her çözümde: neden çalışıyor? maliyeti (complexity) ne? uç durum (edge case) ne? alternatif var mı?"
+  ],
+  [
+   "Decomposition",
+   "Büyük problemi küçük fonksiyonlara bölmek."
+  ],
+  [
+   "Abstraction",
+   "Bir parçayı kullanırken içini bilmek zorunda olmamak (print'in içini bilmeden kullanman gibi)."
+  ],
+  [
+   "Mental model",
+   "Bir kavramın kafandaki doğru resmi: 'değişken bir kutu değil, bir isim etiketidir' gibi. Plan sözdizimi (syntax) ezberi değil, bu resimleri kurmayı hedefler."
+  ],
+  [
+   "Big-O / complexity",
+   "Bir algoritmanın girdi büyüdükçe ne kadar yavaşladığının ölçüsü. O(n): iki kat veri, iki kat süre; O(n²): iki kat veri, dört kat süre."
+  ],
+  [
+   "Edge case",
+   "Uç durum: boş liste, sıfır, negatif sayı, çok büyük girdi. Hataların çoğu burada çıkar."
+  ],
+  [
+   "Invariant",
+   "Döngünün her turunda doğru kalan cümle; kodun doğru olduğunu göstermenin yolu."
+  ],
+  [
+   "Prerequisite",
+   "Ön koşul: bir konu, dayandığı konu öğrenilmeden verilmez. Planın sırası buna göre."
+  ],
+  [
+   "Toolchain",
+   "Kod yazıp çalıştırmak için gereken araç zinciri: editör, derleyici/yorumlayıcı, debugger, terminal."
+  ],
+  [
+   "ASan (AddressSanitizer)",
+   "C'de bellek hatalarını yakalayan araç; Apple Silicon Mac'te valgrind çalışmadığı için bunu kullanıyoruz."
+  ],
+  [
+   "Regression",
+   "Bir değişiklikten sonra eskiden çalışan şeyin bozulması. 'Regression test' bunu yakalayan test."
+  ],
+  [
+   "Refactoring",
+   "Kodun davranışını değiştirmeden yapısını iyileştirmek; ancak testler varken güvenlidir."
+  ],
+  [
+   "PR / code review",
+   "Değişikliği bir 'pull request' olarak açıp (kendine bile) kontrol listesiyle gözden geçirmek."
+  ],
+  [
+   "Deployment",
+   "Uygulamayı kendi bilgisayarından çıkarıp internette çalışan bir sunucuya koymak."
+  ],
+  [
+   "Capstone",
+   "Programın sonundaki bağımsız bitirme projesi: frontend + backend + veritabanı + testler + canlıya alma + savunma."
+  ]
+ ]
+}

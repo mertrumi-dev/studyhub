@@ -1,0 +1,269 @@
+import os, json
+from datetime import date, datetime, timedelta
+from functools import wraps
+from flask import Flask, jsonify, request, send_from_directory, Response
+from sqlalchemy import func
+from .db import SessionLocal, init_db
+from .models import (Course, ClassSlot, Attendance, Week, Block, GateCheck, Review, LmsItem, Assignment, Mail, Note, Setting, SyncLog)
+
+DAYNAMES = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+
+
+def create_app():
+    app = Flask(__name__, static_folder="static", static_url_path="/static")
+    init_db()
+    password = os.environ.get("APP_PASSWORD", "")
+
+    def auth_required(f):
+        @wraps(f)
+        def w(*a, **k):
+            if password:
+                auth = request.authorization
+                if not auth or auth.password != password:
+                    return Response("Giriş gerekli", 401, {"WWW-Authenticate": 'Basic realm="studyhub"'})
+            return f(*a, **k)
+        return w
+
+    @app.teardown_appcontext
+    def remove_session(exc=None):
+        SessionLocal.remove()
+
+    # ---------- yardımcılar ----------
+    def setting(s, key, default=None):
+        st = s.get(Setting, key)
+        return st.value if st else default
+
+    def uni_week_of(s, d):
+        start = date.fromisoformat(setting(s, "semester_start", "2026-09-14"))
+        return (d - start).days // 7 + 1
+
+    def week_of(s, d):
+        return s.query(Week).filter(Week.start <= d).order_by(Week.start.desc()).first()
+
+    def is_lab_week(s, d):
+        w = week_of(s, d)
+        return bool(w and w.lab_week)
+
+    def ser_block(b):
+        return dict(id=b.id, week_n=b.week_n, date=b.on_date.isoformat(), weekday=b.weekday, kind=b.kind, time=b.time, minutes=b.minutes, role=b.role, text=b.text,
+                    steps=b.steps or [], links=b.links or [], how=b.how or [], lab_note=b.lab_note, summary=b.summary, done=bool(b.done), note=b.note)
+
+    def ser_item(i):
+        return dict(id=i.id, course=i.course_code, cmid=i.cmid, modtype=i.modtype, name=i.name, url=i.url, file_name=i.file_name, file_url=i.file_url, mime=i.mime,
+                    section=i.section, first_seen=i.first_seen.isoformat() if i.first_seen else None, summary=i.summary, lecture_date=i.lecture_date.isoformat() if i.lecture_date else None, seen=bool(i.seen))
+
+    def day_payload(s, d):
+        wd = d.weekday()
+        uw = uni_week_of(s, d)
+        lab = is_lab_week(s, d)
+        slots = s.query(ClassSlot).filter_by(weekday=wd, active=True).order_by(ClassSlot.start).all()
+        classes = []
+        for sl in slots:
+            if sl.biweekly and not lab:
+                continue
+            c = s.query(Course).filter_by(code=sl.course_code).one_or_none()
+            att = s.query(Attendance).filter_by(slot_id=sl.id, on_date=d).one_or_none()
+            topic = (c.syllabus or {}).get(str(uw)) if c and c.syllabus else None
+            items = []
+            if c:
+                q = s.query(LmsItem).filter_by(course_code=c.code).order_by(LmsItem.first_seen.desc()).limit(3).all()
+                items = [ser_item(i) for i in q]
+            classes.append(dict(slot_id=sl.id, code=sl.course_code, name=c.name if c else sl.course_code, start=sl.start, end=sl.end, room=sl.room, biweekly=sl.biweekly,
+                                attended=None if not att else att.attended, note=att.note if att else None, uni_week=uw, topic=topic, latest=items))
+        blocks = [ser_block(b) for b in s.query(Block).filter_by(on_date=d).order_by(Block.time).all()]
+        w = week_of(s, d)
+        return dict(date=d.isoformat(), dayname=DAYNAMES[wd], uni_week=uw, lab_week=lab, week_n=w.n if w else None, week_title=w.title if w else None, classes=classes, blocks=blocks)
+
+    # ---------- statik ----------
+    @app.get("/")
+    @auth_required
+    def index():
+        return send_from_directory(app.static_folder, "index.html")
+
+    # ---------- gün / hafta ----------
+    @app.get("/api/day")
+    @auth_required
+    def api_day():
+        s = SessionLocal()
+        d = date.fromisoformat(request.args.get("date")) if request.args.get("date") else date.today()
+        return jsonify(day_payload(s, d))
+
+    @app.get("/api/week")
+    @auth_required
+    def api_week():
+        s = SessionLocal()
+        if request.args.get("n"):
+            w = s.get(Week, int(request.args["n"]))
+        else:
+            w = week_of(s, date.fromisoformat(request.args.get("date")) if request.args.get("date") else date.today()) or s.get(Week, 1)
+        if not w:
+            return jsonify({"error": "week not found"}), 404
+        days = []
+        start = w.start
+        for i in range(7):
+            d = start + timedelta(days=i)
+            if w.n == 1 and i == 6:
+                break
+            days.append(day_payload(s, d))
+        if w.n == 1:
+            days = [day_payload(s, start + timedelta(days=i)) for i in range(6)]
+        gates = {g.idx: g.checked for g in s.query(GateCheck).filter_by(week_n=w.n).all()}
+        rv = s.get(Review, w.n)
+        review = None if not rv else dict(hours=rv.hours, problems=rv.problems, hard=rv.hard, cannot=rv.cannot, errors=rv.errors, gate=rv.gate, scores=rv.scores or {})
+        return jsonify(dict(n=w.n, title=w.title, dates=w.dates, start=w.start.isoformat(), badge=w.badge, month=w.month, plain=w.plain, goal=w.goal, why=w.why,
+                            topics=w.topics, resources=w.resources, practice=w.practice, counts=w.counts, assignment=w.assignment, project=w.project, uni=w.uni,
+                            gate=[dict(idx=i, text=g, checked=bool(gates.get(i))) for i, g in enumerate(w.gate or [])], lab_week=bool(w.lab_week), review=review, days=days,
+                            total=s.query(Week).count()))
+
+    @app.post("/api/week/<int:n>/lab")
+    @auth_required
+    def api_week_lab(n):
+        s = SessionLocal(); w = s.get(Week, n); w.lab_week = bool(request.json.get("lab_week")); s.commit()
+        return jsonify(ok=True)
+
+    @app.post("/api/block/<int:bid>")
+    @auth_required
+    def api_block(bid):
+        s = SessionLocal(); b = s.get(Block, bid); j = request.json or {}
+        if "done" in j:
+            b.done = bool(j["done"]); b.done_at = datetime.utcnow() if b.done else None
+        if "note" in j:
+            b.note = j["note"]
+        s.commit(); return jsonify(ser_block(b))
+
+    @app.post("/api/attendance")
+    @auth_required
+    def api_attendance():
+        s = SessionLocal(); j = request.json
+        d = date.fromisoformat(j["date"])
+        att = s.query(Attendance).filter_by(slot_id=j["slot_id"], on_date=d).one_or_none()
+        if not att:
+            att = Attendance(slot_id=j["slot_id"], on_date=d); s.add(att)
+        if "attended" in j: att.attended = j["attended"]
+        if "note" in j: att.note = j["note"]
+        s.commit(); return jsonify(ok=True)
+
+    @app.post("/api/gate")
+    @auth_required
+    def api_gate():
+        s = SessionLocal(); j = request.json
+        g = s.query(GateCheck).filter_by(week_n=j["week_n"], idx=j["idx"]).one_or_none()
+        if not g:
+            g = GateCheck(week_n=j["week_n"], idx=j["idx"]); s.add(g)
+        g.checked = bool(j["checked"]); s.commit(); return jsonify(ok=True)
+
+    @app.post("/api/review/<int:n>")
+    @auth_required
+    def api_review(n):
+        s = SessionLocal(); j = request.json or {}
+        rv = s.get(Review, n)
+        if not rv:
+            rv = Review(week_n=n); s.add(rv)
+        for k in ("hours", "problems", "hard", "cannot", "errors", "gate", "scores"):
+            if k in j: setattr(rv, k, j[k])
+        s.commit(); return jsonify(ok=True)
+
+    @app.get("/api/reviews")
+    @auth_required
+    def api_reviews():
+        s = SessionLocal()
+        out = []
+        for rv in s.query(Review).order_by(Review.week_n).all():
+            w = s.get(Week, rv.week_n)
+            done = s.query(func.count(Block.id)).filter(Block.week_n == rv.week_n, Block.kind == "bootcamp", Block.done == True).scalar()
+            total = s.query(func.count(Block.id)).filter(Block.week_n == rv.week_n, Block.kind == "bootcamp").scalar()
+            out.append(dict(week_n=rv.week_n, title=w.title if w else "", dates=w.dates if w else "", hours=rv.hours, problems=rv.problems, hard=rv.hard, cannot=rv.cannot, errors=rv.errors, gate=rv.gate, scores=rv.scores or {}, blocks_done=done, blocks_total=total))
+        return jsonify(out)
+
+    # ---------- ödevler ----------
+    @app.get("/api/assignments")
+    @auth_required
+    def api_assignments():
+        s = SessionLocal()
+        q = s.query(Assignment).order_by(Assignment.due.asc().nullslast() if hasattr(Assignment.due.asc(), 'nullslast') else Assignment.due.asc())
+        return jsonify([dict(id=a.id, course=a.course_code, source=a.source, title=a.title, due=a.due.isoformat() if a.due else None, url=a.url, description=a.description, status=a.status) for a in q.all()])
+
+    @app.post("/api/assignments")
+    @auth_required
+    def api_assignment_add():
+        s = SessionLocal(); j = request.json
+        a = Assignment(course_code=j.get("course"), source="manual", source_key=f"manual:{datetime.utcnow().timestamp()}", title=j["title"], due=datetime.fromisoformat(j["due"]) if j.get("due") else None, description=j.get("description"))
+        s.add(a); s.commit(); return jsonify(id=a.id)
+
+    @app.post("/api/assignments/<int:aid>")
+    @auth_required
+    def api_assignment_status(aid):
+        s = SessionLocal(); a = s.get(Assignment, aid); a.status = request.json.get("status", a.status); s.commit(); return jsonify(ok=True)
+
+    # ---------- LMS / mail / notlar ----------
+    @app.get("/api/lms")
+    @auth_required
+    def api_lms():
+        s = SessionLocal()
+        q = s.query(LmsItem).order_by(LmsItem.first_seen.desc())
+        if request.args.get("course"): q = q.filter_by(course_code=request.args["course"])
+        return jsonify([ser_item(i) for i in q.limit(int(request.args.get("limit", 100))).all()])
+
+    @app.post("/api/lms/<int:iid>/seen")
+    @auth_required
+    def api_lms_seen(iid):
+        s = SessionLocal(); i = s.get(LmsItem, iid); i.seen = True; s.commit(); return jsonify(ok=True)
+
+    @app.get("/api/mails")
+    @auth_required
+    def api_mails():
+        s = SessionLocal()
+        q = s.query(Mail).order_by(Mail.received.desc()).limit(int(request.args.get("limit", 100))).all()
+        return jsonify([dict(id=m.id, received=m.received.isoformat() if m.received else None, sender=m.sender, subject=m.subject, preview=m.preview, importance=m.importance, category=m.category, summary=m.summary, action=m.action, action_due=m.action_due.isoformat() if m.action_due else None, read=bool(m.read)) for m in q])
+
+    @app.post("/api/mails/<int:mid>/read")
+    @auth_required
+    def api_mail_read(mid):
+        s = SessionLocal(); m = s.get(Mail, mid); m.read = True; s.commit(); return jsonify(ok=True)
+
+    @app.get("/api/notes")
+    @auth_required
+    def api_notes():
+        s = SessionLocal()
+        q = s.query(Note).order_by(Note.pinned.desc(), Note.created_at.desc()).limit(200).all()
+        return jsonify([dict(id=n.id, created_at=n.created_at.isoformat(), kind=n.kind, course=n.course_code, title=n.title, body=n.body, pinned=bool(n.pinned), ref_type=n.ref_type, ref_id=n.ref_id) for n in q])
+
+    @app.post("/api/notes")
+    @auth_required
+    def api_note_add():
+        s = SessionLocal(); j = request.json
+        n = Note(kind="user", course_code=j.get("course"), title=j.get("title", "Not"), body=j.get("body", ""), pinned=bool(j.get("pinned")))
+        s.add(n); s.commit(); return jsonify(id=n.id)
+
+    @app.post("/api/notes/<int:nid>")
+    @auth_required
+    def api_note_update(nid):
+        s = SessionLocal(); n = s.get(Note, nid); j = request.json or {}
+        if j.get("delete"):
+            s.delete(n); s.commit(); return jsonify(ok=True)
+        for k in ("title", "body", "pinned"):
+            if k in j: setattr(n, k, j[k])
+        s.commit(); return jsonify(ok=True)
+
+    @app.get("/api/status")
+    @auth_required
+    def api_status():
+        s = SessionLocal()
+        out = {}
+        for src in ("lms", "outlook", "summarize"):
+            last = s.query(SyncLog).filter_by(source=src).order_by(SyncLog.at.desc()).first()
+            out[src] = None if not last else dict(at=last.at.isoformat(), ok=last.ok, message=last.message)
+        out["unseen_lms"] = s.query(func.count(LmsItem.id)).filter(LmsItem.seen == False).scalar()
+        out["unread_important"] = s.query(func.count(Mail.id)).filter(Mail.read == False, Mail.importance == "high").scalar()
+        out["open_assignments"] = s.query(func.count(Assignment.id)).filter(Assignment.status == "open").scalar()
+        out["glossary"] = json.loads(setting(s, "glossary", "[]"))
+        out["calendar"] = json.loads(setting(s, "calendar", "{}"))
+        return jsonify(out)
+
+    @app.get("/api/courses")
+    @auth_required
+    def api_courses():
+        s = SessionLocal()
+        return jsonify([dict(code=c.code, name=c.name, lms_id=c.lms_id, instructor=c.instructor, grading=c.grading, syllabus=c.syllabus) for c in s.query(Course).order_by(Course.code).all()])
+
+    return app

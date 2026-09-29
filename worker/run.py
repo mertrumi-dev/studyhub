@@ -1,0 +1,183 @@
+"""Worker: LMS + Outlook senkronu ve özetler. `python -m worker.run once` tek tur, `python -m worker.run` döngü."""
+import os, sys, time, logging, re
+from datetime import datetime, date, timedelta
+from app.db import SessionLocal, init_db
+from app.models import Course, LmsItem, Assignment, Mail, Note, SyncLog, Block, Week, Setting
+from . import moodle, extract, summarize, outlook
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
+log = logging.getLogger("worker")
+INTERVAL = int(os.environ.get("SYNC_INTERVAL_MIN", "15")) * 60
+MAX_FILE = int(os.environ.get("MAX_FILE_MB", "40")) * 1_000_000
+
+
+def _log(s, source, ok, msg):
+    s.add(SyncLog(source=source, ok=ok, message=(msg or "")[:2000])); s.commit()
+
+
+def _note(s, course, title, body, ref_type=None, ref_id=None, pinned=False):
+    s.add(Note(kind="system", course_code=course, title=title[:300], body=body, ref_type=ref_type, ref_id=ref_id, pinned=pinned))
+
+
+# ---------------- LMS ----------------
+def sync_lms(s):
+    m = moodle.Moodle(); m.login()
+    courses = {c.lms_id: c for c in s.query(Course).filter(Course.lms_id != None).all()}
+    new_items = 0
+    for lms_id, course in courses.items():
+        try:
+            items = m.course_items(lms_id)
+        except Exception as e:
+            log.warning("kurs %s taranamadı: %s", lms_id, e); continue
+        for it in items:
+            if it["modtype"] in ("label",):
+                continue
+            row = s.query(LmsItem).filter_by(cmid=it["cmid"]).one_or_none()
+            if row:
+                continue
+            row = LmsItem(course_code=course.code, cmid=it["cmid"], modtype=it["modtype"], name=it["name"], url=it["url"], section=it["section"])
+            s.add(row); s.flush(); new_items += 1
+            if it["modtype"] == "resource":
+                try:
+                    f = m.resolve_file(it["cmid"]); row.file_url, row.file_name, row.mime, row.size = f["file_url"], f["file_name"], f["mime"], f["size"]
+                    if f["size"] and f["size"] <= MAX_FILE:
+                        data = m.download(f["file_url"], MAX_FILE)
+                        row.text = extract.extract(data, f["mime"], f["file_name"])[:60000]
+                except Exception as e:
+                    log.warning("dosya alınamadı %s: %s", it["name"], e)
+            elif it["modtype"] in ("assign", "quiz"):
+                due = None
+                try:
+                    due = m.assignment_due(it["cmid"]) if it["modtype"] == "assign" else None
+                except Exception:
+                    pass
+                key = f"lms_assign:{it['cmid']}"
+                if not s.query(Assignment).filter_by(source_key=key).one_or_none():
+                    s.add(Assignment(course_code=course.code, source="lms_assign", source_key=key, title=f"{it['modtype'].upper()}: {it['name']}", url=it["url"], description=(f"Teslim: {due}" if due else None), due=_parse_due(due)))
+            title = f"LMS'e yeni: {course.code} — {it['name']}"
+            _note(s, course.code, title, f"{it['modtype']} · bölüm: {it['section']}\n{it['url']}", ref_type="lms_item", ref_id=row.id)
+            row.lecture_date = _guess_lecture_date(course, s)
+        s.commit()
+    # takvim (yaklaşan olaylar)
+    try:
+        for ev in m.calendar_upcoming():
+            key = f"lms_calendar:{ev['title']}|{ev['when']}"
+            if not s.query(Assignment).filter_by(source_key=key).one_or_none():
+                cc = _match_course(s, ev.get("course", ""))
+                s.add(Assignment(course_code=cc, source="lms_calendar", source_key=key, title=ev["title"], url=ev.get("url"), description=ev.get("when"), due=_parse_due(ev.get("when"))))
+        s.commit()
+    except Exception as e:
+        log.warning("takvim alınamadı: %s", e)
+    return new_items
+
+
+def _match_course(s, text):
+    t = (text or "").upper().replace(" ", "")
+    for c in s.query(Course).all():
+        if c.code.replace(" ", "") in t:
+            return c.code
+    return None
+
+
+def _guess_lecture_date(course, s):
+    """Materyalin ait olduğu ders günü: bugünden itibaren o dersin bir sonraki slotu."""
+    from app.models import ClassSlot
+    today = date.today()
+    slots = s.query(ClassSlot).filter_by(course_code=course.code, active=True).all()
+    for i in range(0, 8):
+        d = today + timedelta(days=i)
+        if any(sl.weekday == d.weekday() for sl in slots):
+            return d
+    return None
+
+
+_TR_MONTHS = {"ocak": 1, "şubat": 2, "mart": 3, "nisan": 4, "mayıs": 5, "haziran": 6, "temmuz": 7, "ağustos": 8, "eylül": 9, "ekim": 10, "kasım": 11, "aralık": 12,
+              "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6, "july": 7, "august": 8, "september": 9, "october": 10, "november": 11, "december": 12}
+
+
+def _parse_due(txt):
+    if not txt:
+        return None
+    t = txt.lower()
+    m = re.search(r"(\d{1,2})\s+([a-zçğıöşü]+)\s+(\d{4})(?:[, ]+(\d{1,2}):(\d{2}))?", t)
+    if m and m.group(2) in _TR_MONTHS:
+        try:
+            return datetime(int(m.group(3)), _TR_MONTHS[m.group(2)], int(m.group(1)), int(m.group(4) or 23), int(m.group(5) or 59))
+        except ValueError:
+            return None
+    m = re.search(r"(\d{4})-(\d{2})-(\d{2})", t)
+    if m:
+        return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)), 23, 59)
+    return None
+
+
+# ---------------- Özetler ----------------
+def summarize_pending(s, limit=6):
+    n = 0
+    for it in s.query(LmsItem).filter(LmsItem.summary == None, LmsItem.text != None).limit(limit).all():
+        c = s.query(Course).filter_by(code=it.course_code).one_or_none()
+        try:
+            summ = summarize.summarize_material(c.name if c else it.course_code, it.name, it.text)
+        except Exception as e:
+            log.warning("özet hatası: %s", e); break
+        if summ:
+            it.summary = summ; n += 1
+        else:
+            it.summary = ""  # metin yok/kısa: tekrar deneme
+        s.commit()
+    # bootcamp blokları: ders içeren bloklar için konu özeti (bir kez)
+    for b in s.query(Block).filter(Block.kind == "bootcamp", Block.summary == None).filter(Block.on_date <= date.today() + timedelta(days=14)).limit(limit).all():
+        if not re.search(r"Lecture|Week \d|video|Reading|Chapter|Ch\.", b.text or ""):
+            b.summary = ""; s.commit(); continue
+        w = s.get(Week, b.week_n)
+        try:
+            summ = summarize.summarize_bootcamp_topic(w.title, b.text, w.topics)
+        except Exception as e:
+            log.warning("blok özeti hatası: %s", e); break
+        b.summary = summ or ""; s.commit(); n += 1
+    return n
+
+
+# ---------------- Outlook ----------------
+def sync_outlook(s):
+    mails = outlook.fetch_recent(40)
+    n = 0
+    for m in mails:
+        if s.query(Mail).filter_by(graph_id=m["graph_id"]).one_or_none():
+            continue
+        row = Mail(graph_id=m["graph_id"], received=m["received"], sender=m["sender"], subject=m["subject"], preview=m["preview"], body_text=(m["body"] or "")[:20000])
+        try:
+            cls = summarize.classify_mail(m["sender"], m["subject"], m["body"]) or {}
+        except Exception as e:
+            log.warning("mail sınıflandırma: %s", e); cls = {}
+        row.importance = cls.get("importance", "normal"); row.category = cls.get("category", "other"); row.summary = cls.get("summary"); row.action = cls.get("action") or None
+        if cls.get("action_due"):
+            row.action_due = _parse_due(cls["action_due"])
+        s.add(row); s.flush(); n += 1
+        if row.importance == "high":
+            _note(s, _match_course(s, m["subject"] + " " + (m["body"] or "")[:500]), f"Önemli mail: {m['subject']}", f"{m['sender']} · {m['received']:%d.%m %H:%M}\n{row.summary or m['preview']}\n{('Yapılacak: ' + row.action) if row.action else ''}", ref_type="mail", ref_id=row.id, pinned=True)
+            if row.action:
+                key = f"mail:{m['graph_id']}"
+                if not s.query(Assignment).filter_by(source_key=key).one_or_none():
+                    s.add(Assignment(course_code=_match_course(s, m["subject"]), source="mail", source_key=key, title=row.action[:300], due=row.action_due, description=m["subject"]))
+    s.commit()
+    return n
+
+
+def once():
+    init_db(); s = SessionLocal()
+    for name, fn in (("lms", sync_lms), ("outlook", sync_outlook), ("summarize", summarize_pending)):
+        try:
+            r = fn(s); _log(s, name, True, f"{r} yeni")
+            log.info("%s: %s", name, r)
+        except Exception as e:
+            s.rollback(); _log(s, name, False, str(e)); log.exception("%s hata", name)
+    s.close()
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "once":
+        once()
+    else:
+        while True:
+            once(); time.sleep(INTERVAL)
