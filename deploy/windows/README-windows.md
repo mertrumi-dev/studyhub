@@ -35,7 +35,7 @@ mkdir C:\studyhub; cd C:\studyhub
 tar xzf studyhub_v2.tar.gz          # Windows 10+/Server 2019+ içinde tar var
 cd studyhub
 ```
-(Ya da GitHub'a private repo olarak push edip `git clone` et — Claude Code ile çalışacaksan en temizi bu.)
+(İleride istersen: GitHub private repo → VDS'te `git clone`; o zaman `update.ps1` `-Archive`'sız çalışır ve `git pull` yapar.)
 
 ## 4. Kurulum scripti
 ```powershell
@@ -69,10 +69,19 @@ Get-Content .\logs\StudyhubWorker.log -Tail 30 -Wait      # canlı log
   ```
 - **Alan adı yoksa:** Tailscale kur (VDS + telefon + Mac), `http://<tailscale-ip>:8000` — `.env`'de `HOST=0.0.0.0`. 8000'i internete **açma** (HTTPS'siz şifre gider).
 
-## Güncelleme
-```powershell
-git pull   # ya da yeni tarball'ı üstüne aç
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m app.seed
-Restart-Service StudyhubWeb, StudyhubWorker
-```
+## Günlük çalışma döngüsü (SSH yok)
+Claude Code Mac'te, uygulama VDS'te. Aradaki köprü sensin:
+
+1. **Mac:** Claude Code değişikliği yapar ve test eder, sonra aktarma paketini üretir (`~/Desktop/studyhub_update.tar.gz`).
+2. **Aktar:** Uzak Masaüstü'nde dosyayı Mac'ten kopyala → VDS masaüstüne yapıştır.
+3. **VDS (tek komut):**
+   ```powershell
+   cd C:\studyhub\studyhub
+   powershell -ExecutionPolicy Bypass -File deploy\windows\update.ps1 -Archive "$env:USERPROFILE\Desktop\studyhub_update.tar.gz"
+   ```
+   Servisleri durdurur → kodu kopyalar (`.env`, `.venv`, `logs`, `data\explainers` korunur) → paketler → seed → servisleri başlatır → rapor. Bir adım hata verirse servisler eski kodla yeniden açılır.
+4. **Sorun varsa:**
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File deploy\windows\doctor.ps1
+   ```
+   Rapor panoya kopyalanır (şifreler `***`). Mac'te Claude Code'a yapıştır: "VDS raporu bu, teşhis et".

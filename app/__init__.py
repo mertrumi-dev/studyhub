@@ -75,6 +75,18 @@ def create_app():
         w = week_of(s, d)
         return dict(date=d.isoformat(), dayname=DAYNAMES[wd], uni_week=uw, lab_week=lab, week_n=w.n if w else None, week_title=w.title if w else None, classes=classes, blocks=blocks)
 
+    # ---------- sağlık kontrolü (şifresiz; yalnızca sayılar, gizli bilgi yok) ----------
+    @app.get("/healthz")
+    def healthz():
+        s = SessionLocal()
+        try:
+            weeks = s.query(func.count(Week.n)).scalar()
+            last = s.query(SyncLog).order_by(SyncLog.at.desc()).first()
+            return jsonify(ok=True, db=True, weeks=weeks, last_sync=(last.at.isoformat() + "Z") if last else None,
+                           last_sync_ok=(bool(last.ok) if last else None))
+        except Exception as e:
+            return jsonify(ok=False, db=False, error=type(e).__name__), 503
+
     # ---------- statik ----------
     @app.get("/")
     @auth_required

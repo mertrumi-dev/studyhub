@@ -2,10 +2,16 @@
 
 Kaan'ın kişisel canlı çalışma paneli: bootcamp planı (54 takvim haftası: 40 içerik + 14 vize/final kampı) + ABÜ ders programı + LMS (Moodle HTML scraping) + Outlook (Microsoft Graph, device code) + Anthropic API özetleri + hoca dosyalarından Türkçe konu anlatımı PDF'leri.
 
-## Çalışma ortamı
-- **Hedef: Windows Server VDS, Docker'sız.** PostgreSQL 16 (Windows servisi), web = `serve.py` (waitress), worker = `python -m worker.run`, ikisi de NSSM servisi. Adımlar: `deploy/windows/README-windows.md`. Docker dosyaları (Linux için) duruyor, silme.
-- Shell PowerShell 5.1: `??`, `&&` yok; `$args` otomatik değişken. Yol ayırıcı `\`.
-- `.env` repo kökünde; `app/db.py` ve `worker/__init__.py` python-dotenv ile yükler. `.env` asla commit edilmez.
+## Çalışma ortamı — ÖNEMLİ
+- **Claude Code yalnızca Mac'te çalışır** (`~/projeler/studyhub`). Uygulama **Windows Server VDS**'te çalışır (Docker'sız): PostgreSQL 16 servisi + `StudyhubWeb` (waitress, `serve.py`) + `StudyhubWorker` (`python -m worker.run`), NSSM servisleri.
+- **VDS'e erişimin YOK** (SSH yok). Kaan dosyaları elle aktarır ve PowerShell'i kendisi çalıştırır. Bu yüzden:
+  1. Değişikliği Mac'te yap ve **Mac'te test et** (SQLite: `.env` içinde `DATABASE_URL=sqlite:///studyhub.db`; `python -m app.seed`, `python serve.py`, `python -m tools.doctor`).
+  2. Commit et; aktarma paketi: `git archive --format=tar.gz --prefix=studyhub/ -o ~/Desktop/studyhub_update.tar.gz HEAD`.
+  3. Kaan'a VDS'te çalıştıracağı **tek komutu** ver: `powershell -ExecutionPolicy Bypass -File deploy\windows\update.ps1 -Archive <yol>` (git kullanılıyorsa `-Archive`'sız).
+  4. Teşhis için Kaan'dan `deploy\windows\doctor.ps1` çıktısını iste (panoya kopyalanır, şifreler maskeli). Tahminle yama yapma; rapordan kanıt göster.
+  5. VDS'te elle çalışacak her komutu **kopyala-yapıştır PowerShell bloğu** olarak ver. PowerShell 5.1: `??`, `&&` yok; `$args` otomatik değişken; betikler UTF-8 BOM ile kaydedilir.
+- `.env` repo kökünde; `app/db.py` ve `worker/__init__.py` python-dotenv ile yükler. `.env` asla commit edilmez; Kaan'dan `.env` değerlerini **isteme**.
+- `/healthz` şifresizdir ve yalnızca sayı döner; oraya gizli bilgi ekleme.
 
 ## Kod haritası
 - `app/models.py` — tablolar (Week.kind = content|camp; kamp haftası n = 100 + takvim haftası). `app/seed.py` — `data/*.json`'dan idempotent yükleme (kullanıcı verisi korunur).
@@ -21,7 +27,7 @@ Kaan'ın kişisel canlı çalışma paneli: bootcamp planı (54 takvim haftası:
 - Yıkıcı komut yok (DROP, Remove-Item -Recurse, git reset --hard) — önce sor.
 
 ## Açık işler
-1. VDS'te kurulum + ilk `worker.run once` çıktısını doğrula (LMS login: SSO olursa MOODLE_SESSION yolu).
+1. VDS'te ilk kurulum (README-windows.md) + `doctor.ps1` raporuyla `worker.run once` sonucunu doğrula (LMS login: SSO olursa MOODLE_SESSION yolu).
 2. Outlook device-code login; okul tenant'ı üçüncü taraf uygulamaya izin vermezse alternatif: Outlook kuralı ile Gmail'e yönlendirme + IMAP.
 3. Alan adı / Tailscale kararı → Caddy.
 4. Bahar dönemi (Şubat 2027): OBS programı gelince `data/university.json` schedule + bahar syllabus'ları.
