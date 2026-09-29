@@ -8,3 +8,5 @@ pypdf==5.*
 anthropic>=0.40
 msal==1.31.*
 fpdf2==2.8.*
+waitress==3.*
+python-dotenv==1.*

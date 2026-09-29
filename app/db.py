@@ -1,4 +1,9 @@
 import os
+try:  # Windows/yerel çalıştırma: .env dosyasını ortam değişkenlerine yükle (Docker'da env_file zaten yapıyor)
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"))
+except ImportError:
+    pass
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, scoped_session
 from .models import Base

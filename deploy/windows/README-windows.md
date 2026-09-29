@@ -1,0 +1,78 @@
+# studyhub — Windows Server (VDS) kurulumu, adım adım
+
+Mimari: **PostgreSQL** (Windows servisi) ← **StudyhubWeb** (waitress, 127.0.0.1:8000) + **StudyhubWorker** (LMS/Outlook/özet/PDF, 15 dk'da bir) → dışarıya **Caddy** (HTTPS, 443). Docker yok.
+
+## 0. Uzak masaüstü ile VDS'e bağlan, PowerShell'i "Yönetici olarak" aç
+```powershell
+winget --version        # yoksa: Microsoft Store'dan "App Installer" veya winget'i elle kur
+```
+
+## 1. Araçlar
+```powershell
+winget install -e --id Python.Python.3.12
+winget install -e --id Git.Git
+winget install -e --id PostgreSQL.PostgreSQL.16     # kurulumda postgres süper kullanıcı şifresini NOT AL
+winget install -e --id NSSM.NSSM
+winget install -e --id CaddyServer.Caddy            # alan adın varsa (HTTPS için)
+```
+Kurulumdan sonra PowerShell'i kapatıp yeniden aç (PATH güncellensin).
+
+## 2. Veritabanı
+```powershell
+& "C:\Program Files\PostgreSQL\16\bin\psql.exe" -U postgres
+```
+psql içinde:
+```sql
+CREATE USER studyhub WITH PASSWORD 'guclu-bir-sifre';
+CREATE DATABASE studyhub OWNER studyhub;
+\q
+```
+
+## 3. Repo
+```powershell
+mkdir C:\studyhub; cd C:\studyhub
+# Mac'ten: studyhub_v2.tar.gz'yi RDP ile kopyala, sonra:
+tar xzf studyhub_v2.tar.gz          # Windows 10+/Server 2019+ içinde tar var
+cd studyhub
+```
+(Ya da GitHub'a private repo olarak push edip `git clone` et — Claude Code ile çalışacaksan en temizi bu.)
+
+## 4. Kurulum scripti
+```powershell
+powershell -ExecutionPolicy Bypass -File deploy\windows\install.ps1   # ilk çalıştırma .env oluşturur
+notepad .env
+```
+`.env` içinde doldur: `APP_PASSWORD`, `DATABASE_URL=postgresql+psycopg://studyhub:guclu-bir-sifre@127.0.0.1:5432/studyhub`, `MOODLE_USER/MOODLE_PASS` (ya da `MOODLE_SESSION`), `ANTHROPIC_API_KEY`, `MS_CLIENT_ID`, en alttaki Windows satırlarının başındaki `#`'yi kaldır (`MSAL_CACHE`, `EXPLAINER_DIR` → `C:\studyhub\studyhub\data\...`).
+```powershell
+powershell -ExecutionPolicy Bypass -File deploy\windows\install.ps1   # ikinci çalıştırma: seed
+.\.venv\Scripts\python.exe serve.py                                   # test: tarayıcıda http://127.0.0.1:8000
+.\.venv\Scripts\python.exe -m worker.run once                          # test: bir tur LMS/Outlook senkronu
+```
+
+## 5. Outlook'u bir kez yetkilendir (device code)
+```powershell
+.\.venv\Scripts\python.exe -m worker.outlook login     # ekrandaki kodu microsoft.com/devicelogin'e gir
+```
+
+## 6. Servisler (her açılışta otomatik)
+```powershell
+powershell -ExecutionPolicy Bypass -File deploy\windows\services.ps1
+Get-Content .\logs\StudyhubWorker.log -Tail 30 -Wait      # canlı log
+```
+
+## 7. Dışarıdan erişim
+- **Alan adı varsa (önerilen):** DNS'te A kaydı → VDS IP. `deploy\Caddyfile`'daki alan adını değiştir, sonra:
+  ```powershell
+  New-NetFirewallRule -DisplayName "HTTPS" -Direction Inbound -Protocol TCP -LocalPort 80,443 -Action Allow
+  nssm install Caddy (Get-Command caddy).Source "run --config C:\studyhub\studyhub\deploy\Caddyfile"
+  nssm start Caddy
+  ```
+- **Alan adı yoksa:** Tailscale kur (VDS + telefon + Mac), `http://<tailscale-ip>:8000` — `.env`'de `HOST=0.0.0.0`. 8000'i internete **açma** (HTTPS'siz şifre gider).
+
+## Güncelleme
+```powershell
+git pull   # ya da yeni tarball'ı üstüne aç
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m app.seed
+Restart-Service StudyhubWeb, StudyhubWorker
+```
