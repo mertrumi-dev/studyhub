@@ -1,15 +1,18 @@
 # studyhub
 
-Kişisel çalışma paneli: 40 haftalık AI'sız bootcamp planı + üniversite ders programı + LMS (Moodle) ve Outlook'tan canlı akış.
+Kişisel çalışma paneli: 54 haftalık (40 içerik + 14 kamp) AI'sız bootcamp planı + üniversite ders programı + LMS (Moodle) ve Outlook'tan canlı akış.
 Dört sekme: **Program** (gün/hafta; ders kartında sınıf, syllabus konusu, LMS'teki son materyalin özeti, "katıldım" tiki; bootcamp bloklarında adımlar, linkler, konu özeti, "bitti" kutusu), **Ödevler**, **Önemli Notlar**, **Reviewler**.
 
 ## Mimari
 - `app/` — Flask API + `app/static/` vanilla JS arayüz. Tek kullanıcı, HTTP Basic şifre (`APP_PASSWORD`).
 - `worker/` — 15 dakikada bir: LMS tarama (`moodle.py`), dosya metni çıkarma (`extract.py`), model özetleri (`summarize.py`), Outlook/Graph (`outlook.py`). Döngü: `run.py`.
-- `data/` — plan (`weeks.json`, 40 hafta / 827 blok), üniversite (`university.json`: program, dersler, syllabus, akademik takvim, sözlük). `python -m app.seed` bunları DB'ye yükler (tekrar çalıştırmak güvenli; işaretlerin korunur).
-- PostgreSQL 16 (Docker). Geliştirmede `DATABASE_URL=sqlite:///studyhub.db` de çalışır.
+- `data/` — plan (`weeks.json`, 54 hafta / 1159 blok; kaynağı kardeş repo `bootcamp-planner`, elle düzenleme), üniversite (`university.json`: program, dersler, syllabus, akademik takvim, sözlük). `python -m app.seed` bunları DB'ye yükler (tekrar çalıştırmak güvenli; işaretlerin korunur).
+- PostgreSQL 16. Geliştirmede `DATABASE_URL=sqlite:///studyhub.db` de çalışır.
 
-## VDS kurulumu (Ubuntu 22.04/24.04)
+## Kurulum
+**Asıl hedef: Windows Server VDS, Docker'sız → [`deploy/windows/README-windows.md`](deploy/windows/README-windows.md).** Genel durum: [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
+
+### Alternatif: Linux VDS (Ubuntu 22.04/24.04, Docker)
 ```bash
 # 1) Docker
 curl -fsSL https://get.docker.com | sh

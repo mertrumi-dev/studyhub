@@ -1,0 +1,77 @@
+# Proje durumu — 30 Eylül 2026
+
+İki repo, tek sistem:
+
+| Repo | Ne | Nerede çalışır |
+|---|---|---|
+| `bootcamp-planner` | 54 haftalık planın **kaynağı** (Python). Artifact sayfası, PDF, Mac hafta klasörleri ve studyhub verisi buradan üretilir. | Mac (ya da herhangi bir Python 3.11+ ortamı) |
+| `studyhub` | Canlı çalışma paneli: plan + ders programı + LMS + Outlook + özetler + hoca dosyalarından konu anlatımı PDF'leri. | Windows Server VDS (Docker'sız) |
+
+Veri akışı: `bootcamp-planner/export.py` → `studyhub/data/weeks.json` + `university.json` → VDS'te `python -m app.seed` → veritabanı.
+
+---
+
+## 1. Bootcamp planı (bootcamp-planner)
+
+**Kapsam:** AI-free, 40 içerik haftası + 14 üniversite kamp haftası = 54 takvim haftası. **29 Eylül 2026 → 10 Ekim 2027.**
+Toplam ≈ 788 saat deep work · 606 egzersiz · 129 problem · 22 assignment · Web App 1 + Capstone · 10 checkpoint.
+
+| Ay | Konu | İçerik haftaları |
+|---|---|---|
+| 1–2 | Python ve programlama temelleri (MIT 6.100L) | W1–8 |
+| 3 | C ve bilgisayarın alt katmanı (CS50) | W9–12 |
+| 4 | Veri yapıları ve algoritmalar | W13–16 |
+| 5 | Ayrık matematik (6.042J) + Nand2Tetris | W17–20 |
+| 6 | Shell, Git, process, debugger, araçlar | W21–24 |
+| 7 | Ağ, HTTP, PostgreSQL | W25–28 |
+| 8 | HTML/CSS/JS, DOM, fetch | W29–32 |
+| 9 | Yazılım mühendisliği (test, tasarım, API, doküman) | W33–36 |
+| 10 | Bağımsız capstone | W37–40 |
+
+**Kamp kuralı (3.70 GPA hedefi):** vize/finalden 2 hafta önce bootcamp tamamen durur, sınav dönemi bitene kadar yalnızca üniversite. Kamplar: 19 Eki–8 Kas · 21 Ara–17 Oca · 29 Mar–18 Nis · 24 May–20 Haz. Kampta günde 3–4×90 dk üniversite + 20 dk bootcamp retrieval (kod yok). Fazlar: konu özeti → soru çözümü → deneme/sınav → son tekrar.
+
+**Üniversite katmanı:** LMS'ten çekilen syllabus'lar (`university/`), üni haftası ↔ takvim eşlemesi, not ağırlıkları, akademik takvim/tatiller. Her üniversite çalışma bloğunda o haftanın **Türkçe videosu** linkli (`tr_videos.py`):
+MATH1001 → BUders Calculus-1 · PHYS1001 → Rehber Mühendis Genel Fizik I (+ Mekanik Şeyler) · PHYS1002 → Rehber Mühendis Genel Fizik II · CS1011 → Abdullah Erhan Akkaya · ENEN1001 → Hüseyin Demirtaş · CS1001 → bootcamp'in kendisi.
+
+**Üretilen çıktılar:**
+- Artifact (claude.ai, v8): `https://claude.ai/artifact/QQ7UwPMkA6fzi3DSDY3US9` — "Bu haftaya git", lab haftası anahtarı, tarayıcıda tutulan işaretler.
+- PDF v2 (574 sayfa) — Mac'te `~/bootcamp/PROGRAM_v2_kamp.pdf`.
+- Mac `~/bootcamp/`: `week01–40/` ve `kampNN/` klasörleri (PLAN.md, notes.md, review.md, exercises/, problems/), VS Code AI-kapalı ayarları, `_setup/make_weeks.py`.
+
+**Bilinen eksikler / kararlar:**
+- [ ] **Yaz sıkıştırması kararı:** evet → program 12 Eylül 2027'de biter, yaz haftaları ~27 saat; hayır (şu an) → 10 Ekim 2027, yaz ~22 saat.
+- [ ] **Bahar dönemi (Şubat 2027):** OBS programı ve bahar syllabus'ları gelince `uni_sync.py` + studyhub `university.json` güncellenir; bahar kamplarında ders isimleri şu an genel.
+- [ ] PHYS1002'nin LMS'te syllabus'u yok → haftalık konular Serway sırasına göre **tahmini**.
+- [ ] Rehber Mühendis Fizik I playlist'inin 101–141. video id'leri alınamadı (ilk 100 var; dönme konusu için Mekanik Şeyler kullanılıyor).
+- Kaan'ın isteği: plan dönem sonuna kadar **dondurulmuş**; yalnızca hata düzeltmesi.
+
+## 2. studyhub
+
+**Yapılanlar (kod hazır, test edildi):**
+- Flask + SQLAlchemy 2 + vanilla JS; 4 sekme: Haftalık program / Ödevler / Önemli notlar / Reviewler. Ders kartı: sınıf, o haftanın syllabus konusu, LMS'teki son materyal + özeti, katılım tiki. Bootcamp bloğu: adımlar, linkler, konu özeti, bitti kutusu.
+- Kamp haftaları (`Week.kind = camp`), Türkçe video linkleri, takvim sırasıyla ileri/geri gezinme.
+- Worker (15 dk): LMS tarama (HTML scraping), dosya metni çıkarma, Anthropic özetleri, Outlook (Graph, device code), **hoca dosyalarından Türkçe konu anlatımı PDF'i** (metin yoksa slayt görselleri → vision).
+- Windows desteği: waitress (`serve.py`), python-dotenv, `install.ps1`, `services.ps1` (NSSM), `update.ps1` (güvenli güncelleme, hata olursa servisleri eski kodla açar), `doctor.ps1` (maskeli teşhis raporu), `/healthz`.
+- Test edilenler (bulutta, SQLite ile): seed (54 hafta / 1159 blok), API uçları, auth, waitress, healthz, doctor, şifre maskeleme, PDF üretimi, 4 PowerShell scriptinin sözdizimi.
+
+**Henüz gerçek ortamda test edilmeyenler (dürüst liste):**
+- LMS'e **sunucudan** giriş (`MOODLE_USER/PASS`). Önceki taramalar Kaan'ın tarayıcı oturumuyla yapıldı; okul SSO kullanıyorsa `MOODLE_SESSION` çerez yoluna geçilecek.
+- Outlook: Azure app registration + okul tenant'ının üçüncü taraf uygulamaya izin verip vermediği bilinmiyor. Vermezse plan B: Outlook kuralı → Gmail → IMAP.
+- Konu anlatımı PDF'lerinin gerçek hoca dosyalarıyla kalitesi; Windows'ta Arial fontuyla PDF.
+- PowerShell scriptlerinin gerçek Windows'ta çalışması (yalnızca sözdizimi kontrol edildi).
+
+**VDS kurulum durumu (Windows Server, SSH yok, Claude Code yalnızca Mac'te):**
+- [x] Kod VDS'te: `C:\studyhub\studyhub`
+- [x] PostgreSQL 16 program dosyaları kuruldu; **winget kurulumu `initdb`'de düştü** (kök neden logdan kanıtlandı: `locale name "Turkish_Türkiye.1252" contains non-ASCII characters`).
+- [ ] Elle `initdb --locale=C` → `C:\pgdata16`, servis `postgresql-x64-16`, `studyhub` kullanıcı/DB (komutlar verildi, sonucu bekleniyor)
+- [ ] Python 3.12 + NSSM → `install.ps1` → `.env` → seed → `serve.py` testi → `worker.run once` → `services.ps1` → `doctor.ps1`
+- [ ] Dışarıdan erişim: alan adı + Caddy (HTTPS) ya da Tailscale
+- [ ] Outlook bağlantısı (MS_CLIENT_ID + device code)
+
+**Çalışma döngüsü:** Mac'te Claude Code değiştirir ve test eder → güncelleme paketi → Uzak Masaüstü ile VDS'e kopyala → `update.ps1 -Archive ...` → sorun varsa `doctor.ps1` çıktısı Claude Code'a yapıştırılır.
+
+## 3. Değişmez kurallar
+- Bootcamp **AI-free**: hiçbir asistan bootcamp egzersizini/problemini çözmez; yalnızca yön gösterir. studyhub'daki model çağrıları yalnızca üniversite materyali ve mailler içindir.
+- Şifreler (LMS, DB, API anahtarı) yalnızca VDS'teki `.env`'de; sohbete, loglara, repoya girmez.
+- Kaan öğreniyor: her değişiklikten önce ne/neden/hangi kavram (kısa, Türkçe); sonunda "What you should understand". Hata ayıklama: belirti → hipotez → kanıt → kök neden → en küçük düzeltme → doğrulama.
+- Yıkıcı komut (silme, DROP, reset --hard) önce sorulur.

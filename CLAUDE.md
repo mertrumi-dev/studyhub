@@ -1,5 +1,7 @@
 # studyhub — Claude Code için proje bağlamı
 
+Önce `docs/PROJECT_STATUS.md`'yi oku (iki reponun genel durumu). Plan verisinin kaynağı kardeş repo `../bootcamp-planner` (`python3 export.py` → `data/*.json`).
+
 Kaan'ın kişisel canlı çalışma paneli: bootcamp planı (54 takvim haftası: 40 içerik + 14 vize/final kampı) + ABÜ ders programı + LMS (Moodle HTML scraping) + Outlook (Microsoft Graph, device code) + Anthropic API özetleri + hoca dosyalarından Türkçe konu anlatımı PDF'leri.
 
 ## Çalışma ortamı — ÖNEMLİ
@@ -28,7 +30,8 @@ Kaan'ın kişisel canlı çalışma paneli: bootcamp planı (54 takvim haftası:
 - Yıkıcı komut yok (DROP, Remove-Item -Recurse, git reset --hard) — önce sor.
 
 ## Açık işler
-1. VDS'te ilk kurulum (README-windows.md) + `doctor.ps1` raporuyla `worker.run once` sonucunu doğrula (LMS login: SSO olursa MOODLE_SESSION yolu).
-2. Outlook device-code login; okul tenant'ı üçüncü taraf uygulamaya izin vermezse alternatif: Outlook kuralı ile Gmail'e yönlendirme + IMAP.
-3. Alan adı / Tailscale kararı → Caddy.
-4. Bahar dönemi (Şubat 2027): OBS programı gelince `data/university.json` schedule + bahar syllabus'ları.
+1. VDS kurulumu: PostgreSQL elle `initdb` (README-windows §2) → Python/NSSM → `install.ps1` → `.env` → seed → `serve.py` testi → `worker.run once` → `services.ps1` → `doctor.ps1`. Güncel ilerleme `docs/PROJECT_STATUS.md` §2'de.
+2. LMS'e sunucudan giriş gerçek ortamda test edilmedi; SSO olursa `MOODLE_SESSION` yolu.
+3. Outlook device-code login; okul tenant'ı izin vermezse plan B: Outlook kuralı → Gmail → IMAP.
+4. Dışarıdan erişim: alan adı + Caddy ya da Tailscale.
+5. Bahar dönemi (Şubat 2027): OBS programı gelince `data/university.json` (bootcamp-planner'dan üret).
