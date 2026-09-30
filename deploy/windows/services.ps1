@@ -11,6 +11,7 @@ function Install-Svc($name, $arguments) {
   if (Get-Service $name -ErrorAction SilentlyContinue) { nssm stop $name | Out-Null; nssm remove $name confirm | Out-Null }
   nssm install $name $Py $arguments
   nssm set $name AppDirectory $Root
+  nssm set $name AppEnvironmentExtra PYTHONUTF8=1   # servis çıktısı log dosyasına UTF-8 yazılsın (Türkçe harfler)
   nssm set $name AppStdout "$Root\logs\$name.log"
   nssm set $name AppStderr "$Root\logs\$name.log"
   nssm set $name AppRotateFiles 1

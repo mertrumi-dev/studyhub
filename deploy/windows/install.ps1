@@ -2,6 +2,9 @@
 #   powershell -ExecutionPolicy Bypass -File deploy\windows\install.ps1
 # Ne yapar: Python sanal ortamı (venv) kurar, paketleri yükler, .env yoksa örnekten oluşturur, veritabanı tablolarını ve planı yükler (seed).
 $ErrorActionPreference = "Stop"
+# Python her yerde UTF-8 kullansın: Türkçe bölge ayarında çıktı cp1252 olur ve 'ı' gibi harfler UnicodeEncodeError verir.
+$env:PYTHONUTF8 = "1"
+try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
 $Root = (Resolve-Path "$PSScriptRoot\..\..").Path
 Set-Location $Root
 Write-Host "Repo: $Root"

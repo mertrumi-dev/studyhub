@@ -3,6 +3,9 @@
 # Servis durumu + sağlık kontrolü + .env anahtarları (değer değil) + DB sayıları + son senkronlar + logların sonu.
 # Gizli değerler maskelenir. Rapor doctor.txt'ye yazılır ve panoya kopyalanır → Mac'te Claude Code'a yapıştır.
 $ErrorActionPreference = "Continue"
+# Python her yerde UTF-8 kullansın: Türkçe bölge ayarında çıktı cp1252 olur ve 'ı' gibi harfler UnicodeEncodeError verir.
+$env:PYTHONUTF8 = "1"
+try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
 $Root = (Resolve-Path "$PSScriptRoot\..\..").Path
 Set-Location $Root
 $out = New-Object System.Collections.Generic.List[string]

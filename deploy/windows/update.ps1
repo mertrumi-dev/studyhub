@@ -5,6 +5,9 @@
 # .env, .venv, data\explainers, logs ASLA üzerine yazılmaz.
 param([string]$Archive = "")
 $ErrorActionPreference = "Stop"
+# Python her yerde UTF-8 kullansın: Türkçe bölge ayarında çıktı cp1252 olur ve 'ı' gibi harfler UnicodeEncodeError verir.
+$env:PYTHONUTF8 = "1"
+try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
 $Root = (Resolve-Path "$PSScriptRoot\..\..").Path
 Set-Location $Root
 $py = "$Root\.venv\Scripts\python.exe"
