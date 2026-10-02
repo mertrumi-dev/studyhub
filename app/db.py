@@ -14,15 +14,24 @@ engine = create_engine(DATABASE_URL, future=True, pool_pre_ping=True)
 
 
 @event.listens_for(Session, "before_flush")
-def _fit_strings(session, ctx, instances):
-    """PostgreSQL VARCHAR(n) sınırını aşan metni reddeder (SQLite sessizce kabul eder).
-    LMS/mail'den gelen uzun bir başlık tüm turu çökertmesin diye yazmadan önce sınıra kırp."""
+def _clean_strings(session, ctx, instances):
+    """PostgreSQL'in reddettiği metinleri yazmadan önce düzelt (SQLite ikisini de sessizce kabul eder):
+    - NUL (\\x00) karakteri: pypdf bazı PDF'lerden çıkarır; text alanında yasak.
+    - VARCHAR(n) sınırını aşan metin: sınıra kırpılır.
+    Tek bir bozuk kayıt (LMS dosyası, mail) bütün turu geri aldırmasın diye merkezi tek yer burası."""
     for obj in list(session.new) + list(session.dirty):
         for attr in inspect(obj).mapper.column_attrs:
-            n = getattr(attr.columns[0].type, "length", None) if isinstance(attr.columns[0].type, String) else None
+            typ = attr.columns[0].type
+            if not isinstance(typ, String):        # Text de String'in alt sınıfı
+                continue
             v = getattr(obj, attr.key, None)
-            if n and isinstance(v, str) and len(v) > n:
-                setattr(obj, attr.key, v[:n])
+            if not isinstance(v, str):
+                continue
+            w = v.replace("\x00", "") if "\x00" in v else v
+            if typ.length and len(w) > typ.length:
+                w = w[:typ.length]
+            if w is not v:
+                setattr(obj, attr.key, w)
 
 
 SessionLocal = scoped_session(sessionmaker(bind=engine, autoflush=False, expire_on_commit=False, future=True))
