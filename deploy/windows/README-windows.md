@@ -85,6 +85,17 @@ Claude Code Mac'te, uygulama VDS'te. Aradaki köprü sensin:
    powershell -ExecutionPolicy Bypass -File deploy\windows\update.ps1 -Archive "$env:USERPROFILE\Desktop\studyhub_update.tar.gz"
    ```
    Servisleri durdurur → kodu kopyalar (`.env`, `.venv`, `logs`, `data\explainers` korunur) → paketler → seed → servisleri başlatır → rapor. Bir adım hata verirse servisler eski kodla yeniden açılır.
+### Otomatik güncelleme (önerilen; bir kez kurulur)
+GitHub'da `main`'e merge edilen her değişiklik en geç 5 dakika içinde VDS'e kendiliğinden gelir; yukarıdaki elle aktarma gerekmez.
+1. GitHub → Settings → Developer settings → Fine-grained tokens → Generate: yalnızca `mertrumi-dev/studyhub`, izin **Contents: Read-only**.
+2. VDS'te (yönetici PowerShell):
+   ```powershell
+   cd C:\studyhub\studyhub
+   powershell -ExecutionPolicy Bypass -File deploy\windows\autoupdate-setup.ps1
+   ```
+   Token'ı sorar (ekranda görünmez), kodu `main` ile eşitlemeden önce farkları gösterip onay ister, `update.ps1`'i çalıştırır ve `StudyhubAutoUpdate` görevini (SYSTEM, 5 dakikada bir) kurar.
+3. `autoupdate.ps1` her çalışmada yalnızca `git fetch` yapar; yeni commit varsa `update.ps1`'i çağırır. Her commit **bir kez** denenir (hata olursa servisler sürekli yeniden başlatılmaz). Log: `logs\autoupdate.log`; özet doctor raporunda.
+
 4. **Sorun varsa:**
    ```powershell
    powershell -ExecutionPolicy Bypass -File deploy\windows\doctor.ps1

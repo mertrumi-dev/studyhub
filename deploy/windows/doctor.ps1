@@ -35,6 +35,11 @@ if (Test-Path $py) {
   foreach ($l in $pyout) { Add-Line ([string]$l) }
 } else { Add-Line "--- Python: .venv yok (install.ps1 çalıştırılmamış)" }
 
+Add-Line "--- Otomatik güncelleme"
+$task = Get-ScheduledTask -TaskName "StudyhubAutoUpdate" -ErrorAction SilentlyContinue
+if ($task) { Add-Line ("görev: " + $task.State) } else { Add-Line "görev: kurulu değil (autoupdate-setup.ps1)" }
+if (Test-Path "$Root\logs\autoupdate.log") { Get-Content "$Root\logs\autoupdate.log" -Tail 8 | ForEach-Object { Add-Line $_ } }
+
 foreach ($n in "StudyhubWeb","StudyhubWorker") {
   $f = "$Root\logs\$n.log"
   Add-Line "--- $n.log (son 40 satır)"
