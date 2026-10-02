@@ -5,7 +5,7 @@
 Kaan'ın kişisel canlı çalışma paneli: bootcamp planı (54 takvim haftası: 40 içerik + 14 vize/final kampı) + ABÜ ders programı + LMS (Moodle HTML scraping) + Outlook (Microsoft Graph, device code) + Anthropic API özetleri + hoca dosyalarından Türkçe konu anlatımı PDF'leri.
 
 ## Çalışma ortamı — ÖNEMLİ
-- **Claude Code Mac'te ya da bulutta çalışır**, VDS'te değil. Uygulama **Windows Server VDS**'te çalışır (Docker'sız): PostgreSQL 16 servisi + `StudyhubWeb` (waitress, `serve.py`) + `StudyhubWorker` (`python -m worker.run`), NSSM servisleri.
+- **Claude Code Mac'te, bulutta ve VDS'te (Remote Control) çalışabilir**; bulut oturumunun VDS'e doğrudan erişimi yok. Uygulama **Windows Server VDS**'te çalışır (Docker'sız): PostgreSQL 16 servisi + `StudyhubWeb` (waitress, `serve.py`) + `StudyhubWorker` (`python -m worker.run`), NSSM servisleri.
 - **VDS'e erişimin YOK** (SSH yok). Dağıtım otomatik: `main`'e merge edilen her commit en geç 5 dk içinde VDS'e gelir (`StudyhubAutoUpdate` görevi → `deploy/windows/autoupdate.ps1` → `update.ps1`; log `logs\autoupdate.log`). Bu yüzden:
   1. Değişikliği yap ve **PostgreSQL 16 + Python 3.12 ile test et** (SQLite FK ve uzunluk kontrollerini atlıyor).
   2. PR aç, **PR linkini thread'e ayrı satırda at**; Kaan merge eder.
