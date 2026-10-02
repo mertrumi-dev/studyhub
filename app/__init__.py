@@ -4,7 +4,7 @@ from functools import wraps
 from flask import Flask, jsonify, request, send_from_directory, Response
 from sqlalchemy import func
 from .db import SessionLocal, init_db
-from .models import (Course, ClassSlot, Attendance, Week, Block, GateCheck, Review, LmsItem, Assignment, Mail, Note, Setting, SyncLog)
+from .models import (Course, ClassSlot, Attendance, Week, Block, GateCheck, Review, LmsItem, Assignment, Mail, Note, Setting, SyncLog, utcnow)
 
 DAYNAMES = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
@@ -141,7 +141,7 @@ def create_app():
     def api_block(bid):
         s = SessionLocal(); b = s.get(Block, bid); j = request.json or {}
         if "done" in j:
-            b.done = bool(j["done"]); b.done_at = datetime.utcnow() if b.done else None
+            b.done = bool(j["done"]); b.done_at = utcnow() if b.done else None
         if "note" in j:
             b.note = j["note"]
         s.commit(); return jsonify(ser_block(b))
@@ -206,7 +206,7 @@ def create_app():
         if not title:
             return jsonify(error="başlık gerekli"), 400
         # "Ders yok" seçilince arayüz "" gönderir; foreign key için boş kod yerine NULL yaz (PostgreSQL "" kodunu reddeder).
-        a = Assignment(course_code=j.get("course") or None, source="manual", source_key=f"manual:{datetime.utcnow().timestamp()}", title=title, due=datetime.fromisoformat(j["due"]) if j.get("due") else None, description=j.get("description"))
+        a = Assignment(course_code=j.get("course") or None, source="manual", source_key=f"manual:{utcnow().timestamp()}", title=title, due=datetime.fromisoformat(j["due"]) if j.get("due") else None, description=j.get("description"))
         s.add(a); s.commit(); return jsonify(id=a.id)
 
     @app.post("/api/assignments/<int:aid>")

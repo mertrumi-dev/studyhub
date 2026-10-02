@@ -1,9 +1,15 @@
 """SQLAlchemy modelleri. Tek kullanıcı (Kaan) — kullanıcı tablosu yok."""
-from datetime import datetime, date
+from datetime import datetime, date, timezone
 from sqlalchemy import (Column, Integer, String, Text, Boolean, Date, DateTime, ForeignKey, JSON, UniqueConstraint)
 from sqlalchemy.orm import declarative_base, relationship
 
 Base = declarative_base()
+
+
+def utcnow():
+    """Şu anki UTC zamanı, saat dilimi bilgisi olmadan (naive). Tablolardaki DateTime sütunları böyle saklanıyor.
+    datetime.utcnow() aynı değeri verir ama Python 3.12'de kullanımdan kalkıyor (DeprecationWarning)."""
+    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
 class Course(Base):
@@ -107,7 +113,7 @@ class Review(Base):
     errors = Column(Text)
     gate = Column(String(10))
     scores = Column(JSON)                                      # {concept:1..5, coding:.., debugging:.., problem:.., consistency:..}
-    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    updated_at = Column(DateTime, default=utcnow, onupdate=utcnow)
 
 
 class LmsItem(Base):
@@ -124,7 +130,7 @@ class LmsItem(Base):
     mime = Column(String(120))
     size = Column(Integer)
     section = Column(String(120))
-    first_seen = Column(DateTime, default=datetime.utcnow)
+    first_seen = Column(DateTime, default=utcnow)
     text = Column(Text)                                        # çıkarılmış metin (özet için)
     summary = Column(Text)                                     # modelin özeti
     lecture_date = Column(Date)                                # hangi derse ait (tahmin)
@@ -145,7 +151,7 @@ class Assignment(Base):
     url = Column(String(500))
     description = Column(Text)
     status = Column(String(16), default="open")                # open | done | ignored
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime, default=utcnow)
 
 
 class Mail(Base):
@@ -169,7 +175,7 @@ class Note(Base):
     """Önemli notlar sekmesi: sistemin ürettiği + kullanıcının yazdığı."""
     __tablename__ = "notes"
     id = Column(Integer, primary_key=True)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime, default=utcnow)
     kind = Column(String(20))                                  # system | user
     course_code = Column(String(16))
     title = Column(String(300))
@@ -188,7 +194,7 @@ class Setting(Base):
 class SyncLog(Base):
     __tablename__ = "sync_log"
     id = Column(Integer, primary_key=True)
-    at = Column(DateTime, default=datetime.utcnow)
+    at = Column(DateTime, default=utcnow)
     source = Column(String(20))
     ok = Column(Boolean)
     message = Column(Text)

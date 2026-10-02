@@ -2,7 +2,7 @@
 import os, sys, time, logging, re
 from datetime import datetime, date, timedelta
 from app.db import SessionLocal, init_db
-from app.models import Course, LmsItem, Assignment, Mail, Note, SyncLog, Block, Week, Setting
+from app.models import Course, LmsItem, Assignment, Mail, Note, SyncLog, Block, Week, Setting, utcnow
 from . import moodle, extract, summarize, outlook, explain
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
@@ -211,14 +211,14 @@ def _reset_ai_markers(s):
     s.query(LmsItem).filter(LmsItem.summary == "").update({LmsItem.summary: None})
     s.query(LmsItem).filter(LmsItem.explainer_md == "").update({LmsItem.explainer_md: None})
     s.query(Block).filter(Block.summary == "").update({Block.summary: None})
-    s.add(Setting(key="ai_reset_done", value=datetime.utcnow().isoformat())); s.commit()
+    s.add(Setting(key="ai_reset_done", value=utcnow().isoformat())); s.commit()
 
 
 def _lms_due(s, now_tr):
     if LMS_QUIET[0] <= now_tr.hour < LMS_QUIET[1]:
         return False
     last = s.query(SyncLog).filter_by(source="lms").order_by(SyncLog.at.desc()).first()
-    return not last or (datetime.utcnow() - last.at).total_seconds() >= LMS_INTERVAL - 60
+    return not last or (utcnow() - last.at).total_seconds() >= LMS_INTERVAL - 60
 
 
 def once(lms=True):
