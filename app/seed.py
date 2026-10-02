@@ -31,6 +31,9 @@ def seed():
         if not row:
             row = Week(n=w["n"]); s.add(row)
             row.lab_week = bool(w.get("lab_default"))
+            # autoflush kapalı ve Week↔Block arasında relationship yok: SQLAlchemy insert sırasını bilmez.
+            # PostgreSQL foreign key'i denetler (SQLite denetlemez), bu yüzden haftayı bloklardan önce yaz.
+            s.flush()
         row.kind = w.get("kind", "content")
         for k in ("title", "dates", "template", "month", "semester", "badge", "plain", "goal", "why", "topics", "resources", "practice", "counts", "assignment", "project", "uni", "gate"):
             setattr(row, k, w[k])

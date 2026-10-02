@@ -18,6 +18,7 @@ if (-not $py) { throw "Python bulunamadı. Önce: winget install -e --id Python.
 if (-not (Test-Path ".venv")) { & $py.Source -m venv .venv }
 & .\.venv\Scripts\python.exe -m pip install --upgrade pip
 & .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+if ($LASTEXITCODE -ne 0) { throw "pip install başarısız" }
 
 # 3) .env
 if (-not (Test-Path ".env")) {
@@ -31,4 +32,6 @@ New-Item -ItemType Directory -Force -Path "$Root\data\explainers" | Out-Null
 
 # 5) veritabanı bağlantısı + seed (plan/ders programı yüklenir; kullanıcı verisi korunur)
 & .\.venv\Scripts\python.exe -m app.seed
+# $ErrorActionPreference harici programların hatasını yakalamaz; çıkış kodunu elle kontrol et.
+if ($LASTEXITCODE -ne 0) { throw "seed başarısız (yukarıdaki hataya bak)" }
 Write-Host "Kurulum tamam. Test: .\.venv\Scripts\python.exe serve.py  → tarayıcıda http://127.0.0.1:8000" -ForegroundColor Green
