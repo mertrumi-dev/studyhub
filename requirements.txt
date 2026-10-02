@@ -11,3 +11,4 @@ fpdf2==2.8.*
 waitress==3.*
 python-dotenv==1.*
 truststore>=0.10
+tzdata>=2024.1
