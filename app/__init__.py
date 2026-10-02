@@ -202,7 +202,11 @@ def create_app():
     @auth_required
     def api_assignment_add():
         s = SessionLocal(); j = request.json
-        a = Assignment(course_code=j.get("course"), source="manual", source_key=f"manual:{datetime.utcnow().timestamp()}", title=j["title"], due=datetime.fromisoformat(j["due"]) if j.get("due") else None, description=j.get("description"))
+        title = (j.get("title") or "").strip()
+        if not title:
+            return jsonify(error="başlık gerekli"), 400
+        # "Ders yok" seçilince arayüz "" gönderir; foreign key için boş kod yerine NULL yaz (PostgreSQL "" kodunu reddeder).
+        a = Assignment(course_code=j.get("course") or None, source="manual", source_key=f"manual:{datetime.utcnow().timestamp()}", title=title, due=datetime.fromisoformat(j["due"]) if j.get("due") else None, description=j.get("description"))
         s.add(a); s.commit(); return jsonify(id=a.id)
 
     @app.post("/api/assignments/<int:aid>")

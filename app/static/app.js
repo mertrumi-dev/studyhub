@@ -164,7 +164,7 @@
       ${list.map(row).join('') || '<div class="muted">Kayıt yok.</div>'}`;
     main.querySelectorAll('[data-st]').forEach(b => b.onclick = async () => { await api('/api/assignments/' + b.closest('.assign').dataset.id, { status: b.dataset.st }); render(); });
     main.querySelectorAll('.assign').forEach((el, i) => el.dataset.id = list[i].id);
-    $('#a-add').onclick = async () => { await api('/api/assignments', { course: $('#a-course').value, title: $('#a-title').value, due: $('#a-due').value || null }); render(); };
+    $('#a-add').onclick = async () => { if (!$('#a-title').value.trim()) { alert('Ödev başlığı gerekli'); return; } await api('/api/assignments', { course: $('#a-course').value, title: $('#a-title').value, due: $('#a-due').value || null }); render(); };
   }
 
   // ---------- NOTLAR ----------
