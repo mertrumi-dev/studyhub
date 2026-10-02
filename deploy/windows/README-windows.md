@@ -88,12 +88,12 @@ Claude Code Mac'te, uygulama VDS'te. Aradaki köprü sensin:
 ### Otomatik güncelleme (önerilen; bir kez kurulur)
 GitHub'da `main`'e merge edilen her değişiklik en geç 5 dakika içinde VDS'e kendiliğinden gelir; yukarıdaki elle aktarma gerekmez.
 1. GitHub → Settings → Developer settings → Fine-grained tokens → Generate: yalnızca `mertrumi-dev/studyhub`, izin **Contents: Read-only**.
-2. VDS'te (yönetici PowerShell):
+2. Token'ı GitHub'daki **kopyala ikonuyla** al, Notepad'le `Desktop\gh.txt` olarak kaydet (RDP'de konsola yapıştırma tokenı bozabiliyor). VDS'te (yönetici PowerShell):
    ```powershell
    cd C:\studyhub\studyhub
-   powershell -ExecutionPolicy Bypass -File deploy\windows\autoupdate-setup.ps1
+   powershell -ExecutionPolicy Bypass -File deploy\windows\autoupdate-setup.ps1 -TokenFile "$env:USERPROFILE\Desktop\gh.txt"
    ```
-   Token'ı sorar (ekranda görünmez), kodu `main` ile eşitlemeden önce farkları gösterip onay ister, `update.ps1`'i çalıştırır ve `StudyhubAutoUpdate` görevini (SYSTEM, 5 dakikada bir) kurar.
+   Token'ın biçimini denetler (hatalıysa yalnızca parça uzunluklarını gösterir), kodu `main` ile eşitlemeden önce farkları gösterip onay ister, `update.ps1`'i çalıştırır ve `StudyhubAutoUpdate` görevini (SYSTEM, 5 dakikada bir) kurar. Başarılı olunca `gh.txt` silinir. `-TokenFile` verilmezse token konsoldan sorulur.
 3. `autoupdate.ps1` her çalışmada yalnızca `git fetch` yapar; yeni commit varsa `update.ps1`'i çağırır. Her commit **bir kez** denenir (hata olursa servisler sürekli yeniden başlatılmaz). Log: `logs\autoupdate.log`; özet doctor raporunda.
 
 4. **Sorun varsa:**
