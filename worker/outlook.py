@@ -58,8 +58,9 @@ def fetch_recent(limit=40):
                      headers={"Authorization": f"Bearer {tok}", "Prefer": 'outlook.body-content-type="text"'}, timeout=60)
     r.raise_for_status()
     out = []
+    # received: saat dilimsiz UTC (diğer tüm zaman alanları gibi; arayüz sonuna "Z" ekleyip yerel saate çevirir)
     for m in r.json().get("value", []):
-        out.append(dict(graph_id=m["id"], received=datetime.fromisoformat(m["receivedDateTime"].replace("Z", "+00:00")),
+        out.append(dict(graph_id=m["id"], received=datetime.fromisoformat(m["receivedDateTime"].replace("Z", "+00:00")).replace(tzinfo=None),
                         sender=(m.get("from") or {}).get("emailAddress", {}).get("address", ""), subject=m.get("subject", ""),
                         preview=m.get("bodyPreview", ""), body=(m.get("body") or {}).get("content", "")))
     return out

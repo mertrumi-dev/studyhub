@@ -164,7 +164,7 @@
       ${list.map(row).join('') || '<div class="muted">Kayıt yok.</div>'}`;
     main.querySelectorAll('[data-st]').forEach(b => b.onclick = async () => { await api('/api/assignments/' + b.closest('.assign').dataset.id, { status: b.dataset.st }); render(); });
     main.querySelectorAll('.assign').forEach((el, i) => el.dataset.id = list[i].id);
-    $('#a-add').onclick = async () => { await api('/api/assignments', { course: $('#a-course').value, title: $('#a-title').value, due: $('#a-due').value || null }); render(); };
+    $('#a-add').onclick = async () => { if (!$('#a-title').value.trim()) { alert('Ödev başlığı gerekli'); return; } await api('/api/assignments', { course: $('#a-course').value, title: $('#a-title').value, due: $('#a-due').value || null }); render(); };
   }
 
   // ---------- NOTLAR ----------
@@ -175,7 +175,7 @@
       ${notes.map(n => `<div class="card" data-note="${n.id}"><div class="row"><span class="badge ${n.kind === 'system' ? 'sys' : 'user'}">${n.kind === 'system' ? 'sistem' : 'ben'}</span>${n.course ? `<strong>${esc(n.course)}</strong>` : ''}<strong>${esc(n.title)}</strong><span class="muted mono">${new Date(n.created_at + 'Z').toLocaleString('tr-TR')}</span>
         <span style="margin-left:auto"><button class="btn small n-pin">${n.pinned ? 'Sabit ✓' : 'Sabitle'}</button> <button class="btn small n-del">Sil</button></span></div><div style="white-space:pre-wrap;margin-top:6px">${esc(n.body)}</div></div>`).join('') || '<div class="muted">Not yok.</div>'}
       <h2>Son mailler</h2>
-      ${mails.map(m => `<div class="card" data-mail="${m.id}" style="${m.read ? 'opacity:.7' : ''}"><div class="row"><span class="badge ${m.importance || 'normal'}">${m.importance || '—'}</span><span class="mono">${esc(m.category || '')}</span><strong>${esc(m.subject)}</strong><span class="muted mono">${m.received ? new Date(m.received).toLocaleString('tr-TR') : ''}</span>${m.read ? '' : '<button class="btn small m-read" style="margin-left:auto">Okundu</button>'}</div>
+      ${mails.map(m => `<div class="card" data-mail="${m.id}" style="${m.read ? 'opacity:.7' : ''}"><div class="row"><span class="badge ${m.importance || 'normal'}">${m.importance || '—'}</span><span class="mono">${esc(m.category || '')}</span><strong>${esc(m.subject)}</strong><span class="muted mono">${m.received ? new Date(m.received + 'Z').toLocaleString('tr-TR') : ''}</span>${m.read ? '' : '<button class="btn small m-read" style="margin-left:auto">Okundu</button>'}</div>
         <div class="muted">${esc(m.sender)}</div><div style="margin-top:4px">${esc(m.summary || m.preview || '')}</div>${m.action ? `<div><strong>Yapılacak:</strong> ${esc(m.action)}${m.action_due ? ' — ' + m.action_due.slice(0, 10) : ''}</div>` : ''}</div>`).join('') || '<div class="muted">Mail senkronu henüz yok (Outlook bağlantısı için README).</div>'}
       <h2>LMS'e son eklenenler</h2>
       ${lms.map(i => `<div class="card" data-lms="${i.id}"><div class="row"><strong>${esc(i.course)}</strong><span class="mono">${esc(i.modtype)}</span><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>${i.seen ? '' : '<span class="new" style="background:var(--bad);color:#fff;padding:0 6px;border-radius:999px;font-size:.7rem">yeni</span><button class="btn small l-seen" style="margin-left:auto">Gördüm</button>'}<span class="muted mono">${i.first_seen ? new Date(i.first_seen + 'Z').toLocaleString('tr-TR') : ''}</span></div>
@@ -183,8 +183,8 @@
         ${i.summary ? `<details><summary>Özet</summary><div class="summ">${esc(i.summary)}</div></details>` : ''}</div>`).join('') || '<div class="muted">LMS senkronu henüz çalışmadı.</div>'}`;
     $('#n-add').onclick = async () => { await api('/api/notes', { title: $('#n-title').value || 'Not', body: $('#n-body').value, course: $('#n-course').value || null }); render(); };
     main.querySelectorAll('[data-note]').forEach(el => { $('.n-pin', el).onclick = async () => { await api('/api/notes/' + el.dataset.note, { pinned: !$('.n-pin', el).textContent.includes('✓') }); render(); }; $('.n-del', el).onclick = async () => { await api('/api/notes/' + el.dataset.note, { delete: true }); render(); }; });
-    main.querySelectorAll('.m-read').forEach(b => b.onclick = async () => { await api('/api/mails/' + b.closest('[data-mail]').dataset.mail + '/read'); render(); });
-    main.querySelectorAll('.l-seen').forEach(b => b.onclick = async () => { await api('/api/lms/' + b.closest('[data-lms]').dataset.lms + '/seen'); render(); });
+    main.querySelectorAll('.m-read').forEach(b => b.onclick = async () => { await api('/api/mails/' + b.closest('[data-mail]').dataset.mail + '/read', {}); render(); });
+    main.querySelectorAll('.l-seen').forEach(b => b.onclick = async () => { await api('/api/lms/' + b.closest('[data-lms]').dataset.lms + '/seen', {}); render(); });
   }
 
   // ---------- REVIEWLER ----------

@@ -3,6 +3,9 @@
 # Servis durumu + sağlık kontrolü + .env anahtarları (değer değil) + DB sayıları + son senkronlar + logların sonu.
 # Gizli değerler maskelenir. Rapor doctor.txt'ye yazılır ve panoya kopyalanır → Mac'te Claude Code'a yapıştır.
 $ErrorActionPreference = "Continue"
+# Python her yerde UTF-8 kullansın: Türkçe bölge ayarında çıktı cp1252 olur ve 'ı' gibi harfler UnicodeEncodeError verir.
+$env:PYTHONUTF8 = "1"
+try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
 $Root = (Resolve-Path "$PSScriptRoot\..\..").Path
 Set-Location $Root
 $out = New-Object System.Collections.Generic.List[string]
@@ -31,6 +34,11 @@ if (Test-Path $py) {
   $pyout = & $py -m tools.doctor 2>&1
   foreach ($l in $pyout) { Add-Line ([string]$l) }
 } else { Add-Line "--- Python: .venv yok (install.ps1 çalıştırılmamış)" }
+
+Add-Line "--- Otomatik güncelleme"
+$task = Get-ScheduledTask -TaskName "StudyhubAutoUpdate" -ErrorAction SilentlyContinue
+if ($task) { Add-Line ("görev: " + $task.State) } else { Add-Line "görev: kurulu değil (autoupdate-setup.ps1)" }
+if (Test-Path "$Root\logs\autoupdate.log") { Get-Content "$Root\logs\autoupdate.log" -Tail 8 | ForEach-Object { Add-Line $_ } }
 
 foreach ($n in "StudyhubWeb","StudyhubWorker") {
   $f = "$Root\logs\$n.log"

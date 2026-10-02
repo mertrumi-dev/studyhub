@@ -7,7 +7,9 @@ from . import moodle, extract, summarize, outlook, explain
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 log = logging.getLogger("worker")
-INTERVAL = int(os.environ.get("SYNC_INTERVAL_MIN", "15")) * 60
+INTERVAL = int(os.environ.get("SYNC_INTERVAL_MIN", "15")) * 60          # tur aralığı (Outlook, özetler)
+LMS_INTERVAL = int(os.environ.get("LMS_INTERVAL_MIN", "60")) * 60      # LMS taraması daha seyrek: okul sunucusunu yormamak için
+LMS_QUIET = (0, 7)                                                     # bu saatler arasında (İstanbul) LMS taranmaz
 MAX_FILE = int(os.environ.get("MAX_FILE_MB", "40")) * 1_000_000
 
 
@@ -20,8 +22,13 @@ def _note(s, course, title, body, ref_type=None, ref_id=None, pinned=False):
 
 
 # ---------------- LMS ----------------
+def _ai_enabled():
+    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+
+
 def sync_lms(s):
-    m = moodle.Moodle(); m.login()
+    m = moodle.shared()
+    before = m.requests
     courses = {c.lms_id: c for c in s.query(Course).filter(Course.lms_id != None).all()}
     new_items = 0
     for lms_id, course in courses.items():
@@ -39,10 +46,9 @@ def sync_lms(s):
             s.add(row); s.flush(); new_items += 1
             if it["modtype"] == "resource":
                 try:
-                    f = m.resolve_file(it["cmid"]); row.file_url, row.file_name, row.mime, row.size = f["file_url"], f["file_name"], f["mime"], f["size"]
-                    if f["size"] and f["size"] <= MAX_FILE:
-                        data = m.download(f["file_url"], MAX_FILE)
-                        row.text = extract.extract(data, f["mime"], f["file_name"])[:60000]
+                    f = m.fetch_resource(it["cmid"], MAX_FILE); row.file_url, row.file_name, row.mime, row.size = f["file_url"], f["file_name"], f["mime"], min(f["size"], 2**31 - 1)
+                    if f["data"]:
+                        row.text = extract.extract(f["data"], f["mime"], f["file_name"])[:60000]
                 except Exception as e:
                     log.warning("dosya alınamadı %s: %s", it["name"], e)
             elif it["modtype"] in ("assign", "quiz"):
@@ -68,6 +74,7 @@ def sync_lms(s):
         s.commit()
     except Exception as e:
         log.warning("takvim alınamadı: %s", e)
+    log.info("LMS: %d istek bu turda", m.requests - before)
     return new_items
 
 
@@ -113,6 +120,8 @@ def _parse_due(txt):
 
 # ---------------- Özetler ----------------
 def summarize_pending(s, limit=6):
+    if not _ai_enabled():
+        return 0  # anahtar yokken hiçbir şeyi "özetlendi" diye işaretleme; anahtar eklenince hepsi işlenir
     n = 0
     for it in s.query(LmsItem).filter(LmsItem.summary == None, LmsItem.text != None).limit(limit).all():
         c = s.query(Course).filter_by(code=it.course_code).one_or_none()
@@ -141,6 +150,8 @@ def summarize_pending(s, limit=6):
 # ---------------- Konu anlatımı PDF'leri ----------------
 def explain_pending(s, limit=4):
     """LMS'e yeni düşen her hoca dosyası için Türkçe konu anlatımı (Markdown + PDF). Metin yoksa slayt görselleri modele verilir."""
+    if not _ai_enabled():
+        return 0  # anahtar yokken LMS'ten dosya indirme ve işaretleme yapma
     n = 0; m = None
     q = s.query(LmsItem).filter(LmsItem.explainer_md == None, LmsItem.modtype == "resource").order_by(LmsItem.first_seen.desc()).limit(limit).all()
     for it in q:
@@ -149,7 +160,7 @@ def explain_pending(s, limit=4):
         data = None
         if not (it.text and len(it.text.strip()) >= 200) and fn.endswith((".pptx", ".pdf")) and it.file_url:
             try:
-                m = m or moodle.Moodle(); (m.login() if not getattr(m, "_logged", False) else None); m._logged = True
+                m = m or moodle.shared()
                 data = m.download(it.file_url, MAX_FILE)
             except Exception as e:
                 log.warning("explain: dosya indirilemedi %s: %s", it.name, e)
@@ -193,9 +204,30 @@ def sync_outlook(s):
     return n
 
 
-def once():
+def _reset_ai_markers(s):
+    """Eski sürüm anahtar yokken boş özet ("") yazıyordu; anahtar ilk kez görülünce bunları bir kez yeniden kuyruğa al."""
+    if not _ai_enabled() or s.get(Setting, "ai_reset_done"):
+        return
+    s.query(LmsItem).filter(LmsItem.summary == "").update({LmsItem.summary: None})
+    s.query(LmsItem).filter(LmsItem.explainer_md == "").update({LmsItem.explainer_md: None})
+    s.query(Block).filter(Block.summary == "").update({Block.summary: None})
+    s.add(Setting(key="ai_reset_done", value=datetime.utcnow().isoformat())); s.commit()
+
+
+def _lms_due(s, now_tr):
+    if LMS_QUIET[0] <= now_tr.hour < LMS_QUIET[1]:
+        return False
+    last = s.query(SyncLog).filter_by(source="lms").order_by(SyncLog.at.desc()).first()
+    return not last or (datetime.utcnow() - last.at).total_seconds() >= LMS_INTERVAL - 60
+
+
+def once(lms=True):
     init_db(); s = SessionLocal()
-    for name, fn in (("lms", sync_lms), ("outlook", sync_outlook), ("summarize", summarize_pending), ("explain", explain_pending)):
+    _reset_ai_markers(s)
+    steps = [("outlook", sync_outlook), ("summarize", summarize_pending), ("explain", explain_pending)]
+    if lms:
+        steps.insert(0, ("lms", sync_lms))
+    for name, fn in steps:
         try:
             r = fn(s); _log(s, name, True, f"{r} yeni")
             log.info("%s: %s", name, r)
@@ -204,9 +236,21 @@ def once():
     s.close()
 
 
+def loop():
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("Europe/Istanbul")
+    while True:
+        init_db(); s = SessionLocal()
+        try:
+            lms = _lms_due(s, datetime.now(tz))
+        finally:
+            s.close()
+        once(lms=lms)
+        time.sleep(INTERVAL)
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "once":
         once()
     else:
-        while True:
-            once(); time.sleep(INTERVAL)
+        loop()
