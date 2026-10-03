@@ -1,4 +1,4 @@
-# Proje durumu — 30 Eylül 2026
+# Proje durumu — 2 Ekim 2026
 
 İki repo, tek sistem:
 
@@ -54,21 +54,20 @@ MATH1001 → BUders Calculus-1 · PHYS1001 → Rehber Mühendis Genel Fizik I (+
 - Windows desteği: waitress (`serve.py`), python-dotenv, `install.ps1`, `services.ps1` (NSSM), `update.ps1` (güvenli güncelleme, hata olursa servisleri eski kodla açar), `doctor.ps1` (maskeli teşhis raporu), `/healthz`.
 - Test edilenler (bulutta, SQLite ile): seed (54 hafta / 1159 blok), API uçları, auth, waitress, healthz, doctor, şifre maskeleme, PDF üretimi, 4 PowerShell scriptinin sözdizimi.
 
-**Henüz gerçek ortamda test edilmeyenler (dürüst liste):**
-- LMS'e **sunucudan** giriş (`MOODLE_USER/PASS`). Önceki taramalar Kaan'ın tarayıcı oturumuyla yapıldı; okul SSO kullanıyorsa `MOODLE_SESSION` çerez yoluna geçilecek.
-- Outlook: Azure app registration + okul tenant'ının üçüncü taraf uygulamaya izin verip vermediği bilinmiyor. Vermezse plan B: Outlook kuralı → Gmail → IMAP.
-- Konu anlatımı PDF'lerinin gerçek hoca dosyalarıyla kalitesi; Windows'ta Arial fontuyla PDF.
-- PowerShell scriptlerinin gerçek Windows'ta çalışması (yalnızca sözdizimi kontrol edildi).
+**Gerçek ortamda doğrulananlar (2 Ekim 2026, VDS):**
+- PostgreSQL 16 (`initdb --locale=C`, `C:\pgdata16`), Python 3.12.10, NSSM; servisler `StudyhubWeb`, `StudyhubWorker`, `postgresql-x64-16` çalışıyor, `/healthz` 200.
+- Seed: 54 hafta / 1159 blok. Saat dilimi "Turkey Standard Time" (+ `tzdata`).
+- LMS sunucudan giriş çalışıyor (SSL için `truststore`). PostgreSQL'in reddettiği NUL bayt ve VARCHAR taşmaları `app/db.py`'de merkezi olarak temizleniyor. LMS saatte bir taranıyor (`LMS_INTERVAL_MIN=60`, gece 00–07 arası tarama yok, istekler arası 1.5 sn); durum `sync_log` tablosunda tutuluyor, canlı logla doğrulandı.
+- Erişim: Tailscale → https://studyhub.tail815e76.ts.net (yalnızca tailnet; telefon ve Mac çalışıyor). Mac'te Tailscale yalnızca OpenVPN kapalıyken çalışıyor.
+- Otomatik güncelleme: `StudyhubAutoUpdate` görevi (SYSTEM, 5 dk) `main`'i salt-okunur fine-grained token ile kontrol eder, yeni commit'te `update.ps1`'i çalıştırır; log `logs\autoupdate.log`. PR #3 ile uçtan uca denendi.
 
-**VDS kurulum durumu (Windows Server, SSH yok, Claude Code yalnızca Mac'te):**
-- [x] Kod VDS'te: `C:\studyhub\studyhub`
-- [x] PostgreSQL 16 program dosyaları kuruldu; **winget kurulumu `initdb`'de düştü** (kök neden logdan kanıtlandı: `locale name "Turkish_Türkiye.1252" contains non-ASCII characters`).
-- [ ] Elle `initdb --locale=C` → `C:\pgdata16`, servis `postgresql-x64-16`, `studyhub` kullanıcı/DB (komutlar verildi, sonucu bekleniyor)
-- [ ] Python 3.12 + NSSM → `install.ps1` → `.env` → seed → `serve.py` testi → `worker.run once` → `services.ps1` → `doctor.ps1`
-- [ ] Dışarıdan erişim: alan adı + Caddy (HTTPS) ya da Tailscale
-- [ ] Outlook bağlantısı (MS_CLIENT_ID + device code)
+**Açık işler:**
+- [ ] Outlook bağlantısı (MS_CLIENT_ID + device code); okul tenant'ı izin vermezse plan B: Outlook kuralı → Gmail → IMAP.
+- [ ] `ANTHROPIC_API_KEY` → özetler ve konu anlatımı PDF'leri (gerçek hoca dosyalarıyla kalite henüz denenmedi).
+- [ ] Tailscale'de VDS (`studyhub`) için key expiry kapatılmalı.
+- [ ] Program tam çalışınca planlanan büyük düzenleme turu.
 
-**Çalışma döngüsü:** Mac'te Claude Code değiştirir ve test eder → güncelleme paketi → Uzak Masaüstü ile VDS'e kopyala → `update.ps1 -Archive ...` → sorun varsa `doctor.ps1` çıktısı Claude Code'a yapıştırılır.
+**Çalışma döngüsü:** Claude değişikliği yapar ve PostgreSQL 16 + Python 3.12 ile test eder → PR açar ve linkini thread'e atar → Kaan merge eder → VDS en geç 5 dk içinde kendini günceller. Sorun olursa `deploy\windows\doctor.ps1` çıktısı (şifreler maskeli). Token yenilerken: tokenı Notepad'le `Desktop\gh.txt`'ye kaydet → `autoupdate-setup.ps1 -TokenFile "$env:USERPROFILE\Desktop\gh.txt"` (konsola yapıştırma tokenı bozabiliyor).
 
 ## 3. Değişmez kurallar
 - Bootcamp **AI-free**: hiçbir asistan bootcamp egzersizini/problemini çözmez; yalnızca yön gösterir. studyhub'daki model çağrıları yalnızca üniversite materyali ve mailler içindir.

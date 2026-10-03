@@ -1,4 +1,4 @@
-import os, json
+import os, json, re
 from datetime import date, datetime, timedelta
 from functools import wraps
 from flask import Flask, jsonify, request, send_from_directory, Response
@@ -53,6 +53,22 @@ def create_app():
                     section=i.section, first_seen=i.first_seen.isoformat() if i.first_seen else None, summary=i.summary, lecture_date=i.lecture_date.isoformat() if i.lecture_date else None, seen=bool(i.seen),
                     explainer=bool(i.explainer_path), explainer_url=(f"/api/lms/{i.id}/explainer" if i.explainer_path else None))
 
+    # Ders çalışması bloğunun metninde geçen derslerin LMS'teki son dosyaları (özet / konu anlatımı) bloğa bağlanır.
+    COURSE_PATTERNS = [("MATH1001", r"Matematik I\b"), ("PHYS1001", r"Fizik I\b"), ("PHYS1002", r"Fizik II\b"),
+                       ("CS1001", r"CS 1001"), ("CS1011", r"CS 1011|Etik"), ("ENEN1001", r"İngilizce")]
+
+    def materials_for(s, text, cache, per_course=2):
+        out = []
+        for code, pat in COURSE_PATTERNS:
+            if not re.search(pat, text or ""):
+                continue
+            if code not in cache:
+                q = (s.query(LmsItem).filter(LmsItem.course_code == code, (LmsItem.summary != None) | (LmsItem.explainer_path != None))
+                     .order_by(LmsItem.first_seen.desc()).limit(per_course).all())
+                cache[code] = [ser_item(i) for i in q]
+            out += cache[code]
+        return out
+
     def day_payload(s, d):
         wd = d.weekday()
         uw = uni_week_of(s, d)
@@ -72,6 +88,10 @@ def create_app():
             classes.append(dict(slot_id=sl.id, code=sl.course_code, name=c.name if c else sl.course_code, start=sl.start, end=sl.end, room=sl.room, biweekly=sl.biweekly,
                                 attended=None if not att else att.attended, note=att.note if att else None, uni_week=uw, topic=topic, latest=items))
         blocks = [ser_block(b) for b in s.query(Block).filter_by(on_date=d).order_by(Block.time).all()]
+        cache = {}
+        for b in blocks:
+            if b["kind"] == "uni_study":
+                b["materials"] = materials_for(s, b["text"], cache)
         w = week_of(s, d)
         return dict(date=d.isoformat(), dayname=DAYNAMES[wd], uni_week=uw, lab_week=lab, week_n=w.n if w else None, week_title=w.title if w else None, classes=classes, blocks=blocks)
 
@@ -129,6 +149,14 @@ def create_app():
                             kind=w.kind or "content", prev_n=(lambda p: p.n if p else None)(s.query(Week).filter(Week.start < w.start).order_by(Week.start.desc()).first()),
                             next_n=(lambda p: p.n if p else None)(s.query(Week).filter(Week.start > w.start).order_by(Week.start.asc()).first()),
                             total=s.query(Week).count()))
+
+    @app.get("/api/weeks")
+    @auth_required
+    def api_weeks():
+        """Yıl haritası için hafif liste: her takvim haftasının türü ve başlangıcı."""
+        s = SessionLocal()
+        return jsonify([dict(n=w.n, kind=w.kind or "content", semester=w.semester, start=w.start.isoformat(), title=w.title, dates=w.dates)
+                        for w in s.query(Week).order_by(Week.start).all()])
 
     @app.post("/api/week/<int:n>/lab")
     @auth_required

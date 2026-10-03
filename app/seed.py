@@ -1,5 +1,9 @@
 """data/ klasöründeki JSON'ları veritabanına yükler. Tekrar çalıştırmak güvenlidir:
-kullanıcı verisi (done, attendance, review, notlar) korunur; plan metinleri güncellenir."""
+kullanıcı verisi (done, attendance, review, notlar) korunur; plan metinleri güncellenir.
+
+Plan değişince (blok saatleri kayınca) geçmiş günler olduğu gibi kalır, bugünden itibaren yeni plan geçerli olur:
+- bugünden önceki bir günde yeni saatli blok eklenmez (o haftanın blokları zaten varsa),
+- bugün ve sonrasında planda artık olmayan bloklar silinir; ama "bitti" işaretli ya da notlu olan blok silinmez."""
 import json, os
 from datetime import date
 from .db import SessionLocal, init_db
@@ -8,7 +12,8 @@ from .models import Course, ClassSlot, Week, Block, Setting
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 
 
-def seed():
+def seed(today=None):
+    today = today or date.today()
     init_db()
     s = SessionLocal()
     uni = json.load(open(os.path.join(DATA, "university.json"), encoding="utf-8"))
@@ -26,6 +31,7 @@ def seed():
         for sl in uni["schedule"]:
             s.add(ClassSlot(course_code=sl["code"], weekday=sl["day"], start=sl["start"], end=sl["end"], room=sl.get("room"), biweekly=sl.get("biweekly", False)))
 
+    removed = kept = 0
     for w in weeks:
         row = s.get(Week, w["n"])
         if not row:
@@ -39,13 +45,24 @@ def seed():
             setattr(row, k, w[k])
         row.start = date.fromisoformat(w["start"])
         existing = {(b.on_date.isoformat(), b.time, b.kind): b for b in s.query(Block).filter_by(week_n=w["n"]).all()}
+        wanted = set()
         for b in w["blocks"]:
             key = (b["date"], b["time"], b["kind"])
+            wanted.add(key)
             row_b = existing.get(key)
             if not row_b:
+                if existing and date.fromisoformat(b["date"]) < today:
+                    continue                                   # geçmiş gün: eski plan tarihte kalsın
                 row_b = Block(week_n=w["n"], on_date=date.fromisoformat(b["date"]), time=b["time"], kind=b["kind"]); s.add(row_b)
             row_b.weekday = b["day"]; row_b.minutes = b["minutes"]; row_b.role = b.get("role", "")
             row_b.text = b["text"]; row_b.steps = b["steps"]; row_b.links = b["links"]; row_b.how = b["how"]; row_b.lab_note = b.get("lab_note")
+        for key, old in existing.items():
+            if key in wanted or old.on_date < today:
+                continue
+            if old.done or (old.note or "").strip():
+                kept += 1                                      # kullanıcı verisi var: silme
+            else:
+                s.delete(old); removed += 1
 
     for k, v in (("semester_start", uni["semester_start"]), ("lab_start", uni["lab_start"]), ("calendar", json.dumps(uni["calendar"])), ("glossary", json.dumps(uni["glossary"], ensure_ascii=False)),
                  ("camps", json.dumps(uni.get("camps", []))), ("videos", json.dumps(uni.get("videos", {}), ensure_ascii=False)), ("video_map", json.dumps(uni.get("video_map", {}), ensure_ascii=False)), ("program_end", uni.get("program_end", ""))):
@@ -55,7 +72,7 @@ def seed():
         else:
             st.value = v
     s.commit(); s.close()
-    print("seed ok:", len(weeks), "weeks")
+    print("seed ok:", len(weeks), "weeks", f"| plandan çıkan blok: {removed} silindi, {kept} korundu (bitti/notlu)" if removed or kept else "")
 
 
 if __name__ == "__main__":
