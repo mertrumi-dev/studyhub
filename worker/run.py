@@ -3,7 +3,7 @@ import os, sys, time, logging, re
 from datetime import datetime, date, timedelta
 from app.db import SessionLocal, init_db
 from app.models import Course, LmsItem, Assignment, Mail, Note, SyncLog, Block, Week, Setting, utcnow
-from . import moodle, extract, summarize, outlook, explain
+from . import moodle, extract, summarize, outlook, imapmail, explain
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 log = logging.getLogger("worker")
@@ -180,7 +180,15 @@ def explain_pending(s, limit=4):
 
 # ---------------- Outlook ----------------
 def sync_outlook(s):
+    """İki kaynak: Graph (okul izin verirse) ve plan B olarak Gmail'e yönlendirilmiş kutu (IMAP)."""
+    known = lambda key: s.query(Mail.id).filter_by(graph_id=key).first() is not None
     mails = outlook.fetch_recent(40)
+    try:
+        mails += imapmail.fetch_recent(40, known=known)
+    except Exception as e:
+        log.warning("IMAP okunamadı: %s", e)
+        if not mails:
+            raise                                      # tek kaynak buysa hata sync_log'a düşsün
     n = 0
     for m in mails:
         if s.query(Mail).filter_by(graph_id=m["graph_id"]).one_or_none():
