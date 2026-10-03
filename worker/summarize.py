@@ -2,7 +2,8 @@
 Not: Bu uygulama bootcamp'in dışında bir araçtır; model yalnızca okul materyalini ve mailleri özetler, bootcamp problemlerini çözmez."""
 import os, json, logging
 log = logging.getLogger("summarize")
-MODEL = os.environ.get("SUMMARY_MODEL", "claude-sonnet-4-5")
+# Özet kısa ve sık: en ucuz model yeter. .env'de boş bırakılırsa bu varsayılan kullanılır.
+MODEL = os.environ.get("SUMMARY_MODEL") or "claude-haiku-4-5"
 
 
 def _client():
