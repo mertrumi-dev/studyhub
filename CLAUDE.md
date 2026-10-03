@@ -20,7 +20,7 @@ Kaan'ın kişisel canlı çalışma paneli: bootcamp planı (54 takvim haftası:
 ## Kod haritası
 - `app/models.py` — tablolar (Week.kind = content|camp; kamp haftası n = 100 + takvim haftası). `app/seed.py` — `data/*.json`'dan idempotent yükleme (kullanıcı verisi korunur).
 - `app/__init__.py` — REST API (/api/day, /api/week, /api/lms/<id>/explainer ...), HTTP Basic auth (APP_PASSWORD).
-- `app/static/` — vanilla JS SPA, 4 sekme (Haftalık program / Ödevler / Önemli notlar / Reviewler).
+- `app/static/` — vanilla JS SPA, 4 sekme (Bugün = ana ekran / Hafta / Ödevler / Notlar); yönlendirme `#/today/<tarih>`, `#/week/<n>`. Renk standardı: Okul mavi, Bootcamp turuncu.
 - `worker/run.py` — tur: sync_lms → sync_outlook → summarize_pending → explain_pending. `worker/explain.py` — konu anlatımı (metin yoksa slayt görselleri → vision) + fpdf2 PDF.
 - `data/weeks.json`, `data/university.json` — plan verisi; ÜRETİLMİŞ dosyalar (kaynak: bootcamp planlama reposu `export.py`). Elle düzenleme yerine orada değiştir.
 

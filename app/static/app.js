@@ -1,210 +1,498 @@
-/* studyhub — vanilla JS istemci. Durum: seçili sekme, seçili tarih. Veri: /api/*. */
+/* studyhub — vanilla JS istemci.
+   Yönlendirme adres çubuğundaki #'tan okunur (geri tuşu çalışsın, sayfa yenilense de aynı yerde kalınsın):
+     #/today/2026-10-05   #/week/4   #/week/4/review   #/assignments   #/notes
+   Veri: /api/* (Flask). Her ekran render* fonksiyonu: API'den çek → HTML üret → olayları bağla. */
 (function () {
+  'use strict';
   const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const main = $('#main');
-  const state = { tab: 'program', date: todayISO(), mode: 'day', weekN: null, status: null };
-  const DAYS = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+  const state = { day: null, week: null, weeks: null, open: new Set(), assignFilter: 'open' };
+  const DAYNAMES = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+  const SHORT = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+  const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
-  function todayISO() { const d = new Date(); return d.toISOString().slice(0, 10); }
-  function fmtDate(iso) { const d = new Date(iso + 'T00:00:00'); return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }); }
-  function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  // ---------- yardımcılar ----------
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Yalnızca http(s) ve site içi yollar bağlantı olur (veride "javascript:" gibi bir şey olsa bile çalışmaz).
+  const safeUrl = u => (/^(https?:\/\/|\/)/i.test(String(u || '')) ? esc(u) : '#');
+  const pad = n => String(n).padStart(2, '0');
+  // Yerel tarih (toISOString UTC verir; Türkiye'de gece 00:00–03:00 arası "dün" çıkardı).
+  const localISO = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const todayISO = () => localISO(new Date());
+  const parseISO = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+  const addDays = (iso, n) => { const d = parseISO(iso); d.setDate(d.getDate() + n); return localISO(d); };
+  const weekdayIdx = iso => (parseISO(iso).getDay() + 6) % 7;            // Pazartesi = 0
+  const mondayOf = iso => addDays(iso, -weekdayIdx(iso));
+  const fmtLong = iso => parseISO(iso).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
+  const fmtShort = iso => `${iso.slice(8)}.${iso.slice(5, 7)}`;
+  const fmtH = m => { const h = m / 60; return (Number.isInteger(h) ? h : h.toFixed(1)).toString().replace('.', ',') + ' sa'; };
+  const toMin = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + (m || 0); };
+  const range = t => { const p = String(t || '').split(/[–-]/); return [toMin(p[0]), toMin(p[1] || p[0])]; };
+  const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+  const utc = s => (s ? new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(s) ? s : s + 'Z') : null);   // sunucu UTC'yi eksiz yazar
+
   async function api(path, body) {
     const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
-    if (!r.ok) throw new Error(path + ' ' + r.status);
+    if (!r.ok) throw new Error(`${path} → ${r.status}`);
     return r.json();
   }
-  function shift(iso, n) { const d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+  let toastTimer;
+  function toast(msg) {
+    let t = $('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3000);
+  }
+  // POST'u dene; hata olursa kullanıcıya söyle ve false dön (sessizce kaybolan kayıt olmasın).
+  async function save(path, body) {
+    try { await api(path, body); return true; } catch (e) { toast('Kaydedilemedi: ' + e.message); return false; }
+  }
 
-  // ---------- durum şeridi ----------
+  // Blok metninden kısa başlık: ilk cümle ya da ':' öncesi; çok uzunsa ' — ' öncesi; o da olmazsa kelimeden kes.
+  function shortTitle(text) {
+    const t = String(text || '').trim();
+    const first = (...seps) => seps.map(s => t.indexOf(s, 12)).filter(i => i > 0).sort((a, b) => a - b)[0];
+    const p1 = first('. ', ': ');
+    if (p1 && p1 <= 90) return t.slice(0, p1);
+    const p2 = first(' — ');
+    if (p2 && p2 <= 90) return t.slice(0, p2);
+    if (t.length <= 90) return t.replace(/\.$/, '');
+    return t.slice(0, t.lastIndexOf(' ', 85)) + '…';
+  }
+  // Ders adı çoğu zaman kodu zaten içeriyor ("CS 1011 Intro ..."); kodu iki kez yazma.
+  const className = c => (String(c.name || '').replace(/\s/g, '').startsWith(c.code) ? c.name : `${c.code} · ${c.name}`);
+  const LANE = { bootcamp: 'boot', review: 'boot', uni_study: 'okul', holiday: 'ders' };
+  const TAG = { bootcamp: 'Bootcamp', review: 'Değerlendirme', uni_study: 'Ders çalışması', holiday: 'Tatil' };
+  const ROLE = { review: 'tekrar', check: 'mini test', maint: 'koruma', wr: 'haftalık değerlendirme' };
+
+  // Günün dersleri + blokları tek, saate göre sıralı listeye (zaman çizelgesi).
+  function timeline(day) {
+    const items = day.classes.map(c => ({ type: 'class', key: `c${c.slot_id}-${day.date}`, s: toMin(c.start), e: toMin(c.end), c }))
+      .concat(day.blocks.map(b => { const [s, e] = range(b.time); return { type: 'block', key: 'b' + b.id, s, e, b }; }));
+    return items.sort((x, y) => x.s - y.s || (x.type === 'class' ? -1 : 1));
+  }
+  function totals(blocks) {
+    const t = { boot: 0, okul: 0, bootDone: 0, okulDone: 0 };
+    for (const b of blocks) {
+      const k = b.kind === 'bootcamp' ? 'boot' : b.kind === 'uni_study' ? 'okul' : null;
+      if (!k) continue;
+      t[k] += b.minutes || 0; if (b.done) t[k + 'Done'] += b.minutes || 0;
+    }
+    return t;
+  }
+  function meters(t, suffix) {
+    return [['boot', 'Bootcamp'], ['okul', 'Ders çalışması']].map(([k, l]) => {
+      const goal = t[k], did = t[k + 'Done'], pct = goal ? Math.min(100, did / goal * 100) : 0;
+      return `<div class="meter"><div class="top"><span class="lbl"><span class="dot ${k}"></span>${l}${suffix || ''}</span><span class="val">${fmtH(did)} / ${fmtH(goal)}</span></div>
+        <div class="bar ${k}" role="progressbar" aria-label="${l}" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${did}" aria-valuetext="${fmtH(did)} / ${fmtH(goal)}"><i style="width:${pct}%"></i></div></div>`;
+    }).join('');
+  }
+
+  // ---------- durum şeridi + sekme sayaçları ----------
   async function refreshStatus() {
     try {
-      const st = await api('/api/status'); state.status = st;
-      const f = (x) => x ? (x.ok ? '✓' : '✗') + ' ' + new Date(x.at + 'Z').toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) : '—';
-      $('#sync').textContent = `LMS ${f(st.lms)} · Mail ${f(st.outlook)}`;
-      $('#pill-assign').textContent = st.open_assignments || '';
-      const n = (st.unseen_lms || 0) + (st.unread_important || 0);
-      $('#pill-notes').textContent = n || '';
-      const b = $('#banner');
-      if (n) { b.hidden = false; b.textContent = `${st.unseen_lms} yeni LMS materyali · ${st.unread_important} okunmamış önemli mail — "Önemli Notlar" sekmesine bak.`; } else b.hidden = true;
-    } catch (e) { $('#sync').textContent = 'bağlantı yok'; }
+      const st = await api('/api/status');
+      const f = (x, name) => !x ? `${name} —` : `${name} ${x.ok ? '✓' : '<span class="bad">✗</span>'} ${utc(x.at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`;
+      $('#sync').innerHTML = `${f(st.lms, 'LMS')} · ${f(st.outlook, 'Mail')}`;
+      $('#cnt-assign').textContent = st.open_assignments || '';
+      $('#cnt-notes').textContent = ((st.unseen_lms || 0) + (st.unread_important || 0)) || '';
+    } catch (e) { $('#sync').textContent = 'sunucuya ulaşılamadı'; }
   }
 
-  // ---------- PROGRAM ----------
-  async function renderProgram() {
-    if (state.mode === 'week') return renderWeek();
-    const d = await api('/api/day?date=' + state.date);
-    const wk = await api('/api/week?date=' + state.date);
-    const cur = wk.days.find(x => x.date === state.date);
-    main.innerHTML = `
-      <div class="day-nav">
-        <button class="btn" id="prev">‹</button><button class="btn" id="today">Bugün</button><button class="btn" id="next">›</button>
-        <span class="title">${esc(fmtDate(d.date))}</span>
-        <span class="muted">Üni W${d.uni_week} · Bootcamp Week ${d.week_n ?? '—'}${d.lab_week ? ' · <span style="color:var(--lab)">lab haftası</span>' : ''}</span>
-        <span style="margin-left:auto"><button class="btn small" id="toWeek">Hafta görünümü</button></span>
-      </div>
-      <div class="weekstrip">${wk.days.map(x => `<button data-d="${x.date}" class="${x.date === state.date ? 'cur' : ''}">${DAYS[new Date(x.date + 'T00:00:00').getDay() === 0 ? 6 : new Date(x.date + 'T00:00:00').getDay() - 1]}<span class="d">${x.date.slice(8)}.${x.date.slice(5, 7)}</span></button>`).join('')}</div>
-      ${wk.plain ? `<div class="plain"><strong>${wk.kind === 'camp' ? 'KAMP' : 'Week ' + wk.n} — ${esc(wk.title)}.</strong> ${esc(wk.plain)}</div>` : ''}
-      <h3>Üniversite dersleri</h3>
-      ${d.classes.length ? d.classes.map(classCard.bind(null, d.date)).join('') : '<div class="muted">Bugün ders yok.</div>'}
-      <h3>Çalışma blokları</h3>
-      ${d.blocks.length ? d.blocks.map(blockCard).join('') : '<div class="muted">Bugün blok yok.</div>'}`;
-    $('#prev').onclick = () => { state.date = shift(state.date, -1); render(); };
-    $('#next').onclick = () => { state.date = shift(state.date, 1); render(); };
-    $('#today').onclick = () => { state.date = todayISO(); render(); };
-    $('#toWeek').onclick = () => { state.mode = 'week'; render(); };
-    main.querySelectorAll('.weekstrip button').forEach(b => b.onclick = () => { state.date = b.dataset.d; render(); });
-    bindCards();
-  }
+  // =====================================================================
+  // BUGÜN
+  // =====================================================================
+  async function renderToday(date) {
+    const [day, assigns, lms] = await Promise.all([api('/api/day?date=' + date), api('/api/assignments'), api('/api/lms?limit=40')]);
+    state.day = day;
+    const isToday = date === todayISO();
+    const mon = mondayOf(date);
+    const strip = SHORT.map((n, i) => {
+      const d = addDays(mon, i);
+      return `<button type="button" data-go="${d}" ${d === date ? 'aria-current="date"' : ''} class="${d === todayISO() ? 'is-today' : ''}" aria-label="${DAYNAMES[i]} ${fmtLong(d)}">${n}<span>${fmtShort(d)}</span></button>`;
+    }).join('');
+    const sub = [
+      day.week_n ? (day.week_n > 100 ? 'Sınav kampı' : `Bootcamp hafta ${day.week_n}/40`) + (day.week_title ? ' · ' + esc(shortTitle(day.week_title)) : '') : '',
+      day.uni_week >= 1 ? `Okul haftası ${day.uni_week}` : '',
+      day.lab_week ? '<span class="lab">Lab haftası</span>' : ''
+    ].filter(Boolean).map(s => `<span>${s}</span>`).join('');
+    const items = timeline(day);
 
-  function classCard(date, c) {
-    const latest = c.latest[0];
-    return `<div class="item cls ${c.biweekly ? 'lab' : ''}" data-slot="${c.slot_id}" data-date="${date}">
-      <div class="body">
-        <div class="head"><span class="name">${esc(c.name)}</span><span class="mono">${c.start}–${c.end}</span><span class="room">${esc(c.room || 'sınıf belirsiz')}</span></div>
-        ${c.topic ? `<div class="topic"><strong>Bu hafta (üni W${c.uni_week}):</strong> ${esc(c.topic)}</div>` : '<div class="topic muted">Syllabus\'ta bu hafta için konu yok.</div>'}
-        ${latest ? `<div class="lms-mini"><span class="n">LMS'te son materyal:</span> <a href="${esc(latest.url)}" target="_blank" rel="noopener">${esc(latest.name)}</a>${latest.seen ? '' : '<span class="new">yeni</span>'}
-          ${latest.explainer_url ? ` · <a href="${esc(latest.explainer_url)}" target="_blank" rel="noopener"><strong>📄 Konu anlatımı (PDF)</strong></a>` : ''}
-          ${latest.summary ? `<details><summary>Ne işleniyor (özet)</summary><div class="summ">${esc(latest.summary)}</div></details>` : '<span class="muted"> · özet yok (metin çıkarılamadı ya da henüz işlenmedi)</span>'}</div>` : ''}
-        <div class="att">
-          <button class="att-yes ${c.attended === true ? 'on' : ''}">Katıldım</button>
-          <button class="att-no ${c.attended === false ? 'off' : ''}">Katılmadım</button>
-          <input class="att-note" placeholder="derste ne oldu / ödev / not" value="${esc(c.note || '')}">
+    main.innerHTML = `<div class="wrap">
+      <header class="day">
+        <div class="daynav">
+          <button type="button" class="btn navbtn" data-go="${addDays(date, -1)}" aria-label="Önceki gün">‹</button>
+          <div class="strip" role="group" aria-label="Bu haftanın günleri">${strip}</div>
+          <button type="button" class="btn navbtn" data-go="${addDays(date, 1)}" aria-label="Sonraki gün">›</button>
         </div>
-      </div></div>`;
+        <div class="row"><h1>${esc(day.dayname)}, ${esc(fmtLong(date))}${isToday ? ' <span class="sr">(bugün)</span>' : ''}</h1>
+          ${isToday ? '' : `<button type="button" class="btn small" data-go="${todayISO()}">Bugüne dön</button>`}</div>
+        <p class="sub">${sub}</p>
+        <div class="meters" id="meters"></div>
+        <div id="next"></div>
+      </header>
+      <section class="flow" aria-labelledby="flowh"><h2 id="flowh">Günün akışı</h2>
+        ${items.length ? items.map(it => `<div class="tl"><div class="time">${it.type === 'class' ? `${esc(it.c.start)}<br>${esc(it.c.end)}` : esc(it.b.time).replace(/[–-]/, '<br>')}</div>${it.type === 'class' ? classItem(day, it) : blockItem(day, it)}</div>`).join('')
+          : '<div class="empty">Bu gün için ders ya da çalışma bloğu yok.</div>'}
+      </section>
+      <aside aria-label="Takip">${assignPanel(assigns)}${lmsPanel(lms)}</aside>
+    </div>`;
+    updateDayChrome();
+    bindToday();
   }
 
-  function blockCard(b) {
-    const cls = { bootcamp: 'bc', uni_study: 'us', review: 'rv', holiday: 'hol' }[b.kind] || '';
-    const steps = (b.steps && b.steps.length > 1) ? `<ol class="steps">${b.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : `<div class="txt">${esc(b.text)}</div>`;
-    const links = (b.links && b.links.length) ? `<div class="links"><span class="k">${b.kind === 'uni_study' ? 'İzlenecek videolar (Türkçe)' : 'Nereden açılır'}</span><ul>${b.links.map(l => `<li><a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>${l[2] ? ' — ' + esc(l[2]) : ''}</li>`).join('')}</ul></div>` : '';
-    const how = (b.how && b.how.length) ? `<div class="how">${b.how.map(esc).join('<br>')}</div>` : '';
-    const summ = b.summary ? `<details><summary>Derse girmeden önce oku (konu özeti)</summary><div class="summ">${esc(b.summary)}</div></details>` : '';
-    const lab = b.lab_note ? `<div class="labnote">Lab haftasında: ${esc(b.lab_note)}</div>` : '';
-    const chk = b.kind === 'holiday' ? '' : `<input type="checkbox" class="chk" ${b.done ? 'checked' : ''}>`;
-    return `<div class="item ${cls} ${b.done ? 'done' : ''}" data-block="${b.id}">${chk}
-      <span class="t">${esc(b.time)}<em>${b.minutes ? b.minutes + ' dk' : ''}</em></span>
-      <div class="body">${b.steps && b.steps.length > 1 ? `<div class="txt" hidden></div>` : ''}${steps}${summ}${links}${how}${lab}
-        <input class="note-in blk-note" placeholder="not / takıldım" value="${esc(b.note || '')}"></div></div>`;
+  function classItem(day, it) {
+    const c = it.c, open = state.open.has(it.key);
+    const latest = (c.latest || []).map(matCard).join('');
+    return `<article class="item class" id="${it.key}">
+      <button type="button" class="head" aria-expanded="${open}" aria-controls="${it.key}-b">
+        <span class="tag ders">Ders</span>
+        <span class="ttl">${esc(className(c))}<small>${esc(c.room || 'sınıf belirsiz')}${c.topic ? ' · ' + esc(c.topic) : ''}</small></span>
+        ${c.attended === true ? '<span class="tag ok">katıldım</span>' : ''}${CHEV}</button>
+      <div class="body" id="${it.key}-b" ${open ? '' : 'hidden'}>
+        ${c.topic ? `<p><b>Bu hafta (okul haftası ${c.uni_week}):</b> ${esc(c.topic)}</p>` : '<p class="muted">Syllabus\'ta bu hafta için konu yok.</p>'}
+        ${latest ? `<div><p class="k2">LMS'teki son dosyalar</p><div class="links">${latest}</div></div>` : ''}
+        <div class="att" data-slot="${c.slot_id}" data-date="${day.date}">
+          <button type="button" class="btn small yes" aria-pressed="${c.attended === true}">Katıldım</button>
+          <button type="button" class="btn small no" aria-pressed="${c.attended === false}">Katılmadım</button>
+        </div>
+        <label class="f">Derste ne oldu (ödev, duyuru, not)<input class="att-note" data-slot="${c.slot_id}" data-date="${day.date}" value="${esc(c.note || '')}"></label>
+      </div></article>`;
   }
 
-  function bindCards() {
-    main.querySelectorAll('.item[data-block]').forEach(el => {
-      const id = el.dataset.block;
-      const chk = $('.chk', el);
-      if (chk) chk.onchange = async () => { await api('/api/block/' + id, { done: chk.checked }); el.classList.toggle('done', chk.checked); refreshProgress(); };
-      const note = $('.blk-note', el);
-      if (note) note.onchange = () => api('/api/block/' + id, { note: note.value });
-    });
-    main.querySelectorAll('.item.cls').forEach(el => {
-      const slot = +el.dataset.slot, date = el.dataset.date;
-      $('.att-yes', el).onclick = async () => { await api('/api/attendance', { slot_id: slot, date, attended: true }); render(); };
-      $('.att-no', el).onclick = async () => { await api('/api/attendance', { slot_id: slot, date, attended: false }); render(); };
-      $('.att-note', el).onchange = (e) => api('/api/attendance', { slot_id: slot, date, note: e.target.value });
-    });
+  function matCard(m) {
+    return `<div class="mat"><div class="mh"><b>${esc(m.course)}</b><a href="${safeUrl(m.url)}" target="_blank" rel="noopener">${esc(m.name)}</a>${m.seen ? '' : '<span class="newb">yeni</span>'}</div>
+      ${m.explainer_url ? `<a class="btn small" href="${safeUrl(m.explainer_url)}" target="_blank" rel="noopener">Konu anlatımı (PDF)</a>` : ''}
+      ${m.summary ? `<details><summary>Özeti oku</summary><div class="summ">${esc(m.summary)}</div></details>` : ''}</div>`;
   }
-  function refreshProgress() { const p = $('#wprog'); if (!p) return; const all = main.querySelectorAll('.item.bc .chk'); const d = [...all].filter(c => c.checked).length; p.textContent = `${d}/${all.length} bootcamp bloğu tamamlandı`; }
 
-  async function renderWeek() {
-    const wk = await api('/api/week' + (state.weekN ? '?n=' + state.weekN : '?date=' + state.date));
-    state.weekN = wk.n;
-    const rv = wk.review || {};
-    const sc = rv.scores || {};
-    const scoreSel = (k, lbl) => `<label>${lbl}<select data-score="${k}"><option value="">–</option>${[1, 2, 3, 4, 5].map(v => `<option ${sc[k] == v ? 'selected' : ''}>${v}</option>`).join('')}</select></label>`;
-    main.innerHTML = `
-      <div class="day-nav">
-        <button class="btn" id="wprev">‹</button><button class="btn" id="wnext">›</button>
-        <span class="title">${wk.kind === 'camp' ? 'KAMP (bootcamp durdu)' : 'Week ' + wk.n} · ${esc(wk.dates)}</span><span class="muted">${esc(wk.badge)}</span>
-        <span style="margin-left:auto"><button class="btn small" id="toDay">Gün görünümü</button></span>
+  function blockItem(day, it) {
+    const b = it.b, lane = LANE[b.kind] || 'ders', open = state.open.has(it.key);
+    const steps = (b.steps && b.steps.length ? b.steps : [b.text]);
+    const subParts = [b.minutes ? b.minutes + ' dk' : '', ROLE[b.role] || ''].filter(Boolean).join(' · ');
+    const links = (b.links || []).map(l => `<a href="${safeUrl(l[1])}" target="_blank" rel="noopener"><span>${esc(l[0])}${l[2] ? `<small>${esc(l[2])}</small>` : ''}</span></a>`).join('');
+    const mats = (b.materials || []).map(matCard).join('');
+    const isWR = b.role === 'wr';
+    return `<article class="item ${lane} ${b.done ? 'done' : ''}" id="${it.key}" data-block="${b.id}">
+      <button type="button" class="head" aria-expanded="${open}" aria-controls="${it.key}-b">
+        <span class="tag ${lane}">${TAG[b.kind] || esc(b.kind)}</span>
+        <span class="ttl">${esc(shortTitle(b.text))}<small>${esc(subParts)}</small></span>${CHEV}</button>
+      <div class="body" id="${it.key}-b" ${open ? '' : 'hidden'}>
+        ${steps.length > 1 ? `<ol>${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : `<p>${esc(steps[0])}</p>`}
+        ${day.lab_week && b.lab_note ? `<p class="note-lab"><b>Lab haftası:</b> ${esc(b.lab_note)}</p>` : ''}
+        ${isWR && day.week_n ? `<a class="btn" href="#/week/${day.week_n}/review">Haftalık değerlendirme formunu aç</a>` : ''}
+        ${b.summary ? `<details><summary>Konu özeti</summary><div class="summ">${esc(b.summary)}</div></details>` : ''}
+        ${mats ? `<div><p class="k2">Hocanın dosyaları (LMS)</p><div class="links">${mats}</div></div>` : ''}
+        ${links ? `<div><p class="k2">${b.kind === 'uni_study' ? 'Videolar' : 'Kaynaklar'}</p><div class="links">${links}</div></div>` : ''}
+        ${b.how && b.how.length ? `<div class="how"><p class="k2">Nasıl çalışılır</p>${b.how.map(h => `<p>${esc(h)}</p>`).join('')}</div>` : ''}
+        <label class="f">Not / takıldığım yer<textarea class="blk-note" rows="2">${esc(b.note || '')}</textarea></label>
+        ${b.kind === 'holiday' ? '' : `<label class="check"><input type="checkbox" class="blk-done" ${b.done ? 'checked' : ''}> Bitti</label>`}
+      </div></article>`;
+  }
+
+  // Ölçerler + "Sıradaki" kartı: ✓ işaretlenince sayfayı baştan çizmeden yalnızca bunları güncelle.
+  function updateDayChrome() {
+    const day = state.day;
+    $('#meters').innerHTML = meters(totals(day.blocks));
+    const box = $('#next');
+    if (day.date !== todayISO()) { box.innerHTML = ''; return; }
+    const now = nowMin(), tl = timeline(day);
+    const nx = tl.find(it => it.e > now && (it.type === 'class' || (!it.b.done && it.b.kind !== 'holiday')));
+    const left = tl.some(it => it.type === 'block' && !it.b.done && (it.b.kind === 'bootcamp' || it.b.kind === 'uni_study'));
+    if (!nx) { box.innerHTML = `<div class="next"><span class="t">${left ? 'Planlı saatler geçti; işaretlenmemiş blok var.' : 'Bugünün çalışması tamam.'}</span></div>`; return; }
+    const title = nx.type === 'class' ? className(nx.c) : shortTitle(nx.b.text);
+    const time = nx.type === 'class' ? `${nx.c.start}–${nx.c.end}` : nx.b.time;
+    box.innerHTML = `<button type="button" class="next" data-jump="${nx.key}"><span class="k">${nx.s <= now ? 'Şimdi' : 'Sıradaki'}</span><span class="t">${esc(title)}</span><span class="tm">${esc(time)}</span></button>`;
+  }
+
+  function toggleItem(head, force) {
+    const art = head.closest('.item'), body = $('#' + head.getAttribute('aria-controls'));
+    const open = force ?? head.getAttribute('aria-expanded') !== 'true';
+    head.setAttribute('aria-expanded', open); body.hidden = !open;
+    if (open) state.open.add(art.id); else state.open.delete(art.id);
+  }
+
+  function bindToday() {
+    main.onclick = async e => {
+      const go = e.target.closest('[data-go]');
+      if (go) { location.hash = '#/today/' + go.dataset.go; return; }
+      const head = e.target.closest('.item .head');
+      if (head) { toggleItem(head); return; }
+      const jump = e.target.closest('[data-jump]');
+      if (jump) {
+        const art = $('#' + jump.dataset.jump); toggleItem($('.head', art), true);
+        art.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        art.classList.remove('flash'); void art.offsetWidth; art.classList.add('flash'); $('.head', art).focus({ preventScroll: true });
+        return;
+      }
+      const att = e.target.closest('.att .btn');
+      if (att) {
+        const box = att.parentElement, yes = att.classList.contains('yes');
+        const val = att.getAttribute('aria-pressed') === 'true' ? null : yes;     // aynı düğmeye tekrar basınca geri al
+        if (await save('/api/attendance', { slot_id: +box.dataset.slot, date: box.dataset.date, attended: val })) {
+          $('.yes', box).setAttribute('aria-pressed', val === true); $('.no', box).setAttribute('aria-pressed', val === false);
+          const c = state.day.classes.find(x => x.slot_id === +box.dataset.slot); if (c) c.attended = val;
+        }
+        return;
+      }
+      const seen = e.target.closest('[data-seen]');
+      if (seen && await save(`/api/lms/${seen.dataset.seen}/seen`, {})) { seen.closest('.task').remove(); refreshStatus(); }
+    };
+    main.onchange = async e => {
+      const t = e.target, art = t.closest('[data-block]');
+      if (t.classList.contains('blk-done') && art) {
+        const b = state.day.blocks.find(x => x.id === +art.dataset.block);
+        if (await save('/api/block/' + b.id, { done: t.checked })) { b.done = t.checked; art.classList.toggle('done', b.done); updateDayChrome(); }
+        else t.checked = !t.checked;
+      } else if (t.classList.contains('blk-note') && art) {
+        const b = state.day.blocks.find(x => x.id === +art.dataset.block);
+        if (await save('/api/block/' + b.id, { note: t.value })) { b.note = t.value; toast('Not kaydedildi'); }
+      } else if (t.classList.contains('att-note')) {
+        if (await save('/api/attendance', { slot_id: +t.dataset.slot, date: t.dataset.date, note: t.value })) toast('Not kaydedildi');
+      }
+    };
+  }
+
+  function dueInfo(a) {
+    if (!a.due) return { cls: 'ok', txt: 'tarih yok' };
+    const d = new Date(a.due), left = d - Date.now();
+    const txt = d.toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    return { cls: left < 0 ? 'crit' : left < 3 * 864e5 ? 'warn' : 'ok', txt: left < 0 ? 'geçti · ' + txt : txt };
+  }
+  function sortOpen(list) {
+    return list.filter(a => a.status === 'open').sort((x, y) => (x.due ? Date.parse(x.due) : Infinity) - (y.due ? Date.parse(y.due) : Infinity));
+  }
+  function assignPanel(list) {
+    const open = sortOpen(list);
+    const rows = open.slice(0, 6).map(a => { const d = dueInfo(a); return `<div class="task"><span class="due ${d.cls}">${esc(d.txt)}</span>
+      <span>${a.url ? `<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : esc(a.title)}</span><span class="src">${[a.course, a.source].filter(Boolean).map(esc).join(' · ')}</span></div>`; }).join('');
+    return `<section class="panel" aria-labelledby="ap"><h3 id="ap">Yaklaşan ödevler <a class="btn small" href="#/assignments">Tümü${open.length > 6 ? ` (${open.length})` : ''}</a></h3>
+      ${rows || '<p class="muted">Açık ödev yok.</p>'}</section>`;
+  }
+  function lmsPanel(lms) {
+    const unseen = lms.filter(i => !i.seen).slice(0, 6);
+    const rows = unseen.map(i => `<div class="task"><span class="due ok">${esc(i.course)}</span>
+      <span><a href="${safeUrl(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>${i.explainer_url ? ` · <a href="${safeUrl(i.explainer_url)}" target="_blank" rel="noopener">PDF anlatım</a>` : ''}</span>
+      <span class="src"><button type="button" class="btn small" data-seen="${i.id}">Gördüm</button></span></div>`).join('');
+    return `<section class="panel" aria-labelledby="lp"><h3 id="lp">LMS'te yeni <a class="btn small" href="#/notes">Tümü</a></h3>
+      ${rows || '<p class="muted">Yeni dosya yok.</p>'}</section>`;
+  }
+
+  // =====================================================================
+  // HAFTA
+  // =====================================================================
+  async function renderWeek(n, section) {
+    if (!state.weeks) state.weeks = await api('/api/weeks');
+    const wk = await api('/api/week' + (n ? '?n=' + n : '?date=' + todayISO()));
+    state.week = wk;
+    const today = todayISO();
+    const cur = state.weeks.filter(w => w.start <= today).pop() || state.weeks[0];
+    const cls = w => w.kind === 'camp' ? 'k' : (w.semester === 'fall' || w.semester === 'spring') ? 'b' : 'c';
+    const cells = state.weeks.map((w, i) => `<button type="button" class="cell ${cls(w)}${w.n === cur.n ? ' now' : ''}${w.n === wk.n ? ' sel' : ''}${w.start < cur.start ? ' past' : ''}"
+      data-week="${w.n}" aria-label="Takvim haftası ${i + 1}, ${esc(w.dates)}: ${w.kind === 'camp' ? 'sınav kampı' : 'bootcamp hafta ' + w.n}" ${w.n === wk.n ? 'aria-current="true"' : ''} title="${i + 1}. hafta · ${esc(w.dates)}"></button>`).join('');
+    const calIdx = state.weeks.findIndex(w => w.n === wk.n) + 1;
+    const allBlocks = wk.days.flatMap(d => d.blocks);
+    const dayCards = wk.days.map(d => {
+      const t = totals(d.blocks);
+      const rows = timeline(d).map(it => it.type === 'class'
+        ? `<li class="ders"><span class="dot"></span><span><b>${esc(it.c.start)}</b>${esc(it.c.code)}</span></li>`
+        : `<li class="${it.b.done ? 'done' : ''}"><span class="dot ${LANE[it.b.kind] === 'ders' ? '' : LANE[it.b.kind]}"></span><span><b>${esc(it.b.time)}</b>${esc(shortTitle(it.b.text))}</span></li>`).join('');
+      return `<button type="button" class="dcard ${d.date === today ? 'today' : ''}" data-go="${d.date}" aria-label="${esc(d.dayname)} ${fmtLong(d.date)}: bootcamp ${fmtH(t.boot)}, ders çalışması ${fmtH(t.okul)}. Güne git.">
+        <span class="dh"><span class="dn">${esc(d.dayname)}</span><span class="dd">${fmtShort(d.date)}</span></span>
+        <span class="tot"><span class="pill boot">B ${fmtH(t.boot)}</span><span class="pill okul">D ${fmtH(t.okul)}</span>${d.classes.length >= 4 ? '<span class="lab">uzun ders günü</span>' : ''}</span>
+        <ul class="mini">${rows}</ul></button>`;
+    }).join('');
+    const rv = wk.review || {}, sc = rv.scores || {};
+    const scoreSel = (k, l) => `<label class="f">${l}<select data-score="${k}"><option value="">–</option>${[1, 2, 3, 4, 5].map(v => `<option ${String(sc[k]) === String(v) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>`;
+    const ul = a => (a && a.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="muted">—</p>');
+    const label = wk.kind === 'camp' ? 'Sınav kampı' : `Bootcamp hafta ${wk.n}/40`;
+
+    main.innerHTML = `<div class="wk">
+      <div class="wkhead">
+        <div class="row">
+          <button type="button" class="btn navbtn" data-week="${wk.prev_n || ''}" ${wk.prev_n ? '' : 'disabled'} aria-label="Önceki hafta">‹</button>
+          <button type="button" class="btn navbtn" data-week="${wk.next_n || ''}" ${wk.next_n ? '' : 'disabled'} aria-label="Sonraki hafta">›</button>
+          ${wk.n !== cur.n ? `<button type="button" class="btn small" data-week="${cur.n}">Bu haftaya dön</button>` : ''}
+          <span class="muted mono">${calIdx}. hafta / ${state.weeks.length} · ${esc(wk.dates)}</span>
+        </div>
+        <h1>${esc(label)}: ${esc(shortTitle(wk.title))}</h1>
+        <p class="sub"><span>${esc(wk.badge || '')}</span></p>
       </div>
-      <div class="row"><label class="toggle"><input type="checkbox" id="labsw" ${wk.lab_week ? 'checked' : ''}> Lab haftası (Pzt Fizik I Lab, Per Fizik II Lab)</label><span class="progress" id="wprog"></span></div>
-      <h1>${esc(wk.title)}</h1>
-      <div class="plain">${esc(wk.plain)}</div>
-      <div class="card"><h3>Ana hedef</h3><p>${esc(wk.goal)}</p><p class="muted"><strong>Neden bu hafta:</strong> ${esc(wk.why)}</p>
-        <h3>Konular</h3><ul>${(wk.topics || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-        <h3>Kaynaklar</h3><ul>${(wk.resources || []).map(r => `<li><a href="${esc(r[3])}" target="_blank" rel="noopener">${esc(r[2])}</a>${r[1] ? ' — <span class="muted">' + esc(r[1]) + '</span>' : ''}</li>`).join('')}</ul>
-        <h3>Practice</h3><ul>${(wk.practice || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-        <h3>Assignment</h3><p>${esc(wk.assignment)}</p><h3>Project</h3><p>${esc(wk.project)}</p>
-        <h3>Üniversite ile bağ</h3><p>${esc(wk.uni)}</p></div>
-      ${wk.days.map(d => `<h2>${esc(fmtDate(d.date))}</h2>${d.classes.map(classCard.bind(null, d.date)).join('')}${d.blocks.map(blockCard).join('')}`).join('')}
-      <div class="card gate"><h3>Mastery Gate — bir sonraki haftaya geçmeden</h3>${wk.gate.map(g => `<label><input type="checkbox" data-gate="${g.idx}" ${g.checked ? 'checked' : ''}><span>${esc(g.text)}</span></label>`).join('')}</div>
-      <div class="card form" id="review"><h3>Weekly Review — ${wk.kind === 'camp' ? 'Kamp haftası' : 'Week ' + wk.n}</h3>
-        <div class="grid"><label>Gerçek deep-work saati<input data-rv="hours" type="number" step="0.5" value="${esc(rv.hours || '')}"></label><label>Çözülen problem/egzersiz<input data-rv="problems" type="number" value="${esc(rv.problems || '')}"></label>
-        <label>Mastery Gate geçiyor mu?<select data-rv="gate"><option value="">—</option>${['Evet', 'Kısmen', 'Hayır'].map(v => `<option ${rv.gate === v ? 'selected' : ''}>${v}</option>`).join('')}</select></label></div>
-        <label>En zorlandığım 3 konu<textarea data-rv="hard" rows="2">${esc(rv.hard || '')}</textarea></label>
-        <label>Açıklayamadığım konu<textarea data-rv="cannot" rows="2">${esc(rv.cannot || '')}</textarea></label>
-        <label>Sürekli yaptığım hatalar<textarea data-rv="errors" rows="2">${esc(rv.errors || '')}</textarea></label>
+      <section class="yearmap" aria-labelledby="ym"><h2 id="ym">Yıl haritası</h2>
+        <div class="cells">${cells}</div>
+        <div class="legend"><span><i style="background:var(--line)"></i>Okul + bootcamp</span><span><i style="background:var(--okul)"></i>Sınav kampı</span><span><i style="background:var(--boot-soft);box-shadow:inset 0 0 0 1px var(--boot)"></i>Okul yok, tam bootcamp</span><span><i style="outline:2px solid var(--ink)"></i>Bu hafta</span></div>
+      </section>
+      <div class="meters">${meters(totals(allBlocks), ' bu hafta')}</div>
+      <section aria-labelledby="dh"><h2 id="dh">Günler</h2><div class="days">${dayCards}</div></section>
+      ${wk.plain ? `<p>${esc(wk.plain)}</p>` : ''}
+      <details class="sec" id="sec-topic"><summary>Haftanın konusu ve kaynakları</summary><div class="inner">
+        ${wk.goal ? `<h4>Ana hedef</h4><p>${esc(wk.goal)}</p>` : ''}${wk.why ? `<p class="muted"><b>Neden bu hafta:</b> ${esc(wk.why)}</p>` : ''}
+        <h4>Konular</h4>${ul(wk.topics)}
+        <h4>Kaynaklar</h4>${(wk.resources || []).length ? `<div class="links">${wk.resources.map(r => `<a href="${safeUrl(r[3])}" target="_blank" rel="noopener"><span>${esc(r[2])}${r[1] ? `<small>${esc(r[1])}</small>` : ''}</span></a>`).join('')}</div>` : '<p class="muted">—</p>'}
+        <h4>Practice</h4>${ul(wk.practice)}
+        ${wk.assignment ? `<h4>Assignment</h4><p>${esc(wk.assignment)}</p>` : ''}${wk.project ? `<h4>Project</h4><p>${esc(wk.project)}</p>` : ''}
+        ${wk.uni ? `<h4>Okul ile bağ</h4><p>${esc(wk.uni)}</p>` : ''}
+        <label class="check"><input type="checkbox" id="labsw" ${wk.lab_week ? 'checked' : ''}> Lab haftası (Pzt Fizik I Lab, Per Fizik II Lab)</label>
+      </div></details>
+      ${(wk.gate || []).length ? `<details class="sec gate" id="sec-gate"><summary>Mastery Gate (${wk.gate.filter(g => g.checked).length}/${wk.gate.length})</summary><div class="inner">
+        <p class="muted">Bir sonraki haftaya geçmeden bunları bakmadan yapabilmelisin.</p>
+        ${wk.gate.map(g => `<label><input type="checkbox" data-gate="${g.idx}" ${g.checked ? 'checked' : ''}><span>${esc(g.text)}</span></label>`).join('')}</div></details>` : ''}
+      <details class="sec" id="sec-review" ${section === 'review' ? 'open' : ''}><summary>Haftalık değerlendirme</summary><div class="inner" id="review">
+        <div class="grid"><label class="f">Gerçek deep-work saati<input data-rv="hours" type="number" step="0.5" min="0" inputmode="decimal" value="${esc(rv.hours ?? '')}"></label>
+          <label class="f">Çözülen problem/egzersiz<input data-rv="problems" type="number" min="0" inputmode="numeric" value="${esc(rv.problems ?? '')}"></label>
+          <label class="f">Mastery Gate geçiyor mu?<select data-rv="gate"><option value="">—</option>${['Evet', 'Kısmen', 'Hayır'].map(v => `<option ${rv.gate === v ? 'selected' : ''}>${v}</option>`).join('')}</select></label></div>
+        <label class="f">En zorlandığım 3 konu<textarea data-rv="hard" rows="2">${esc(rv.hard || '')}</textarea></label>
+        <label class="f">Açıklayamadığım konu<textarea data-rv="cannot" rows="2">${esc(rv.cannot || '')}</textarea></label>
+        <label class="f">Sürekli yaptığım hatalar<textarea data-rv="errors" rows="2">${esc(rv.errors || '')}</textarea></label>
         <div class="grid">${scoreSel('concept', 'Concept understanding')}${scoreSel('coding', 'Coding independently')}${scoreSel('debugging', 'Debugging')}${scoreSel('problem', 'Problem solving')}${scoreSel('consistency', 'Consistency')}</div>
-        <div class="row" style="margin-top:8px"><button class="btn primary" id="rvsave">Kaydet</button><span class="muted" id="rvmsg"></span></div></div>`;
-    $('#wprev').onclick = () => { if (wk.prev_n) { state.weekN = wk.prev_n; render(); } };
-    $('#wnext').onclick = () => { if (wk.next_n) { state.weekN = wk.next_n; render(); } };
-    $('#toDay').onclick = () => { state.mode = 'day'; state.date = wk.start; render(); };
-    $('#labsw').onchange = async (e) => { await api('/api/week/' + wk.n + '/lab', { lab_week: e.target.checked }); render(); };
-    main.querySelectorAll('[data-gate]').forEach(c => c.onchange = () => api('/api/gate', { week_n: wk.n, idx: +c.dataset.gate, checked: c.checked }));
-    $('#rvsave').onclick = async () => {
-      const body = {}; main.querySelectorAll('[data-rv]').forEach(i => body[i.dataset.rv] = i.value);
-      body.scores = {}; main.querySelectorAll('[data-score]').forEach(i => body.scores[i.dataset.score] = i.value);
-      await api('/api/review/' + wk.n, body); $('#rvmsg').textContent = 'kaydedildi';
-    };
-    bindCards(); refreshProgress();
+        <div class="row"><button type="button" class="btn primary" id="rvsave">Kaydet</button></div></div></details>
+      <details class="sec" id="sec-past"><summary>Geçmiş değerlendirmeler</summary><div class="inner" id="past"><p class="muted">Yükleniyor…</p></div></details>
+    </div>`;
+    if (section === 'review') setTimeout(() => $('#sec-review').scrollIntoView({ block: 'start' }), 0);
+    bindWeek(wk);
   }
 
-  // ---------- ÖDEVLER ----------
+  function bindWeek(wk) {
+    main.onclick = async e => {
+      const w = e.target.closest('[data-week]');
+      if (w && w.dataset.week) { location.hash = '#/week/' + w.dataset.week; return; }
+      const go = e.target.closest('[data-go]');
+      if (go) { location.hash = '#/today/' + go.dataset.go; return; }
+      if (e.target.id === 'rvsave') {
+        const body = { scores: {} };
+        $$('[data-rv]').forEach(i => { body[i.dataset.rv] = i.value; });
+        $$('[data-score]').forEach(i => { body.scores[i.dataset.score] = i.value; });
+        if (await save('/api/review/' + wk.n, body)) toast('Değerlendirme kaydedildi');
+      }
+    };
+    main.onchange = async e => {
+      const t = e.target;
+      if (t.id === 'labsw') { if (await save(`/api/week/${wk.n}/lab`, { lab_week: t.checked })) renderWeek(wk.n); else t.checked = !t.checked; }
+      else if (t.dataset.gate !== undefined) {
+        if (await save('/api/gate', { week_n: wk.n, idx: +t.dataset.gate, checked: t.checked })) {
+          const g = wk.gate.find(x => x.idx === +t.dataset.gate); g.checked = t.checked;
+          $('#sec-gate summary').textContent = `Mastery Gate (${wk.gate.filter(x => x.checked).length}/${wk.gate.length})`;
+        } else t.checked = !t.checked;
+      }
+    };
+    $('#sec-past').addEventListener('toggle', async ev => {
+      const det = ev.currentTarget;
+      if (!det.open || det.dataset.loaded) return;
+      det.dataset.loaded = '1';
+      try {
+        const list = await api('/api/reviews');
+        $('#past').innerHTML = list.length ? `<div class="tblwrap"><table class="tbl"><thead><tr><th>Hafta</th><th>Saat</th><th>Problem</th><th>Blok</th><th>Gate</th><th>Concept</th><th>Coding</th><th>Debug</th><th>Problem s.</th><th>Consist.</th><th>Zor konular</th><th>Hatalar</th></tr></thead><tbody>
+          ${list.map(r => `<tr><td>${r.week_n > 100 ? 'Kamp' : 'H' + r.week_n}<br><span class="muted mono">${esc(r.dates)}</span></td><td>${esc(r.hours ?? '')}</td><td>${esc(r.problems ?? '')}</td><td>${r.blocks_done}/${r.blocks_total}</td><td>${esc(r.gate || '')}</td>${['concept', 'coding', 'debugging', 'problem', 'consistency'].map(k => `<td>${esc(r.scores[k] || '')}</td>`).join('')}<td>${esc(r.hard || '')}</td><td>${esc(r.errors || '')}</td></tr>`).join('')}</tbody></table></div>`
+          : '<p class="muted">Henüz değerlendirme yok.</p>';
+      } catch (err) { delete det.dataset.loaded; $('#past').innerHTML = `<p class="muted">Yüklenemedi: ${esc(err.message)}</p>`; }
+    });
+  }
+
+  // =====================================================================
+  // ÖDEVLER
+  // =====================================================================
   async function renderAssignments() {
-    const list = await api('/api/assignments');
-    const now = Date.now();
-    const row = a => {
-      const due = a.due ? new Date(a.due) : null;
-      const cls = a.status !== 'open' ? 'done' : (due && due < now ? 'overdue' : (due && due - now < 3 * 864e5 ? 'soon' : ''));
-      return `<div class="card assign ${cls}"><div class="due">${due ? due.toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'tarih yok'}</div>
-        <div><div><strong>${esc(a.course || '')}</strong> ${esc(a.title)}</div><div class="muted mono">${esc(a.source)}${a.description ? ' · ' + esc(a.description) : ''}</div>${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">aç</a>` : ''}</div>
-        <div class="row">${a.status === 'open' ? `<button class="btn small" data-st="done">Yapıldı</button><button class="btn small" data-st="ignored">Yok say</button>` : `<button class="btn small" data-st="open">Geri al</button>`}</div></div>`;
+    const [list, courses] = await Promise.all([api('/api/assignments'), api('/api/courses')]);
+    const open = sortOpen(list);
+    const shown = state.assignFilter === 'open' ? open : list;
+    const row = a => { const d = dueInfo(a); return `<article class="card assign ${a.status !== 'open' ? 'done' : ''}" data-id="${a.id}">
+      <span class="due ${a.status === 'open' ? d.cls : 'ok'}">${esc(d.txt)}</span>
+      <div><div><b>${esc(a.course || '')}</b> ${a.url ? `<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : esc(a.title)}</div>
+        <div class="muted">${esc(a.source)}${a.status !== 'open' ? ' · ' + (a.status === 'done' ? 'yapıldı' : 'yok sayıldı') : ''}${a.description ? ' · ' + esc(a.description) : ''}</div></div>
+      <div class="acts">${a.status === 'open' ? '<button type="button" class="btn small" data-st="done">Yapıldı</button><button type="button" class="btn small" data-st="ignored">Yok say</button>' : '<button type="button" class="btn small" data-st="open">Geri al</button>'}</div></article>`; };
+    main.innerHTML = `<div class="page">
+      <h1>Ödevler</h1>
+      <p class="muted">LMS ödevleri, LMS takvimi, maillerden çıkan işler ve elle eklediklerin. Kırmızı: süresi geçti; turuncu: 3 günden az kaldı.</p>
+      <div class="seg" role="group" aria-label="Filtre">
+        <button type="button" class="btn small" data-filter="open" aria-pressed="${state.assignFilter === 'open'}">Açık (${open.length})</button>
+        <button type="button" class="btn small" data-filter="all" aria-pressed="${state.assignFilter === 'all'}">Tümü (${list.length})</button></div>
+      ${shown.map(row).join('') || '<div class="empty">Kayıt yok.</div>'}
+      <details class="sec"><summary>Elle ödev ekle</summary><div class="inner">
+        <div class="grid"><label class="f">Ders<select id="a-course"><option value="">Ders yok</option>${courses.map(c => `<option value="${esc(c.code)}">${esc(c.code)} · ${esc(c.name)}</option>`).join('')}</select></label>
+          <label class="f">Başlık<input id="a-title" placeholder="Ödev 1 teslim"></label><label class="f">Teslim<input id="a-due" type="datetime-local"></label></div>
+        <div class="row"><button type="button" class="btn primary" id="a-add">Ekle</button></div></div></details>
+    </div>`;
+    main.onclick = async e => {
+      const f = e.target.closest('[data-filter]');
+      if (f) { state.assignFilter = f.dataset.filter; renderAssignments(); return; }
+      const st = e.target.closest('[data-st]');
+      if (st) { if (await save('/api/assignments/' + st.closest('[data-id]').dataset.id, { status: st.dataset.st })) { refreshStatus(); renderAssignments(); } return; }
+      if (e.target.id === 'a-add') {
+        const title = $('#a-title').value.trim();
+        if (!title) { toast('Ödev başlığı gerekli'); $('#a-title').focus(); return; }
+        if (await save('/api/assignments', { course: $('#a-course').value, title, due: $('#a-due').value || null })) { toast('Ödev eklendi'); refreshStatus(); renderAssignments(); }
+      }
     };
-    main.innerHTML = `<h1>Ödevler ve teslimler</h1><p class="muted">LMS ödev modülleri + LMS takvimi + maillerden çıkarılan aksiyonlar + elle eklediklerin. 3 gün içinde olanlar turuncu, geçmişler kırmızı.</p>
-      <div class="card form"><div class="grid"><label>Ders<input id="a-course" placeholder="MATH1001"></label><label>Başlık<input id="a-title" placeholder="Ödev 1 teslim"></label><label>Teslim<input id="a-due" type="datetime-local"></label></div><button class="btn primary" id="a-add">Ekle</button></div>
-      ${list.map(row).join('') || '<div class="muted">Kayıt yok.</div>'}`;
-    main.querySelectorAll('[data-st]').forEach(b => b.onclick = async () => { await api('/api/assignments/' + b.closest('.assign').dataset.id, { status: b.dataset.st }); render(); });
-    main.querySelectorAll('.assign').forEach((el, i) => el.dataset.id = list[i].id);
-    $('#a-add').onclick = async () => { if (!$('#a-title').value.trim()) { alert('Ödev başlığı gerekli'); return; } await api('/api/assignments', { course: $('#a-course').value, title: $('#a-title').value, due: $('#a-due').value || null }); render(); };
   }
 
-  // ---------- NOTLAR ----------
+  // =====================================================================
+  // NOTLAR (kendi notların + son mailler + LMS'e eklenenler)
+  // =====================================================================
   async function renderNotes() {
     const [notes, mails, lms] = await Promise.all([api('/api/notes'), api('/api/mails?limit=30'), api('/api/lms?limit=30')]);
-    main.innerHTML = `<h1>Önemli notlar</h1>
-      <div class="card form"><label>Yeni not<textarea id="n-body" rows="2" placeholder="kendi notun"></textarea></label><div class="row"><input id="n-title" placeholder="başlık" style="flex:1"><input id="n-course" placeholder="ders kodu" style="width:120px"><button class="btn primary" id="n-add">Ekle</button></div></div>
-      ${notes.map(n => `<div class="card" data-note="${n.id}"><div class="row"><span class="badge ${n.kind === 'system' ? 'sys' : 'user'}">${n.kind === 'system' ? 'sistem' : 'ben'}</span>${n.course ? `<strong>${esc(n.course)}</strong>` : ''}<strong>${esc(n.title)}</strong><span class="muted mono">${new Date(n.created_at + 'Z').toLocaleString('tr-TR')}</span>
-        <span style="margin-left:auto"><button class="btn small n-pin">${n.pinned ? 'Sabit ✓' : 'Sabitle'}</button> <button class="btn small n-del">Sil</button></span></div><div style="white-space:pre-wrap;margin-top:6px">${esc(n.body)}</div></div>`).join('') || '<div class="muted">Not yok.</div>'}
+    const dt = s => (s ? utc(s).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '');
+    main.innerHTML = `<div class="page">
+      <h1>Notlar</h1>
+      <details class="sec"><summary>Yeni not</summary><div class="inner">
+        <label class="f">Başlık<input id="n-title"></label>
+        <label class="f">Not<textarea id="n-body" rows="3"></textarea></label>
+        <div class="row"><button type="button" class="btn primary" id="n-add">Ekle</button></div></div></details>
+      ${notes.map(n => `<article class="card" data-note="${n.id}"><div class="row"><span class="badge">${n.kind === 'system' ? 'sistem' : 'ben'}</span>${n.course ? `<b>${esc(n.course)}</b>` : ''}<b>${esc(n.title)}</b><span class="muted mono">${dt(n.created_at)}</span></div>
+        <div style="white-space:pre-wrap">${esc(n.body)}</div>
+        <div class="row"><button type="button" class="btn small n-pin" aria-pressed="${n.pinned}">${n.pinned ? 'Sabit' : 'Sabitle'}</button><button type="button" class="btn small n-del">Sil</button></div></article>`).join('') || '<div class="empty">Not yok.</div>'}
       <h2>Son mailler</h2>
-      ${mails.map(m => `<div class="card" data-mail="${m.id}" style="${m.read ? 'opacity:.7' : ''}"><div class="row"><span class="badge ${m.importance || 'normal'}">${m.importance || '—'}</span><span class="mono">${esc(m.category || '')}</span><strong>${esc(m.subject)}</strong><span class="muted mono">${m.received ? new Date(m.received + 'Z').toLocaleString('tr-TR') : ''}</span>${m.read ? '' : '<button class="btn small m-read" style="margin-left:auto">Okundu</button>'}</div>
-        <div class="muted">${esc(m.sender)}</div><div style="margin-top:4px">${esc(m.summary || m.preview || '')}</div>${m.action ? `<div><strong>Yapılacak:</strong> ${esc(m.action)}${m.action_due ? ' — ' + m.action_due.slice(0, 10) : ''}</div>` : ''}</div>`).join('') || '<div class="muted">Mail senkronu henüz yok (Outlook bağlantısı için README).</div>'}
+      ${mails.map(m => `<article class="card" data-mail="${m.id}" style="${m.read ? 'opacity:.7' : ''}"><div class="row">${m.importance === 'high' ? '<span class="badge high">önemli</span>' : ''}${m.category ? `<span class="badge">${esc(m.category)}</span>` : ''}<b>${esc(m.subject)}</b><span class="muted mono">${dt(m.received)}</span></div>
+        <div class="muted">${esc(m.sender)}</div><div>${esc(m.summary || m.preview || '')}</div>${m.action ? `<div><b>Yapılacak:</b> ${esc(m.action)}${m.action_due ? ' · ' + esc(m.action_due.slice(0, 10)) : ''}</div>` : ''}
+        ${m.read ? '' : '<div class="row"><button type="button" class="btn small m-read">Okundu</button></div>'}</article>`).join('') || '<div class="empty">Mail senkronu henüz yok (Outlook bağlantısı bekleniyor).</div>'}
       <h2>LMS'e son eklenenler</h2>
-      ${lms.map(i => `<div class="card" data-lms="${i.id}"><div class="row"><strong>${esc(i.course)}</strong><span class="mono">${esc(i.modtype)}</span><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>${i.seen ? '' : '<span class="new" style="background:var(--bad);color:#fff;padding:0 6px;border-radius:999px;font-size:.7rem">yeni</span><button class="btn small l-seen" style="margin-left:auto">Gördüm</button>'}<span class="muted mono">${i.first_seen ? new Date(i.first_seen + 'Z').toLocaleString('tr-TR') : ''}</span></div>
-        ${i.explainer_url ? `<div><a href="${esc(i.explainer_url)}" target="_blank" rel="noopener"><strong>📄 Konu anlatımı (PDF)</strong></a> <span class="muted">— hocanın dosyasından üretildi</span></div>` : ''}
-        ${i.summary ? `<details><summary>Özet</summary><div class="summ">${esc(i.summary)}</div></details>` : ''}</div>`).join('') || '<div class="muted">LMS senkronu henüz çalışmadı.</div>'}`;
-    $('#n-add').onclick = async () => { await api('/api/notes', { title: $('#n-title').value || 'Not', body: $('#n-body').value, course: $('#n-course').value || null }); render(); };
-    main.querySelectorAll('[data-note]').forEach(el => { $('.n-pin', el).onclick = async () => { await api('/api/notes/' + el.dataset.note, { pinned: !$('.n-pin', el).textContent.includes('✓') }); render(); }; $('.n-del', el).onclick = async () => { await api('/api/notes/' + el.dataset.note, { delete: true }); render(); }; });
-    main.querySelectorAll('.m-read').forEach(b => b.onclick = async () => { await api('/api/mails/' + b.closest('[data-mail]').dataset.mail + '/read', {}); render(); });
-    main.querySelectorAll('.l-seen').forEach(b => b.onclick = async () => { await api('/api/lms/' + b.closest('[data-lms]').dataset.lms + '/seen', {}); render(); });
+      ${lms.map(i => `<article class="card" data-lms="${i.id}">${matCard(i)}<div class="row"><span class="muted mono">${dt(i.first_seen)}</span>${i.seen ? '' : '<button type="button" class="btn small l-seen">Gördüm</button>'}</div></article>`).join('') || '<div class="empty">LMS senkronu henüz çalışmadı.</div>'}
+    </div>`;
+    main.onclick = async e => {
+      const t = e.target.closest('button'); if (!t) return;
+      if (t.id === 'n-add') {
+        if (!$('#n-body').value.trim() && !$('#n-title').value.trim()) { toast('Not boş'); return; }
+        if (await save('/api/notes', { title: $('#n-title').value || 'Not', body: $('#n-body').value })) renderNotes();
+        return;
+      }
+      const note = t.closest('[data-note]');
+      if (note && t.classList.contains('n-pin')) { if (await save('/api/notes/' + note.dataset.note, { pinned: t.getAttribute('aria-pressed') !== 'true' })) renderNotes(); return; }
+      if (note && t.classList.contains('n-del')) { if (confirm('Bu not silinsin mi?') && await save('/api/notes/' + note.dataset.note, { delete: true })) renderNotes(); return; }
+      if (t.classList.contains('m-read')) { if (await save(`/api/mails/${t.closest('[data-mail]').dataset.mail}/read`, {})) { refreshStatus(); renderNotes(); } return; }
+      if (t.classList.contains('l-seen')) { if (await save(`/api/lms/${t.closest('[data-lms]').dataset.lms}/seen`, {})) { refreshStatus(); renderNotes(); } }
+    };
   }
 
-  // ---------- REVIEWLER ----------
-  async function renderReviews() {
-    const list = await api('/api/reviews');
-    main.innerHTML = `<h1>Weekly Reviewler</h1><p class="muted">Formu hafta görünümünün altından doldurursun; burada geçmiş.</p>
-      <div style="overflow-x:auto"><table class="tbl"><tr><th>Hafta</th><th>Saat</th><th>Problem</th><th>Blok</th><th>Gate</th><th>Concept</th><th>Coding</th><th>Debug</th><th>Problem</th><th>Consist.</th><th>Zor konular</th><th>Hatalar</th></tr>
-      ${list.map(r => `<tr><td>W${r.week_n}<br><span class="muted mono">${esc(r.dates)}</span></td><td>${esc(r.hours || '')}</td><td>${esc(r.problems || '')}</td><td>${r.blocks_done}/${r.blocks_total}</td><td>${esc(r.gate || '')}</td><td>${esc(r.scores.concept || '')}</td><td>${esc(r.scores.coding || '')}</td><td>${esc(r.scores.debugging || '')}</td><td>${esc(r.scores.problem || '')}</td><td>${esc(r.scores.consistency || '')}</td><td>${esc(r.hard || '')}</td><td>${esc(r.errors || '')}</td></tr>`).join('') || '<tr><td colspan="12" class="muted">Henüz review yok.</td></tr>'}
-      </table></div>`;
+  // =====================================================================
+  // yönlendirme
+  // =====================================================================
+  function parseHash() {
+    const p = location.hash.replace(/^#\/?/, '').split('/');
+    const tab = ['today', 'week', 'assignments', 'notes'].includes(p[0]) ? p[0] : 'today';
+    return { tab, arg: p[1] || null, sub: p[2] || null };
   }
-
-  // ---------- yönlendirme ----------
+  let lastTab = null;
   async function render() {
+    const { tab, arg, sub } = parseHash();
+    $$('#tabs button').forEach(b => { if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    const titles = { today: 'Bugün', week: 'Hafta', assignments: 'Ödevler', notes: 'Notlar' };
+    document.title = `${titles[tab]} · studyhub`;
+    main.onclick = null; main.onchange = null;
     try {
-      if (state.tab === 'program') await renderProgram();
-      else if (state.tab === 'assignments') await renderAssignments();
-      else if (state.tab === 'notes') await renderNotes();
-      else await renderReviews();
-    } catch (e) { main.innerHTML = `<div class="card">Hata: ${esc(e.message)}</div>`; }
+      if (tab === 'today') await renderToday(/^\d{4}-\d\d-\d\d$/.test(arg || '') ? arg : todayISO());
+      else if (tab === 'week') await renderWeek(arg && /^\d+$/.test(arg) ? +arg : null, sub);
+      else if (tab === 'assignments') await renderAssignments();
+      else await renderNotes();
+    } catch (e) {
+      main.innerHTML = `<div class="empty" role="alert">Yüklenemedi: ${esc(e.message)} <button type="button" class="btn small" id="retry">Tekrar dene</button></div>`;
+      $('#retry').onclick = render;
+    }
+    if (tab !== lastTab) { if (lastTab !== null) { main.focus({ preventScroll: true }); window.scrollTo(0, 0); } lastTab = tab; }
   }
-  $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.tab = b.dataset.tab; $('#tabs .active').classList.remove('active'); b.classList.add('active'); render(); });
+  $('#tabs').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    location.hash = '#/' + b.dataset.tab;
+  });
+  window.addEventListener('hashchange', render);
   render(); refreshStatus(); setInterval(refreshStatus, 60000);
 })();
