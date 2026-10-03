@@ -134,7 +134,9 @@
       </header>
       <section class="flow" aria-labelledby="flowh"><h2 id="flowh">Günün akışı</h2>
         ${items.length ? items.map(it => `<div class="tl"><div class="time">${it.type === 'class' ? `${esc(it.c.start)}<br>${esc(it.c.end)}` : esc(it.b.time).replace(/[–-]/, '<br>')}</div>${it.type === 'class' ? classItem(day, it) : blockItem(day, it)}</div>`).join('')
-          : '<div class="empty">Bu gün için ders ya da çalışma bloğu yok.</div>'}
+          : (day.plan_start && date < day.plan_start
+            ? `<div class="empty">Plan ${esc(fmtLong(day.plan_start))} ${esc(DAYNAMES[weekdayIdx(day.plan_start)])} başlıyor. <button type="button" class="btn small" data-go="${esc(day.plan_start)}">İlk güne git</button></div>`
+            : '<div class="empty">Bu gün için ders ya da çalışma bloğu yok.</div>')}
       </section>
       <aside aria-label="Takip">${assignPanel(assigns)}${lmsPanel(lms)}</aside>
     </div>`;
