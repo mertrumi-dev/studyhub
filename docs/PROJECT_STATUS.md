@@ -62,8 +62,8 @@ MATH1001 → BUders Calculus-1 · PHYS1001 → Rehber Mühendis Genel Fizik I (+
 - Otomatik güncelleme: `StudyhubAutoUpdate` görevi (SYSTEM, 5 dk) `main`'i salt-okunur fine-grained token ile kontrol eder, yeni commit'te `update.ps1`'i çalıştırır; log `logs\autoupdate.log`. PR #3 ile uçtan uca denendi.
 
 **Açık işler:**
-- [ ] Outlook bağlantısı (MS_CLIENT_ID + device code); okul tenant'ı izin vermezse plan B: Outlook kuralı → Gmail → IMAP.
-- [ ] `ANTHROPIC_API_KEY` → özetler ve konu anlatımı PDF'leri (gerçek hoca dosyalarıyla kalite henüz denenmedi).
+- [ ] Mail: okul tenant'ı Graph'a "admin approval" istedi (3 Ekim 2026). Plan B: Outlook kuralı → ayrı Gmail → IMAP (`worker/imapmail.py`); yönlendirme denendi ve çalışıyor, `.env`'e `IMAP_USER`/`IMAP_PASS` girilince canlıya geçer.
+- [x] `ANTHROPIC_API_KEY` canlı (3 Ekim 2026, workspace'e bağlı anahtar). Özetler ucuz modelle, konu anlatımı güncel modelle; ilk PDF'lerin kalitesine bakılacak.
 - [ ] Tailscale'de VDS (`studyhub`) için key expiry kapatılmalı.
 - [ ] Program tam çalışınca planlanan büyük düzenleme turu.
 

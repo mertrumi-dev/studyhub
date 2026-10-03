@@ -31,6 +31,14 @@ Uygulama 127.0.0.1:8000'de. Dışarıdan erişim için Caddy (otomatik HTTPS): `
 3. `.env`'e `MS_CLIENT_ID` ve `MS_TENANT` (Overview'daki Directory (tenant) ID) yaz.
 4. `docker compose run --rm worker python -m worker.outlook login` → ekrandaki kodu https://microsoft.com/devicelogin'e gir → token `/data/msal_cache.json`'a yazılır, worker bundan sonra otomatik yeniler.
 
+### Plan B: Gmail yönlendirme + IMAP (ABÜ'de kullanılan yol)
+ABÜ tenant'ı Graph için "Need admin approval" veriyor. Bunun yerine:
+1. Ayrı bir Gmail hesabı aç (yalnızca okul maillerinin kopyaları için).
+2. outlook.office.com → Ayarlar → Posta → Kurallar → "Tüm iletilere uygula" → "Şuraya yeniden yönlendir" → bu Gmail.
+3. Gmail'de 2 adımlı doğrulamayı aç, https://myaccount.google.com/apppasswords → uygulama şifresi üret.
+4. `.env`: `IMAP_USER=<gmail adresi>`, `IMAP_PASS=<uygulama şifresi>` → `Restart-Service StudyhubWorker`.
+Worker (`worker/imapmail.py`) INBOX + Spam klasörünü salt-okunur okur (son 14 gün, `IMAP_DAYS`); veritabanında olan mailin gövdesini indirmez.
+
 ## LMS notları
 - Moodle web servisleri kapalı; worker kurs sayfalarını HTML olarak tarar. Kurs id'leri `data/university.json` → `courses[].lms_id`.
 - Giriş standart Moodle formu ile denenir; okulda SSO varsa `MOODLE_SESSION` çerezi kullan (çerez süresi dolunca yenilemen gerekir; worker logunda "girişi başarısız" görürsün).
