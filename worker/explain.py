@@ -5,7 +5,8 @@ Model yalnızca ÜNİVERSİTE materyalini anlatır; bootcamp problemleriyle ilgi
 Görsel slaytlar (CS 1001 gibi resim-tabanlı pptx) için: pptx/pdf içindeki resimler modele görsel olarak verilir (en çok MAX_IMAGES)."""
 import os, io, re, json, base64, zipfile, logging
 log = logging.getLogger("explain")
-MODEL = os.environ.get("EXPLAIN_MODEL", os.environ.get("SUMMARY_MODEL", "claude-sonnet-4-5"))
+# Konu anlatımı uzun ve görsel (vision) okuyor: daha güçlü model. SUMMARY_MODEL'e düşmez (o ucuz model).
+MODEL = os.environ.get("EXPLAIN_MODEL") or "claude-sonnet-5-5"
 MAX_IMAGES = int(os.environ.get("EXPLAIN_MAX_IMAGES", "24"))
 OUT_DIR = os.environ.get("EXPLAINER_DIR", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "explainers"))
 
