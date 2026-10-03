@@ -93,7 +93,8 @@ def create_app():
             if b["kind"] == "uni_study":
                 b["materials"] = materials_for(s, b["text"], cache)
         w = week_of(s, d)
-        return dict(date=d.isoformat(), dayname=DAYNAMES[wd], uni_week=uw, lab_week=lab, week_n=w.n if w else None, week_title=w.title if w else None, classes=classes, blocks=blocks)
+        first = s.query(func.min(Week.start)).scalar()
+        return dict(date=d.isoformat(), dayname=DAYNAMES[wd], plan_start=first.isoformat() if first else None, uni_week=uw, lab_week=lab, week_n=w.n if w else None, week_title=w.title if w else None, classes=classes, blocks=blocks)
 
     # ---------- sağlık kontrolü (şifresiz; yalnızca sayılar, gizli bilgi yok) ----------
     @app.get("/healthz")
@@ -134,12 +135,7 @@ def create_app():
         days = []
         start = w.start
         for i in range(7):
-            d = start + timedelta(days=i)
-            if w.n == 1 and i == 6:
-                break
-            days.append(day_payload(s, d))
-        if w.n == 1:
-            days = [day_payload(s, start + timedelta(days=i)) for i in range(6)]
+            days.append(day_payload(s, start + timedelta(days=i)))
         gates = {g.idx: g.checked for g in s.query(GateCheck).filter_by(week_n=w.n).all()}
         rv = s.get(Review, w.n)
         review = None if not rv else dict(hours=rv.hours, problems=rv.problems, hard=rv.hard, cannot=rv.cannot, errors=rv.errors, gate=rv.gate, scores=rv.scores or {})

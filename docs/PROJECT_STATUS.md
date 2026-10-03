@@ -13,7 +13,7 @@ Veri akışı: `bootcamp-planner/export.py` → `studyhub/data/weeks.json` + `un
 
 ## 1. Bootcamp planı (bootcamp-planner)
 
-**Kapsam:** AI-free, 40 içerik haftası + 14 üniversite kamp haftası = 54 takvim haftası. **29 Eylül 2026 → 10 Ekim 2027.**
+**Kapsam:** AI-free, 40 içerik haftası + 14 üniversite kamp haftası = 54 takvim haftası. **5 Ekim 2026 → 17 Ekim 2027** (3 Ekim 2026: başlangıç 5 Ekim Pazartesi'ye alındı; okulun kaçırılan W1–W3 konuları ilk 3 hafta sonuna telafi blokları olarak eklendi).
 Toplam ≈ 788 saat deep work · 606 egzersiz · 129 problem · 22 assignment · Web App 1 + Capstone · 10 checkpoint.
 
 | Ay | Konu | İçerik haftaları |
