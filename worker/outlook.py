@@ -37,8 +37,12 @@ def token():
 
 
 def device_login():
+    if not CLIENT_ID:
+        sys.exit("MS_CLIENT_ID boş: önce Azure'da uygulama kaydı yapıp .env'e yaz (README → Outlook).")
     app, cache = _app()
     flow = app.initiate_device_flow(scopes=SCOPES)
+    if "user_code" not in flow:                        # Microsoft kod yerine hata döndürdü: sebebi göster
+        sys.exit(f"Giriş başlatılamadı: {flow.get('error')} | {flow.get('error_description')}")
     print(flow["message"])  # kullanıcı tarayıcıda kodu girer
     res = app.acquire_token_by_device_flow(flow)
     _save(cache)
