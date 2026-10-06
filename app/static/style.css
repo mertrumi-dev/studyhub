@@ -126,6 +126,7 @@ details>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;f
 .att .btn[aria-pressed="true"].no{background:var(--crit);border-color:var(--crit);color:var(--surface)}
 .saved{font-size:13px;color:var(--ok);min-height:1em}
 .empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:16px;color:var(--muted)}
+.hint{margin:0 0 4px;color:var(--muted);font-size:14px}
 
 /* dar ekran: etiket ve ok üst satırda, başlık tam genişlikte */
 @media (max-width:640px){
@@ -212,6 +213,8 @@ table.tbl{border-collapse:collapse;font-size:14px;min-width:640px;width:100%}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:8px;min-width:0;overflow-wrap:anywhere}
 .assign{grid-template-columns:auto minmax(0,1fr);align-items:start}
 .assign .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.assign .setdue{white-space:nowrap;display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+.assign .setdue input{min-height:36px}
 .assign.done{opacity:.6}
 .badge{font:600 11px var(--f-display);text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .badge.high{background:var(--crit);border-color:var(--crit);color:var(--surface)}

@@ -93,8 +93,8 @@ def create_app():
             if b["kind"] == "uni_study":
                 b["materials"] = materials_for(s, b["text"], cache)
         w = week_of(s, d)
-        first = s.query(func.min(Week.start)).scalar()
-        return dict(date=d.isoformat(), dayname=DAYNAMES[wd], plan_start=first.isoformat() if first else None, uni_week=uw, lab_week=lab, week_n=w.n if w else None, week_title=w.title if w else None, classes=classes, blocks=blocks)
+        first = setting(s, "plan_start", None) or (lambda m: m.isoformat() if m else None)(s.query(func.min(Week.start)).scalar())
+        return dict(date=d.isoformat(), dayname=DAYNAMES[wd], plan_start=first, uni_week=uw, lab_week=lab, week_n=w.n if w else None, week_title=w.title if w else None, classes=classes, blocks=blocks)
 
     # ---------- sağlık kontrolü (şifresiz; yalnızca sayılar, gizli bilgi yok) ----------
     @app.get("/healthz")
@@ -236,7 +236,14 @@ def create_app():
     @app.post("/api/assignments/<int:aid>")
     @auth_required
     def api_assignment_status(aid):
-        s = SessionLocal(); a = s.get(Assignment, aid); a.status = request.json.get("status", a.status); s.commit(); return jsonify(ok=True)
+        s = SessionLocal(); a = s.get(Assignment, aid); j = request.json or {}
+        if a is None:
+            return jsonify(error="yok"), 404
+        if j.get("status") in ("open", "done", "ignored"):
+            a.status = j["status"]
+        if "due" in j:                                           # teslim tarihi elle girilebilir ("" → tarihi sil)
+            a.due = datetime.fromisoformat(j["due"]) if j["due"] else None
+        s.commit(); return jsonify(ok=True)
 
     # ---------- LMS / mail / notlar ----------
     @app.get("/api/lms")

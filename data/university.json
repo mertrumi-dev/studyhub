@@ -261,7 +261,7 @@
   }
  },
  "semester_start": "2026-09-14",
- "lab_start": "2026-09-28",
+ "lab_start": "2026-10-05",
  "calendar": {
   "fall_midterm": [
    "2026-10-31",
@@ -1708,5 +1708,7 @@
    ]
   }
  },
- "program_end": "2027-10-17"
+ "program_end": "2027-10-17",
+ "plan_start": "2026-10-06",
+ "plan_version": "2026-10-06-saatsiz"
 }
