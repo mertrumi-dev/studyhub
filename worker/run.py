@@ -121,9 +121,12 @@ def _parse_due(txt):
             return datetime(int(m.group(3)), _TR_MONTHS[m.group(2)], int(m.group(1)), int(m.group(4) or 23), int(m.group(5) or 59))
         except ValueError:
             return None
-    m = re.search(r"(\d{4})-(\d{2})-(\d{2})", t)
+    m = re.search(r"(\d{4})-(\d{2})-(\d{2})(?:[ t](\d{1,2}):(\d{2}))?", t)
     if m:
-        return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)), 23, 59)
+        try:
+            return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4) or 23), int(m.group(5) or 59))
+        except ValueError:
+            return None
     return None
 
 
@@ -153,6 +156,50 @@ def summarize_pending(s, limit=6):
         except Exception as e:
             log.warning("blok özeti hatası: %s", e); break
         b.summary = summ or ""; s.commit(); n += 1
+    return n
+
+
+def describe_pending(s, limit=4):
+    """Açık ödevler için "ne isteniyor" açıklaması (Assignment.details, JSON). Kaynak: ödev dosyası (LMS), LMS ödev sayfası
+    ya da mail. Her ödev bir kez işlenir; LMS'e en çok ödev başına 1 istek. Model çözüm vermez, yalnızca ne istendiğini anlatır."""
+    if not _ai_enabled():
+        return 0
+    import json
+    n = 0; m = None
+    for a in s.query(Assignment).filter(Assignment.details == None, Assignment.status == "open").order_by(Assignment.id.desc()).limit(limit).all():
+        text, images = "", None
+        try:
+            if a.source == "lms_homework":
+                it = s.query(LmsItem).filter_by(cmid=int(a.source_key.split(":")[1])).one_or_none()
+                text = (it.text or "") if it else ""
+                fn = (it.file_name or "").lower() if it else ""
+                if len(text.strip()) < 200 and it and it.file_url and fn.endswith((".pdf", ".pptx")):   # taranmış PDF: sayfa görselleri
+                    m = m or moodle.shared()
+                    data = m.download(it.file_url, MAX_FILE)
+                    imgs = (explain.images_from_pptx(data) if fn.endswith(".pptx") else explain.images_from_pdf(data)) if data else []
+                    images = explain._image_blocks(imgs) or None
+            elif a.source == "lms_assign":
+                m = m or moodle.shared()
+                text = m.assignment_intro(int(a.source_key.split(":")[1]))
+            elif a.source == "mail":
+                mail = s.query(Mail).filter_by(graph_id=a.source_key[len("mail:"):]).one_or_none()
+                text = f"Konu: {mail.subject}\nGönderen: {mail.sender}\n\n{mail.body_text or ''}" if mail else ""
+        except Exception as e:
+            log.warning("ödev kaynağı alınamadı %s: %s", a.title, e)
+            a.details = ""; s.commit(); continue                # LMS'i her turda yeniden yoklamamak için bir daha denenmez
+        if len(text.strip()) < 40 and not images:
+            a.details = ""; s.commit(); continue
+        c = s.query(Course).filter_by(code=a.course_code).one_or_none() if a.course_code else None
+        try:
+            d = summarize.describe_assignment(c.name if c else (a.course_code or ""), a.title, text, images)
+        except Exception as e:
+            log.warning("ödev açıklaması hatası: %s", e); break
+        if not d or not d.get("what"):
+            a.details = ""; s.commit(); continue
+        if not a.due and d.get("due"):
+            a.due = _parse_due(d["due"])
+        a.details = json.dumps({k: d.get(k) or ("" if k not in ("parts", "topics") else []) for k in ("what", "parts", "topics", "deliver", "prep")}, ensure_ascii=False)
+        s.commit(); n += 1
     return n
 
 
@@ -278,7 +325,7 @@ def _lms_due(s, now_tr):
 def once(lms=True):
     init_db(); s = SessionLocal()
     _reset_ai_markers(s)
-    steps = [("outlook", sync_outlook), ("assignments", tidy_assignments), ("summarize", summarize_pending), ("explain", explain_pending)]
+    steps = [("outlook", sync_outlook), ("assignments", tidy_assignments), ("describe", describe_pending), ("summarize", summarize_pending), ("explain", explain_pending)]
     if lms:
         steps.insert(0, ("lms", sync_lms))
     for name, fn in steps:

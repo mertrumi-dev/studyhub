@@ -152,6 +152,7 @@ class Assignment(Base):
     description = Column(Text)
     status = Column(String(16), default="open")                # open | done | ignored
     created_at = Column(DateTime, default=utcnow)
+    details = Column(Text)                                     # ödevin ne istediği (dosya/mail/LMS sayfasından; çözüm değil). NULL = henüz işlenmedi, "" = kaynak yok
 
 
 class Mail(Base):

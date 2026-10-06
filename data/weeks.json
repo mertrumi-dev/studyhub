@@ -78,11 +78,11 @@
    "SyntaxError, NameError, TypeError mesajlarından hatanın satırını ve nedenini buluyorum"
   ],
   "lab_default": true,
-  "catchup": "<strong>Telafi planı — okulun kaçırılan ilk 3 haftası (üni W1–W3, 14 Eylül – 4 Ekim).</strong> Program 6 Ekim Salı başladı. Kaçırılan konular her güne bir \"Telafi\" görevi olarak dağıtıldı; saat yok, o gün içinde bitir.\n<ul>\n<li><strong>6–12 Ekim:</strong> her gün 2 konu (bir sayısal + bir sözel ders), aynı dersin haftaları sırayla (W1 → W2 → W3).</li>\n<li><strong>13–18 Ekim:</strong> her gün bir dersin W1–W3 kapalı kitap kontrolü. Telafi 19 Ekim'de başlayan vize kampından önce biter.</li>\n<li><strong>İlk gün (6 Ekim) ilk iş, 20 dk:</strong> LMS'te her dersin duyurularını ve OBS devamsızlığı kontrol et; kaçırılan quiz/ödev varsa hocaya yaz.</li>\n</ul>",
+  "catchup": "<strong>Telafi planı — okulun kaçırılan ilk 3 haftası (üni W1–W3, 14 Eylül – 4 Ekim).</strong> Program 7 Ekim Çarşamba başladı. Kaçırılan konular her güne bir \"Telafi\" görevi olarak dağıtıldı; saat yok, o gün içinde bitir.\n<ul>\n<li><strong>7–13 Ekim:</strong> her gün 2 konu (bir sayısal + bir sözel ders), aynı dersin haftaları sırayla (W1 → W2 → W3).</li>\n<li><strong>14–19 Ekim:</strong> her gün bir dersin W1–W3 kapalı kitap kontrolü. Son kontrol vize kampının ilk günü (19 Ekim) yapılır.</li>\n<li><strong>İlk gün (7 Ekim) ilk iş, 20 dk:</strong> LMS'te her dersin duyurularını ve OBS devamsızlığı kontrol et; kaçırılan quiz/ödev varsa hocaya yaz.</li>\n</ul>",
   "blocks": [
    {
-    "date": "2026-10-06",
-    "day": 1,
+    "date": "2026-10-07",
+    "day": 2,
     "time": "01",
     "kind": "bootcamp",
     "minutes": 60,
@@ -98,8 +98,8 @@
     "lab_note": null
    },
    {
-    "date": "2026-10-06",
-    "day": 1,
+    "date": "2026-10-07",
+    "day": 2,
     "time": "02",
     "kind": "bootcamp",
     "minutes": 60,
@@ -135,157 +135,6 @@
     "how": [
      "Video: 20 dakikada bir durdur, ekranı kapat, gördüğün kavramı kendi cümlelerinle `notes.md`'ye yaz. Anlamadığın yeri geri sar; hızını 1.25x'e çıkarma (ilk izleme)."
     ],
-    "lab_note": null
-   },
-   {
-    "date": "2026-10-06",
-    "day": 1,
-    "time": "03",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "",
-    "text": "Bugünün tekrarı (üni W4) — önce LMS özetlerini oku. Fizik II (Gauss's law): dersteki örnekleri bakmadan çöz + 4 problem. Yanlışlar hata defterine.",
-    "steps": [
-     "Bugünün tekrarı (üni W4) — önce LMS özetlerini oku. Fizik II (Gauss's law): dersteki örnekleri bakmadan çöz + 4 problem. Yanlışlar hata defterine."
-    ],
-    "links": [
-     [
-      "Elektrik Akı & Gauss Yasası",
-      "https://www.youtube.com/watch?v=vQoGOzPN16w&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=13",
-      ""
-     ],
-     [
-      "Gauss Yasası Uygulamaları",
-      "https://www.youtube.com/watch?v=M_y2dH_sDt8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=14",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null
-   },
-   {
-    "date": "2026-10-06",
-    "day": 1,
-    "time": "04",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "",
-    "text": "Yarına hazırlık — Çarşamba Fizik II (konunun devamı, soru çözümüne ağırlık). Fizik II (Gauss's law): Rehber Mühendis videosu + LMS özeti, anlamadığın 2 yeri işaretle (derste sor).",
-    "steps": [
-     "Yarına hazırlık — Çarşamba Fizik II (konunun devamı, soru çözümüne ağırlık). Fizik II (Gauss's law): Rehber Mühendis videosu + LMS özeti, anlamadığın 2 yeri işaretle (derste sor)."
-    ],
-    "links": [
-     [
-      "Elektrik Akı & Gauss Yasası",
-      "https://www.youtube.com/watch?v=vQoGOzPN16w&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=13",
-      ""
-     ],
-     [
-      "Gauss Yasası Uygulamaları",
-      "https://www.youtube.com/watch?v=M_y2dH_sDt8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=14",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null
-   },
-   {
-    "date": "2026-10-06",
-    "day": 1,
-    "time": "05",
-    "kind": "uni_study",
-    "minutes": 90,
-    "role": "catchup",
-    "text": "Telafi 1/13 — okulun kaçırılan konuları. Fizik I (W1: Physics and measurement): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem. CS 1011 (Etik) (W2: Introduction; what is computing): Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz. Anlamadığın yerleri derste sormak için not al.",
-    "steps": [
-     "Telafi 1/13 — okulun kaçırılan konuları.",
-     "Fizik I (W1: Physics and measurement): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem.",
-     "CS 1011 (Etik) (W2: Introduction; what is computing): Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz.",
-     "Anlamadığın yerleri derste sormak için not al."
-    ],
-    "links": [
-     [
-      "Fizik ve Ölçme | Giriş",
-      "https://www.youtube.com/watch?v=g9PUcmKRMnY&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=3",
-      ""
-     ],
-     [
-      "Fiziksel Büyüklükler & Birim Dönüşümleri",
-      "https://www.youtube.com/watch?v=Zsm-souyRb8&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=4",
-      ""
-     ],
-     [
-      "01 Veri Depolama #1 (bit, kapılar, Boolean)",
-      "https://www.youtube.com/watch?v=0ZXIx0A_eSY&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=1",
-      ""
-     ],
-     [
-      "01 Veri Depolama #2 (bellek, ikili sayılar)",
-      "https://www.youtube.com/watch?v=j09FgdymP48&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=2",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null
-   },
-   {
-    "date": "2026-10-07",
-    "day": 2,
-    "time": "01",
-    "kind": "bootcamp",
-    "minutes": 60,
-    "role": "work",
-    "text": "Lecture 1 finger exercises + 8 mikro egzersiz: aritmetik ifadeler, `//` ve `%`, `type()`, int/float/str dönüşümü, değişkeni yeniden atama. Her egzersizde önce sonucu kağıda yaz, sonra çalıştır, farkları not et.",
-    "steps": [
-     "Lecture 1 finger exercises + 8 mikro egzersiz: aritmetik ifadeler, `//` ve `%`, `type()`, int/float/str dönüşümü, değişkeni yeniden atama.",
-     "Her egzersizde önce sonucu kağıda yaz, sonra çalıştır, farkları not et."
-    ],
-    "links": [],
-    "how": [
-     "Egzersizler: her biri için haftanın `exercises/` klasöründe ayrı dosya aç (`ex01_konu.py` gibi). Kodlamadan önce beklenen çıktıyı dosyanın başına yorum olarak yaz; çalıştır; fark varsa nedenini bulmadan sonrakine geçme."
-    ],
-    "lab_note": null
-   },
-   {
-    "date": "2026-10-07",
-    "day": 2,
-    "time": "02",
-    "kind": "bootcamp",
-    "minutes": 60,
-    "role": "work",
-    "text": "MIT 6.100L Lecture 2 — Strings, Input/Output, Branching (video) + Python Tutorial 3.1 (Numbers, Strings). `input()`'ın her zaman str döndürdüğünü 3 deneyle kanıtla (`type(input())`).",
-    "steps": [
-     "MIT 6.100L Lecture 2 — Strings, Input/Output, Branching (video) + Python Tutorial 3.1 (Numbers, Strings).",
-     "`input()`'ın her zaman str döndürdüğünü 3 deneyle kanıtla (`type(input())`)."
-    ],
-    "links": [
-     [
-      "MIT 6.100L — Lecture 2: OCW video sayfası",
-      "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/video_galleries/lecture-videos/",
-      "Sayfayı aç, listede 'Lecture 2' videosuna tıkla (her video ~50 dk, altında transcript var)."
-     ],
-     [
-      "Aynı ders YouTube playlist'inde (2. video)",
-      "https://www.youtube.com/playlist?list=PLUl4u3cNGP62A-ynp6v6-LGBCzeH3VAQB",
-      ""
-     ],
-     [
-      "Lecture 2 slayt + lecture code + finger exercises",
-      "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/material-by-lecture/",
-      "'Lecture 2' satırındaki dosyaları indir."
-     ],
-     [
-      "Python Resmi Tutorial — bölüm 3.1",
-      "https://docs.python.org/3/tutorial/introduction.html",
-      "Sayfada ilgili alt başlığa in; örnekleri kendin yaz, kopyalama."
-     ],
-     [
-      "Python Tutor — kod görselleştirici",
-      "https://pythontutor.com/",
-      "Kodu yapıştır, 'Visualize Execution', ileri/geri okla adım adım izle."
-     ]
-    ],
-    "how": [],
     "lab_note": null
    },
    {
@@ -357,32 +206,32 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "catchup",
-    "text": "Telafi 2/13 — okulun kaçırılan konuları. Matematik I (W2: Limits, continuity): BUders videosu + LMS dosyası; çözümlü örnekleri kapatıp kendin çöz, sonra 6 problem. İngilizce (W2: Course intro; sentence basics): Demirtaş videosu + kitapçıktaki ilgili ünite; konunun kalıbıyla 1 paragraf yaz. Anlamadığın yerleri derste sormak için not al.",
+    "text": "Telafi 1/13 — okulun kaçırılan konuları. Fizik I (W1: Physics and measurement): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem. CS 1011 (Etik) (W2: Introduction; what is computing): Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz. Anlamadığın yerleri derste sormak için not al.",
     "steps": [
-     "Telafi 2/13 — okulun kaçırılan konuları.",
-     "Matematik I (W2: Limits, continuity): BUders videosu + LMS dosyası; çözümlü örnekleri kapatıp kendin çöz, sonra 6 problem.",
-     "İngilizce (W2: Course intro; sentence basics): Demirtaş videosu + kitapçıktaki ilgili ünite; konunun kalıbıyla 1 paragraf yaz.",
+     "Telafi 1/13 — okulun kaçırılan konuları.",
+     "Fizik I (W1: Physics and measurement): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem.",
+     "CS 1011 (Etik) (W2: Introduction; what is computing): Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz.",
      "Anlamadığın yerleri derste sormak için not al."
     ],
     "links": [
      [
-      "Limit Nedir?",
-      "https://www.youtube.com/watch?v=x5gre8Pf-ZY&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=7",
+      "Fizik ve Ölçme | Giriş",
+      "https://www.youtube.com/watch?v=g9PUcmKRMnY&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=3",
       ""
      ],
      [
-      "Bir Noktada Limit Olma Şartı",
-      "https://www.youtube.com/watch?v=dsr-1Z268fA&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=8",
+      "Fiziksel Büyüklükler & Birim Dönüşümleri",
+      "https://www.youtube.com/watch?v=Zsm-souyRb8&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=4",
       ""
      ],
      [
-      "Writing nasıl gelişir?",
-      "https://www.youtube.com/watch?v=bugt0Fnq41Y&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=1",
+      "01 Veri Depolama #1 (bit, kapılar, Boolean)",
+      "https://www.youtube.com/watch?v=0ZXIx0A_eSY&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=1",
       ""
      ],
      [
-      "İngilizce Cümle Nasıl Kurulur?",
-      "https://www.youtube.com/watch?v=HDnRwdaZSnI&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=2",
+      "01 Veri Depolama #2 (bellek, ikili sayılar)",
+      "https://www.youtube.com/watch?v=j09FgdymP48&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=2",
       ""
      ]
     ],
@@ -457,13 +306,15 @@
     "kind": "bootcamp",
     "minutes": 60,
     "role": "work",
-    "text": "6 mikro egzersiz: input + int()/float() dönüşümü + f-string ile biçimli çıktı. Ardından bilerek 3 hata üret (SyntaxError, NameError, TypeError); her mesajın hangi satırı ve neyi söylediğini 1 cümleyle yaz.",
+    "text": "Lecture 1 finger exercises + 8 mikro egzersiz: aritmetik ifadeler, `//` ve `%`, `type()`, int/float/str dönüşümü, değişkeni yeniden atama. Her egzersizde önce sonucu kağıda yaz, sonra çalıştır, farkları not et.",
     "steps": [
-     "6 mikro egzersiz: input + int()/float() dönüşümü + f-string ile biçimli çıktı.",
-     "Ardından bilerek 3 hata üret (SyntaxError, NameError, TypeError); her mesajın hangi satırı ve neyi söylediğini 1 cümleyle yaz."
+     "Lecture 1 finger exercises + 8 mikro egzersiz: aritmetik ifadeler, `//` ve `%`, `type()`, int/float/str dönüşümü, değişkeni yeniden atama.",
+     "Her egzersizde önce sonucu kağıda yaz, sonra çalıştır, farkları not et."
     ],
     "links": [],
-    "how": [],
+    "how": [
+     "Egzersizler: her biri için haftanın `exercises/` klasöründe ayrı dosya aç (`ex01_konu.py` gibi). Kodlamadan önce beklenen çıktıyı dosyanın başına yorum olarak yaz; çalıştır; fark varsa nedenini bulmadan sonrakine geçme."
+    ],
     "lab_note": null
    },
    {
@@ -473,22 +324,32 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "catchup",
-    "text": "Telafi 3/13 — okulun kaçırılan konuları. Fizik I (W2: Units, significant figures, vectors intro): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem. CS 1001 (W2): syllabus'ta konu yok — LMS'teki ilk hafta dosyalarını ve duyuruları oku. Anlamadığın yerleri derste sormak için not al.",
+    "text": "Telafi 2/13 — okulun kaçırılan konuları. Matematik I (W2: Limits, continuity): BUders videosu + LMS dosyası; çözümlü örnekleri kapatıp kendin çöz, sonra 6 problem. İngilizce (W2: Course intro; sentence basics): Demirtaş videosu + kitapçıktaki ilgili ünite; konunun kalıbıyla 1 paragraf yaz. Anlamadığın yerleri derste sormak için not al.",
     "steps": [
-     "Telafi 3/13 — okulun kaçırılan konuları.",
-     "Fizik I (W2: Units, significant figures, vectors intro): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem.",
-     "CS 1001 (W2): syllabus'ta konu yok — LMS'teki ilk hafta dosyalarını ve duyuruları oku.",
+     "Telafi 2/13 — okulun kaçırılan konuları.",
+     "Matematik I (W2: Limits, continuity): BUders videosu + LMS dosyası; çözümlü örnekleri kapatıp kendin çöz, sonra 6 problem.",
+     "İngilizce (W2: Course intro; sentence basics): Demirtaş videosu + kitapçıktaki ilgili ünite; konunun kalıbıyla 1 paragraf yaz.",
      "Anlamadığın yerleri derste sormak için not al."
     ],
     "links": [
      [
-      "Fizik ve Ölçme | Giriş",
-      "https://www.youtube.com/watch?v=g9PUcmKRMnY&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=3",
+      "Limit Nedir?",
+      "https://www.youtube.com/watch?v=x5gre8Pf-ZY&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=7",
       ""
      ],
      [
-      "Fiziksel Büyüklükler & Birim Dönüşümleri",
-      "https://www.youtube.com/watch?v=Zsm-souyRb8&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=4",
+      "Bir Noktada Limit Olma Şartı",
+      "https://www.youtube.com/watch?v=dsr-1Z268fA&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=8",
+      ""
+     ],
+     [
+      "Writing nasıl gelişir?",
+      "https://www.youtube.com/watch?v=bugt0Fnq41Y&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=1",
+      ""
+     ],
+     [
+      "İngilizce Cümle Nasıl Kurulur?",
+      "https://www.youtube.com/watch?v=HDnRwdaZSnI&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=2",
       ""
      ]
     ],
@@ -502,12 +363,39 @@
     "kind": "bootcamp",
     "minutes": 60,
     "role": "work",
-    "text": "Boolean ve karşılaştırma: ==, !=, <, >=, and/or/not. 8 mikro egzersiz (sonucu önce tahmin et). and/or için truth table'ı kağıda çiz.",
+    "text": "MIT 6.100L Lecture 2 — Strings, Input/Output, Branching (video) + Python Tutorial 3.1 (Numbers, Strings). `input()`'ın her zaman str döndürdüğünü 3 deneyle kanıtla (`type(input())`). ▸ Aynı blokta devam: 6 mikro egzersiz: input + int()/float() dönüşümü + f-string ile biçimli çıktı. Ardından bilerek 3 hata üret (SyntaxError, NameError, TypeError); her mesajın hangi satırı ve neyi söylediğini 1 cümleyle yaz.",
     "steps": [
-     "Boolean ve karşılaştırma: ==, !=, <, >=, and/or/not.",
-     "8 mikro egzersiz (sonucu önce tahmin et). and/or için truth table'ı kağıda çiz."
+     "MIT 6.100L Lecture 2 — Strings, Input/Output, Branching (video) + Python Tutorial 3.1 (Numbers, Strings).",
+     "`input()`'ın her zaman str döndürdüğünü 3 deneyle kanıtla (`type(input())`). ▸ Aynı blokta devam: 6 mikro egzersiz: input + int()/float() dönüşümü + f-string ile biçimli çıktı.",
+     "Ardından bilerek 3 hata üret (SyntaxError, NameError, TypeError); her mesajın hangi satırı ve neyi söylediğini 1 cümleyle yaz."
     ],
-    "links": [],
+    "links": [
+     [
+      "MIT 6.100L — Lecture 2: OCW video sayfası",
+      "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/video_galleries/lecture-videos/",
+      "Sayfayı aç, listede 'Lecture 2' videosuna tıkla (her video ~50 dk, altında transcript var)."
+     ],
+     [
+      "Aynı ders YouTube playlist'inde (2. video)",
+      "https://www.youtube.com/playlist?list=PLUl4u3cNGP62A-ynp6v6-LGBCzeH3VAQB",
+      ""
+     ],
+     [
+      "Lecture 2 slayt + lecture code + finger exercises",
+      "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/material-by-lecture/",
+      "'Lecture 2' satırındaki dosyaları indir."
+     ],
+     [
+      "Python Resmi Tutorial — bölüm 3.1",
+      "https://docs.python.org/3/tutorial/introduction.html",
+      "Sayfada ilgili alt başlığa in; örnekleri kendin yaz, kopyalama."
+     ],
+     [
+      "Python Tutor — kod görselleştirici",
+      "https://pythontutor.com/",
+      "Kodu yapıştır, 'Visualize Execution', ileri/geri okla adım adım izle."
+     ]
+    ],
     "how": [],
     "lab_note": null
    },
@@ -518,9 +406,10 @@
     "kind": "bootcamp",
     "minutes": 60,
     "role": "work",
-    "text": "if / elif / else: 6 egzersiz (yaş kategorisi, not harfi, sayının işareti, çift/tek, üçgen türü, sıcaklık uyarısı). Her programı çalıştırmadan önce kağıtta trace et: hangi dal, neden?",
+    "text": "Boolean ve karşılaştırma: ==, !=, <, >=, and/or/not. 8 mikro egzersiz (sonucu önce tahmin et). and/or için truth table'ı kağıda çiz. ▸ Aynı blokta devam: if / elif / else: 6 egzersiz (yaş kategorisi, not harfi, sayının işareti, çift/tek, üçgen türü, sıcaklık uyarısı). Her programı çalıştırmadan önce kağıtta trace et: hangi dal, neden?",
     "steps": [
-     "if / elif / else: 6 egzersiz (yaş kategorisi, not harfi, sayının işareti, çift/tek, üçgen türü, sıcaklık uyarısı).",
+     "Boolean ve karşılaştırma: ==, !=, <, >=, and/or/not.",
+     "8 mikro egzersiz (sonucu önce tahmin et). and/or için truth table'ı kağıda çiz. ▸ Aynı blokta devam: if / elif / else: 6 egzersiz (yaş kategorisi, not harfi, sayının işareti, çift/tek, üçgen türü, sıcaklık uyarısı).",
      "Her programı çalıştırmadan önce kağıtta trace et: hangi dal, neden?"
     ],
     "links": [],
@@ -587,22 +476,22 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "catchup",
-    "text": "Telafi 4/13 — okulun kaçırılan konuları. Fizik II (W2: Electric charge, Coulomb's law): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem. CS 1001 (W3: Data types, variables, casting): LMS ders notunu oku, örnekleri bakmadan yaz ve çalıştır; o haftanın lab ödevi varsa yap. Anlamadığın yerleri derste sormak için not al.",
+    "text": "Telafi 3/13 — okulun kaçırılan konuları. Fizik I (W2: Units, significant figures, vectors intro): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem. CS 1001 (W2): syllabus'ta konu yok — LMS'teki ilk hafta dosyalarını ve duyuruları oku. Anlamadığın yerleri derste sormak için not al.",
     "steps": [
-     "Telafi 4/13 — okulun kaçırılan konuları.",
-     "Fizik II (W2: Electric charge, Coulomb's law): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem.",
-     "CS 1001 (W3: Data types, variables, casting): LMS ders notunu oku, örnekleri bakmadan yaz ve çalıştır; o haftanın lab ödevi varsa yap.",
+     "Telafi 3/13 — okulun kaçırılan konuları.",
+     "Fizik I (W2: Units, significant figures, vectors intro): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem.",
+     "CS 1001 (W2): syllabus'ta konu yok — LMS'teki ilk hafta dosyalarını ve duyuruları oku.",
      "Anlamadığın yerleri derste sormak için not al."
     ],
     "links": [
      [
-      "Elektrik Alan Giriş | Yüklerin Özellikleri",
-      "https://www.youtube.com/watch?v=7zgQb55RNtE&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=1",
+      "Fizik ve Ölçme | Giriş",
+      "https://www.youtube.com/watch?v=g9PUcmKRMnY&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=3",
       ""
      ],
      [
-      "İletken ve Yalıtkan",
-      "https://www.youtube.com/watch?v=bzAqEr492mM&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=2",
+      "Fiziksel Büyüklükler & Birim Dönüşümleri",
+      "https://www.youtube.com/watch?v=Zsm-souyRb8&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=4",
       ""
      ]
     ],
@@ -688,32 +577,22 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "catchup",
-    "text": "Telafi 5/13 — okulun kaçırılan konuları. Matematik I (W3: Tangents and derivative, differentiation rules): BUders videosu + LMS dosyası; çözümlü örnekleri kapatıp kendin çöz, sonra 6 problem. Fizik I (W3: Motion in one dimension, kinematic equations, free fall): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem. Anlamadığın yerleri derste sormak için not al.",
+    "text": "Telafi 4/13 — okulun kaçırılan konuları. Fizik II (W2: Electric charge, Coulomb's law): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem. CS 1001 (W3: Data types, variables, casting): LMS ders notunu oku, örnekleri bakmadan yaz ve çalıştır; o haftanın lab ödevi varsa yap. Anlamadığın yerleri derste sormak için not al.",
     "steps": [
-     "Telafi 5/13 — okulun kaçırılan konuları.",
-     "Matematik I (W3: Tangents and derivative, differentiation rules): BUders videosu + LMS dosyası; çözümlü örnekleri kapatıp kendin çöz, sonra 6 problem.",
-     "Fizik I (W3: Motion in one dimension, kinematic equations, free fall): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem.",
+     "Telafi 4/13 — okulun kaçırılan konuları.",
+     "Fizik II (W2: Electric charge, Coulomb's law): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem.",
+     "CS 1001 (W3: Data types, variables, casting): LMS ders notunu oku, örnekleri bakmadan yaz ve çalıştır; o haftanın lab ödevi varsa yap.",
      "Anlamadığın yerleri derste sormak için not al."
     ],
     "links": [
      [
-      "Türevin Var Olma Şartları",
-      "https://www.youtube.com/watch?v=3fEn64MDM1c&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=28",
+      "Elektrik Alan Giriş | Yüklerin Özellikleri",
+      "https://www.youtube.com/watch?v=7zgQb55RNtE&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=1",
       ""
      ],
      [
-      "Türevin Tanım Kuralları",
-      "https://www.youtube.com/watch?v=Qa8A0qjh27Y&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=29",
-      ""
-     ],
-     [
-      "+PDF Bir Boyutta Hareket | Giriş",
-      "https://www.youtube.com/watch?v=klZvjMmDAkw&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=14",
-      ""
-     ],
-     [
-      "Konum, Yer Değiştirme, Hız",
-      "https://www.youtube.com/watch?v=xu-idcRWfWE&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=15",
+      "İletken ve Yalıtkan",
+      "https://www.youtube.com/watch?v=bzAqEr492mM&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=2",
       ""
      ]
     ],
@@ -824,32 +703,32 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "catchup",
-    "text": "Telafi 6/13 — okulun kaçırılan konuları. Fizik II (W3: Electric field (point/continuous charges), field lines): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem. CS 1011 (Etik) (W3: Computing & computation: digital vs analog; switches, transistors, gates): Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz. Anlamadığın yerleri derste sormak için not al.",
+    "text": "Telafi 5/13 — okulun kaçırılan konuları. Matematik I (W3: Tangents and derivative, differentiation rules): BUders videosu + LMS dosyası; çözümlü örnekleri kapatıp kendin çöz, sonra 6 problem. Fizik I (W3: Motion in one dimension, kinematic equations, free fall): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem. Anlamadığın yerleri derste sormak için not al.",
     "steps": [
-     "Telafi 6/13 — okulun kaçırılan konuları.",
-     "Fizik II (W3: Electric field (point/continuous charges), field lines): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem.",
-     "CS 1011 (Etik) (W3: Computing & computation: digital vs analog; switches, transistors, gates): Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz.",
+     "Telafi 5/13 — okulun kaçırılan konuları.",
+     "Matematik I (W3: Tangents and derivative, differentiation rules): BUders videosu + LMS dosyası; çözümlü örnekleri kapatıp kendin çöz, sonra 6 problem.",
+     "Fizik I (W3: Motion in one dimension, kinematic equations, free fall): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem.",
      "Anlamadığın yerleri derste sormak için not al."
     ],
     "links": [
      [
-      "Coulomb Bileşke Kuvvet Örnek-3",
-      "https://www.youtube.com/watch?v=JNPThAILxGU&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=6",
+      "Türevin Var Olma Şartları",
+      "https://www.youtube.com/watch?v=3fEn64MDM1c&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=28",
       ""
      ],
      [
-      "Noktasal Yükün Elektrik Alanı",
-      "https://www.youtube.com/watch?v=JlrUfVxaI0g&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=7",
+      "Türevin Tanım Kuralları",
+      "https://www.youtube.com/watch?v=Qa8A0qjh27Y&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=29",
       ""
      ],
      [
-      "01 Veri Depolama #1 (bit, kapılar, Boolean)",
-      "https://www.youtube.com/watch?v=0ZXIx0A_eSY&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=1",
+      "+PDF Bir Boyutta Hareket | Giriş",
+      "https://www.youtube.com/watch?v=klZvjMmDAkw&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=14",
       ""
      ],
      [
-      "01 Veri Depolama #2 (bellek, ikili sayılar)",
-      "https://www.youtube.com/watch?v=j09FgdymP48&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=2",
+      "Konum, Yer Değiştirme, Hız",
+      "https://www.youtube.com/watch?v=xu-idcRWfWE&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=15",
       ""
      ]
     ],
@@ -932,7 +811,7 @@
    "Lecture 4'teki guess-and-check fikrini kendi örneğimle açıklayabiliyorum"
   ],
   "lab_default": false,
-  "catchup": "<strong>Telafi planı:</strong> bu hafta her gün bir dersin W1–W3 kapalı kitap kontrolü var (Telafi 8–13). Doğru çıkmayan konu hata defterine ve vize kampı görevlerine girer.",
+  "catchup": "<strong>Telafi planı:</strong> Salı son kaçırılan konu (Telafi 7); Çarşamba–Pazar her gün bir dersin W1–W3 kapalı kitap kontrolü (Telafi 8–12), son kontrol 19 Ekim Pazartesi (Telafi 13). Doğru çıkmayan konu hata defterine ve vize kampı görevlerine girer.",
   "blocks": [
    {
     "date": "2026-10-12",
@@ -1031,21 +910,32 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "catchup",
-    "text": "Telafi 7/13 — okulun kaçırılan konuları. İngilizce (W3: Evolution of engineering; instructional writing; past tense): Demirtaş videosu + kitapçıktaki ilgili ünite; konunun kalıbıyla 1 paragraf yaz. Anlamadığın yerleri derste sormak için not al.",
+    "text": "Telafi 6/13 — okulun kaçırılan konuları. Fizik II (W3: Electric field (point/continuous charges), field lines): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem. CS 1011 (Etik) (W3: Computing & computation: digital vs analog; switches, transistors, gates): Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz. Anlamadığın yerleri derste sormak için not al.",
     "steps": [
-     "Telafi 7/13 — okulun kaçırılan konuları.",
-     "İngilizce (W3: Evolution of engineering; instructional writing; past tense): Demirtaş videosu + kitapçıktaki ilgili ünite; konunun kalıbıyla 1 paragraf yaz.",
+     "Telafi 6/13 — okulun kaçırılan konuları.",
+     "Fizik II (W3: Electric field (point/continuous charges), field lines): Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem.",
+     "CS 1011 (Etik) (W3: Computing & computation: digital vs analog; switches, transistors, gates): Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz.",
      "Anlamadığın yerleri derste sormak için not al."
     ],
     "links": [
      [
-      "İngilizce Cümle Nasıl Kurulur?",
-      "https://www.youtube.com/watch?v=HDnRwdaZSnI&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=2",
+      "Coulomb Bileşke Kuvvet Örnek-3",
+      "https://www.youtube.com/watch?v=JNPThAILxGU&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=6",
       ""
      ],
      [
-      "Cümle Kurma Becerisi",
-      "https://www.youtube.com/watch?v=NJ14qDlQRZc&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=3",
+      "Noktasal Yükün Elektrik Alanı",
+      "https://www.youtube.com/watch?v=JlrUfVxaI0g&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=7",
+      ""
+     ],
+     [
+      "01 Veri Depolama #1 (bit, kapılar, Boolean)",
+      "https://www.youtube.com/watch?v=0ZXIx0A_eSY&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=1",
+      ""
+     ],
+     [
+      "01 Veri Depolama #2 (bellek, ikili sayılar)",
+      "https://www.youtube.com/watch?v=j09FgdymP48&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=2",
       ""
      ]
     ],
@@ -1145,13 +1035,24 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "catchup",
-    "text": "Telafi 8/13 — W1–W3 kapalı kitap kontrolü: Matematik I. W2–W3'ten kapalı kitap 6 karışık problem (limit, süreklilik, türev kuralları). Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
+    "text": "Telafi 7/13 — okulun kaçırılan konuları. İngilizce (W3: Evolution of engineering; instructional writing; past tense): Demirtaş videosu + kitapçıktaki ilgili ünite; konunun kalıbıyla 1 paragraf yaz. Anlamadığın yerleri derste sormak için not al.",
     "steps": [
-     "Telafi 8/13 — W1–W3 kapalı kitap kontrolü: Matematik I.",
-     "W2–W3'ten kapalı kitap 6 karışık problem (limit, süreklilik, türev kuralları).",
-     "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
+     "Telafi 7/13 — okulun kaçırılan konuları.",
+     "İngilizce (W3: Evolution of engineering; instructional writing; past tense): Demirtaş videosu + kitapçıktaki ilgili ünite; konunun kalıbıyla 1 paragraf yaz.",
+     "Anlamadığın yerleri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "İngilizce Cümle Nasıl Kurulur?",
+      "https://www.youtube.com/watch?v=HDnRwdaZSnI&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=2",
+      ""
+     ],
+     [
+      "Cümle Kurma Becerisi",
+      "https://www.youtube.com/watch?v=NJ14qDlQRZc&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=3",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null
    },
@@ -1282,10 +1183,10 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "catchup",
-    "text": "Telafi 9/13 — W1–W3 kapalı kitap kontrolü: Fizik I. W1–W3'ten kapalı kitap 5 problem (birim/boyut analizi, vektör, serbest düşme). Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
+    "text": "Telafi 8/13 — W1–W3 kapalı kitap kontrolü: Matematik I. W2–W3'ten kapalı kitap 6 karışık problem (limit, süreklilik, türev kuralları). Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
     "steps": [
-     "Telafi 9/13 — W1–W3 kapalı kitap kontrolü: Fizik I.",
-     "W1–W3'ten kapalı kitap 5 problem (birim/boyut analizi, vektör, serbest düşme).",
+     "Telafi 8/13 — W1–W3 kapalı kitap kontrolü: Matematik I.",
+     "W2–W3'ten kapalı kitap 6 karışık problem (limit, süreklilik, türev kuralları).",
      "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
     ],
     "links": [],
@@ -1379,10 +1280,10 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "catchup",
-    "text": "Telafi 10/13 — W1–W3 kapalı kitap kontrolü: Fizik II. W2–W3'ten kapalı kitap 4 problem (Coulomb, elektrik alan). Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
+    "text": "Telafi 9/13 — W1–W3 kapalı kitap kontrolü: Fizik I. W1–W3'ten kapalı kitap 5 problem (birim/boyut analizi, vektör, serbest düşme). Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
     "steps": [
-     "Telafi 10/13 — W1–W3 kapalı kitap kontrolü: Fizik II.",
-     "W2–W3'ten kapalı kitap 4 problem (Coulomb, elektrik alan).",
+     "Telafi 9/13 — W1–W3 kapalı kitap kontrolü: Fizik I.",
+     "W1–W3'ten kapalı kitap 5 problem (birim/boyut analizi, vektör, serbest düşme).",
      "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
     ],
     "links": [],
@@ -1480,10 +1381,10 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "catchup",
-    "text": "Telafi 11/13 — W1–W3 kapalı kitap kontrolü: CS 1001. W3 konularıyla (tipler, değişkenler, casting) bakmadan 3 küçük program yaz ve çalıştır. Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
+    "text": "Telafi 10/13 — W1–W3 kapalı kitap kontrolü: Fizik II. W2–W3'ten kapalı kitap 4 problem (Coulomb, elektrik alan). Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
     "steps": [
-     "Telafi 11/13 — W1–W3 kapalı kitap kontrolü: CS 1001.",
-     "W3 konularıyla (tipler, değişkenler, casting) bakmadan 3 küçük program yaz ve çalıştır.",
+     "Telafi 10/13 — W1–W3 kapalı kitap kontrolü: Fizik II.",
+     "W2–W3'ten kapalı kitap 4 problem (Coulomb, elektrik alan).",
      "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
     ],
     "links": [],
@@ -1572,10 +1473,10 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "catchup",
-    "text": "Telafi 12/13 — W1–W3 kapalı kitap kontrolü: CS 1011 (Etik). W2–W3 kavramlarını (computing, analog/dijital, transistör, kapı) bakmadan 10 madde yaz, slaytlarla karşılaştır. Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
+    "text": "Telafi 11/13 — W1–W3 kapalı kitap kontrolü: CS 1001. W3 konularıyla (tipler, değişkenler, casting) bakmadan 3 küçük program yaz ve çalıştır. Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
     "steps": [
-     "Telafi 12/13 — W1–W3 kapalı kitap kontrolü: CS 1011 (Etik).",
-     "W2–W3 kavramlarını (computing, analog/dijital, transistör, kapı) bakmadan 10 madde yaz, slaytlarla karşılaştır.",
+     "Telafi 11/13 — W1–W3 kapalı kitap kontrolü: CS 1001.",
+     "W3 konularıyla (tipler, değişkenler, casting) bakmadan 3 küçük program yaz ve çalıştır.",
      "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
     ],
     "links": [],
@@ -1655,11 +1556,11 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "catchup",
-    "text": "Telafi 13/13 — W1–W3 kapalı kitap kontrolü: İngilizce. W2–W3 kalıplarıyla (instructional writing, past tense) 1 paragraf yaz, kitapçıktaki örnekle karşılaştır. Doğru çıkmayan konu → hata defteri + videosunu tekrar izle. Telafi bununla kapanır; kalan eksikler vize kampı görevlerine girer.",
+    "text": "Telafi 12/13 — W1–W3 kapalı kitap kontrolü: CS 1011 (Etik). W2–W3 kavramlarını (computing, analog/dijital, transistör, kapı) bakmadan 10 madde yaz, slaytlarla karşılaştır. Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
     "steps": [
-     "Telafi 13/13 — W1–W3 kapalı kitap kontrolü: İngilizce.",
-     "W2–W3 kalıplarıyla (instructional writing, past tense) 1 paragraf yaz, kitapçıktaki örnekle karşılaştır.",
-     "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle. Telafi bununla kapanır; kalan eksikler vize kampı görevlerine girer."
+     "Telafi 12/13 — W1–W3 kapalı kitap kontrolü: CS 1011 (Etik).",
+     "W2–W3 kavramlarını (computing, analog/dijital, transistör, kapı) bakmadan 10 madde yaz, slaytlarla karşılaştır.",
+     "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
     ],
     "links": [],
     "how": [],
@@ -1829,6 +1730,23 @@
     "how": [
      "Retrieval: notlar ve ekran kapalı, boş kağıda 10 dakika yaz; sonra notlarla karşılaştır, eksikleri `notes.md`'deki 'zayıf' listesine ekle."
     ],
+    "lab_note": null
+   },
+   {
+    "date": "2026-10-19",
+    "day": 0,
+    "time": "05",
+    "kind": "uni_study",
+    "minutes": 90,
+    "role": "catchup",
+    "text": "Telafi 13/13 — W1–W3 kapalı kitap kontrolü: İngilizce. W2–W3 kalıplarıyla (instructional writing, past tense) 1 paragraf yaz, kitapçıktaki örnekle karşılaştır. Doğru çıkmayan konu → hata defteri + videosunu tekrar izle. Telafi bununla kapanır; kalan eksikler vize kampı görevlerine girer.",
+    "steps": [
+     "Telafi 13/13 — W1–W3 kapalı kitap kontrolü: İngilizce.",
+     "W2–W3 kalıplarıyla (instructional writing, past tense) 1 paragraf yaz, kitapçıktaki örnekle karşılaştır.",
+     "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle. Telafi bununla kapanır; kalan eksikler vize kampı görevlerine girer."
+    ],
+    "links": [],
+    "how": [],
     "lab_note": null
    },
    {

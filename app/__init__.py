@@ -33,6 +33,13 @@ def create_app():
         st = s.get(Setting, key)
         return st.value if st else default
 
+    def _details(raw):
+        """Assignment.details JSON metni → sözlük (bozuk/boşsa None)."""
+        try:
+            return json.loads(raw) if raw else None
+        except ValueError:
+            return None
+
     def uni_week_of(s, d):
         start = date.fromisoformat(setting(s, "semester_start", "2026-09-14"))
         return (d - start).days // 7 + 1
@@ -220,7 +227,7 @@ def create_app():
     def api_assignments():
         s = SessionLocal()
         q = s.query(Assignment).order_by(Assignment.due.asc().nullslast() if hasattr(Assignment.due.asc(), 'nullslast') else Assignment.due.asc())
-        return jsonify([dict(id=a.id, course=a.course_code, source=a.source, title=a.title, due=a.due.isoformat() if a.due else None, url=a.url, description=a.description, status=a.status) for a in q.all()])
+        return jsonify([dict(id=a.id, course=a.course_code, source=a.source, title=a.title, due=a.due.isoformat() if a.due else None, url=a.url, description=a.description, status=a.status, details=_details(a.details)) for a in q.all()])
 
     @app.post("/api/assignments")
     @auth_required

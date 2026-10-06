@@ -148,6 +148,15 @@ class Moodle:
         m = re.search(r"(Due date|Teslim tarihi|Son teslim tarihi)\s*:?\s*([^\n]{6,60}?)(?:\s{2,}|Time remaining|Kalan süre|$)", txt)
         return m.group(2).strip() if m else None
 
+    def assignment_intro(self, cmid):
+        """mod/assign sayfasındaki ödev açıklaması (hocanın yazdığı metin) ve ekli dosya adları. Tek istek."""
+        r = self._page(f"{BASE}/mod/assign/view.php?id={cmid}", timeout=60)
+        soup = BeautifulSoup(r.text, "html.parser")
+        box = soup.select_one(".activity-description, #intro, [data-region='activity-information'] + div, .box.generalbox")
+        txt = box.get_text("\n", strip=True) if box else ""
+        files = [a.get_text(" ", strip=True) for a in soup.select("a[href*='introattachment'], a[href*='pluginfile.php']")]
+        return (txt + ("\nEkli dosyalar: " + ", ".join(files) if files else "")).strip()
+
     def calendar_upcoming(self):
         """Yaklaşan takvim olayları (ödev/quiz teslimleri) — /calendar/view.php?view=upcoming."""
         r = self._page(f"{BASE}/calendar/view.php?view=upcoming", timeout=60)

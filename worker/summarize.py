@@ -52,6 +52,29 @@ def classify_mail(sender, subject, body):
         log.warning("mail JSON parse edilemedi: %s", out[:200]); return None
 
 
+def describe_assignment(course_name, title, text, images=None):
+    """Ödevin ne istediğini öğrenciye net anlatır. ÇÖZÜM VERMEZ (notlu ödev). dict döner:
+    {what, parts[], topics[], due, deliver, prep} — boş alanlar "" / []."""
+    sys = ("Bir üniversite 1. sınıf öğrencisine hocanın verdiği ödevi anlatıyorsun. Amaç: öğrenci ödevi açmadan ne yapacağını, ne zaman ve nasıl teslim edeceğini bilsin. "
+           "KESİNLİKLE çözüm, cevap, formül uygulaması, ipucu veya adım adım yol verme; yalnızca ne istendiğini anlat. Uydurma: metinde olmayan tarih/soru sayısı yazma. "
+           "Türkçe yaz, teknik terimleri İngilizce koru. Yalnızca JSON döndür: "
+           '{"what":"1-2 cümle: bu ödev ne istiyor (konu + kaç soru/iş)","parts":["her soru/iş için kısa madde: numara + ne isteniyor (çözmeden)"],'
+           '"topics":["ödevin kapsadığı konu başlıkları"],"due":"metinde teslim tarihi varsa YYYY-MM-DD HH:MM (saat yoksa 23:59), yoksa boş",'
+           '"deliver":"nasıl/nereye teslim (metinde yazıyorsa), yoksa boş","prep":"başlamadan önce tekrar edilmesi gereken 1-2 konu (ders materyaline göre), yoksa boş"}. '
+           "Madde sayısı en çok 12; soru çoksa grupla (ör. 'Soru 5–8: yüklü küre için alan').")
+    content = [{"type": "text", "text": f"Ders: {course_name}\nÖdev: {title}\n\nÖDEV METNİ:\n{(text or '')[:15000]}"}]
+    content += images or []
+    c = _client()
+    if not c:
+        return None
+    r = c.messages.create(model=MODEL, max_tokens=900, system=sys, messages=[{"role": "user", "content": content}])
+    out = "".join(b.text for b in r.content if getattr(b, "type", "") == "text").strip()
+    try:
+        return json.loads(out[out.find("{"):out.rfind("}") + 1])
+    except Exception:
+        log.warning("ödev JSON parse edilemedi: %s", out[:200]); return None
+
+
 def summarize_bootcamp_topic(week_title, block_text, topics):
     """Bootcamp bloğu için konu özeti: ne öğrenilecek, neden, nelere dikkat. ÇÖZÜM VERMEZ."""
     sys = ("Bir öğrencinin AI'sız bootcamp programındaki bir ders bloğu için 'derse girmeden önce oku' özeti yazıyorsun. Türkçe, 120–180 kelime. "
