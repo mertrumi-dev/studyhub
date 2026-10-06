@@ -216,6 +216,10 @@ table.tbl{border-collapse:collapse;font-size:14px;min-width:640px;width:100%}
 .assign .setdue{white-space:nowrap;display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
 .assign .setdue input{min-height:36px}
 .assign.done{opacity:.6}
+.assign .what{margin:4px 0 0}
+.assign .adet{margin-top:4px}
+.assign .adet ul{margin:4px 0;padding-left:20px}
+.assign .adet p{margin:4px 0}
 .badge{font:600 11px var(--f-display);text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .badge.high{background:var(--crit);border-color:var(--crit);color:var(--surface)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}

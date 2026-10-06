@@ -276,13 +276,25 @@
     const txt = d.toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
     return { cls: left < 0 ? 'crit' : left < 3 * 864e5 ? 'warn' : 'ok', txt: left < 0 ? 'geçti · ' + txt : txt };
   }
+  const SRC = { lms_homework: 'LMS dosyası', lms_assign: 'LMS ödevi', lms_calendar: 'LMS takvimi', mail: 'mail', manual: 'elle eklendi' };
+  // Ödevin "ne isteniyor" açıklaması (worker dosyadan/maildan çıkarır; çözüm içermez). Kısa cümle hep görünür, ayrıntı açılır.
+  function detailsHtml(d) {
+    if (!d || !d.what) return '';
+    const li = a => (a && a.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+    const more = [
+      d.parts && d.parts.length ? `<p class="k2">İstenenler</p>${li(d.parts)}` : '',
+      d.topics && d.topics.length ? `<p><b>Konular:</b> ${esc(d.topics.join(', '))}</p>` : '',
+      d.prep ? `<p><b>Başlamadan önce tekrar et:</b> ${esc(d.prep)}</p>` : '',
+      d.deliver ? `<p><b>Teslim:</b> ${esc(d.deliver)}</p>` : ''].join('');
+    return `<p class="what">${esc(d.what)}</p>${more ? `<details class="adet"><summary>Ayrıntılar</summary>${more}</details>` : ''}`;
+  }
   function sortOpen(list) {
     return list.filter(a => a.status === 'open').sort((x, y) => (x.due ? Date.parse(x.due) : Infinity) - (y.due ? Date.parse(y.due) : Infinity));
   }
   function assignPanel(list) {
     const open = sortOpen(list);
     const rows = open.slice(0, 6).map(a => { const d = dueInfo(a); return `<div class="task"><span class="due ${d.cls}">${esc(d.txt)}</span>
-      <span>${a.url ? `<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : esc(a.title)}</span><span class="src">${[a.course, a.source].filter(Boolean).map(esc).join(' · ')}</span></div>`; }).join('');
+      <span>${a.url ? `<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : esc(a.title)}</span><span class="src">${[a.course, SRC[a.source] || a.source].filter(Boolean).map(esc).join(' · ')}</span>${a.details && a.details.what ? `<span class="src">${esc(a.details.what)}</span>` : ''}</div>`; }).join('');
     return `<section class="panel" aria-labelledby="ap"><h3 id="ap">Yaklaşan ödevler <a class="btn small" href="#/assignments">Tümü${open.length > 6 ? ` (${open.length})` : ''}</a></h3>
       ${rows || '<p class="muted">Açık ödev yok.</p>'}</section>`;
   }
@@ -414,7 +426,8 @@
     const row = a => { const d = dueInfo(a); return `<article class="card assign ${a.status !== 'open' ? 'done' : ''}" data-id="${a.id}">
       <span class="due ${a.status === 'open' ? d.cls : 'ok'}">${esc(d.txt)}</span>
       <div><div><b>${esc(a.course || '')}</b> ${a.url ? `<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : esc(a.title)}</div>
-        <div class="muted">${esc(a.source)}${a.status !== 'open' ? ' · ' + (a.status === 'done' ? 'yapıldı' : 'yok sayıldı') : ''}${a.description && !(a.source === 'lms_homework' && a.due) ? ' · ' + esc(a.description) : ''}</div></div>
+        <div class="muted">${esc(SRC[a.source] || a.source)}${a.status !== 'open' ? ' · ' + (a.status === 'done' ? 'yapıldı' : 'yok sayıldı') : ''}${a.description && !(a.source === 'lms_homework' && a.due) && !(a.source === 'mail' && a.details) ? ' · ' + esc(a.description) : ''}</div>
+        ${detailsHtml(a.details)}</div>
       <div class="acts">${a.status === 'open' ? `<label class="setdue">Teslim<input type="datetime-local" class="a-setdue" value="${esc((a.due || '').slice(0, 16))}"></label><button type="button" class="btn small" data-st="done">Yapıldı</button><button type="button" class="btn small" data-st="ignored">Yok say</button>` : '<button type="button" class="btn small" data-st="open">Geri al</button>'}</div></article>`; };
     main.innerHTML = `<div class="page">
       <h1>Ödevler</h1>

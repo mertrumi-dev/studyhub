@@ -39,3 +39,18 @@ SessionLocal = scoped_session(sessionmaker(bind=engine, autoflush=False, expire_
 
 def init_db():
     Base.metadata.create_all(engine)
+    _add_missing_columns()
+
+
+def _add_missing_columns():
+    """create_all yalnızca eksik TABLOLARI açar; var olan tabloya sonradan eklenen sütunu eklemez.
+    Modelde olup veritabanında olmayan sütunları boş (NULL) olarak ekler. Silme/değiştirme yapmaz."""
+    insp = inspect(engine)
+    with engine.begin() as conn:
+        for table in Base.metadata.sorted_tables:
+            if not insp.has_table(table.name):
+                continue
+            have = {c["name"] for c in insp.get_columns(table.name)}
+            for col in table.columns:
+                if col.name not in have and col.nullable:
+                    conn.exec_driver_sql(f'ALTER TABLE {table.name} ADD COLUMN {col.name} {col.type.compile(engine.dialect)}')
