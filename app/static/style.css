@@ -126,6 +126,7 @@ details>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;f
 .att .btn[aria-pressed="true"].no{background:var(--crit);border-color:var(--crit);color:var(--surface)}
 .saved{font-size:13px;color:var(--ok);min-height:1em}
 .empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:16px;color:var(--muted)}
+.hint{margin:0 0 4px;color:var(--muted);font-size:14px}
 
 /* dar ekran: etiket ve ok üst satırda, başlık tam genişlikte */
 @media (max-width:640px){
