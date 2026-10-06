@@ -414,8 +414,8 @@
     const row = a => { const d = dueInfo(a); return `<article class="card assign ${a.status !== 'open' ? 'done' : ''}" data-id="${a.id}">
       <span class="due ${a.status === 'open' ? d.cls : 'ok'}">${esc(d.txt)}</span>
       <div><div><b>${esc(a.course || '')}</b> ${a.url ? `<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : esc(a.title)}</div>
-        <div class="muted">${esc(a.source)}${a.status !== 'open' ? ' · ' + (a.status === 'done' ? 'yapıldı' : 'yok sayıldı') : ''}${a.description ? ' · ' + esc(a.description) : ''}</div></div>
-      <div class="acts">${a.status === 'open' ? '<button type="button" class="btn small" data-st="done">Yapıldı</button><button type="button" class="btn small" data-st="ignored">Yok say</button>' : '<button type="button" class="btn small" data-st="open">Geri al</button>'}</div></article>`; };
+        <div class="muted">${esc(a.source)}${a.status !== 'open' ? ' · ' + (a.status === 'done' ? 'yapıldı' : 'yok sayıldı') : ''}${a.description && !(a.source === 'lms_homework' && a.due) ? ' · ' + esc(a.description) : ''}</div></div>
+      <div class="acts">${a.status === 'open' ? `<label class="setdue">Teslim<input type="datetime-local" class="a-setdue" value="${esc((a.due || '').slice(0, 16))}"></label><button type="button" class="btn small" data-st="done">Yapıldı</button><button type="button" class="btn small" data-st="ignored">Yok say</button>` : '<button type="button" class="btn small" data-st="open">Geri al</button>'}</div></article>`; };
     main.innerHTML = `<div class="page">
       <h1>Ödevler</h1>
       <p class="muted">LMS ödevleri, LMS takvimi, maillerden çıkan işler ve elle eklediklerin. Kırmızı: süresi geçti; turuncu: 3 günden az kaldı.</p>
@@ -438,6 +438,11 @@
         if (!title) { toast('Ödev başlığı gerekli'); $('#a-title').focus(); return; }
         if (await save('/api/assignments', { course: $('#a-course').value, title, due: $('#a-due').value || null })) { toast('Ödev eklendi'); refreshStatus(); renderAssignments(); }
       }
+    };
+    // LMS'te tarihi olmayan ödevler (ör. dosya olarak konan "Homework") için teslim tarihini elle gir.
+    main.onchange = async e => {
+      if (!e.target.classList.contains('a-setdue')) return;
+      if (await save('/api/assignments/' + e.target.closest('[data-id]').dataset.id, { due: e.target.value })) { toast('Teslim tarihi kaydedildi'); renderAssignments(); }
     };
   }
 

@@ -12,6 +12,15 @@ LMS_INTERVAL = int(os.environ.get("LMS_INTERVAL_MIN", "60")) * 60      # LMS tar
 LMS_QUIET = (0, 7)                                                     # bu saatler arasında (İstanbul) LMS taranmaz
 MAX_FILE = int(os.environ.get("MAX_FILE_MB", "40")) * 1_000_000
 
+# Ödev tanıma (6 Ekim 2026). Bazı hocalar ödevi Moodle "assign" modülü yerine dosya olarak koyuyor
+# (ör. PHYS1002 "Chapter 23 ... | Homework" bir resource). Adı ödev gibi olan dosya/linkler de ödevdir.
+HOMEWORK = re.compile(r"homework|ödev|odev|problem\s*set|\bhw\s*\d*\b|assignment", re.I)
+NOT_HOMEWORK = re.compile(r"attendance|yoklama", re.I)        # yoklama "assign" modülü olarak açılıyor; ödev değil
+HW_MODTYPES = ("resource", "url", "page", "folder")
+# Mailden yalnızca gerçek ödev/sınav işi ödeve dönüşür; hesap güvenliği vb. sistem mailleri hiç sınıflandırılmaz.
+MAIL_TASK_CATEGORIES = ("assignment", "exam")
+SYSTEM_SENDERS = re.compile(r"@(accounts\.)?google\.com$|@googlemail\.com$|@youtube\.com$|@microsoft(online)?\.com$|@accountprotection\.microsoft\.com$", re.I)
+
 
 def _log(s, source, ok, msg):
     s.add(SyncLog(source=source, ok=ok, message=(msg or "")[:2000])); s.commit()
@@ -51,7 +60,7 @@ def sync_lms(s):
                         row.text = extract.extract(f["data"], f["mime"], f["file_name"])[:60000]
                 except Exception as e:
                     log.warning("dosya alınamadı %s: %s", it["name"], e)
-            elif it["modtype"] in ("assign", "quiz"):
+            elif it["modtype"] in ("assign", "quiz") and not NOT_HOMEWORK.search(it["name"]):
                 due = None
                 try:
                     due = m.assignment_due(it["cmid"]) if it["modtype"] == "assign" else None
@@ -194,22 +203,59 @@ def sync_outlook(s):
         if s.query(Mail).filter_by(graph_id=m["graph_id"]).one_or_none():
             continue
         row = Mail(graph_id=m["graph_id"], received=m["received"], sender=m["sender"], subject=m["subject"], preview=m["preview"], body_text=(m["body"] or "")[:20000])
-        try:
-            cls = summarize.classify_mail(m["sender"], m["subject"], m["body"]) or {}
-        except Exception as e:
-            log.warning("mail sınıflandırma: %s", e); cls = {}
+        if SYSTEM_SENDERS.search(m["sender"] or ""):
+            cls = {"importance": "low", "category": "admin"}      # Google/Microsoft hesap bildirimleri: modele sorma, öne çıkarma
+        else:
+            try:
+                cls = summarize.classify_mail(m["sender"], m["subject"], m["body"]) or {}
+            except Exception as e:
+                log.warning("mail sınıflandırma: %s", e); cls = {}
         row.importance = cls.get("importance", "normal"); row.category = cls.get("category", "other"); row.summary = cls.get("summary"); row.action = cls.get("action") or None
         if cls.get("action_due"):
             row.action_due = _parse_due(cls["action_due"])
         s.add(row); s.flush(); n += 1
         if row.importance == "high":
             _note(s, _match_course(s, m["subject"] + " " + (m["body"] or "")[:500]), f"Önemli mail: {m['subject']}", f"{m['sender']} · {m['received']:%d.%m %H:%M}\n{row.summary or m['preview']}\n{('Yapılacak: ' + row.action) if row.action else ''}", ref_type="mail", ref_id=row.id, pinned=True)
-            if row.action:
+            if row.action and row.category in MAIL_TASK_CATEGORIES:
                 key = f"mail:{m['graph_id']}"
                 if not s.query(Assignment).filter_by(source_key=key).one_or_none():
                     s.add(Assignment(course_code=_match_course(s, m["subject"]), source="mail", source_key=key, title=row.action[:300], due=row.action_due, description=m["subject"]))
     s.commit()
     return n
+
+
+def tidy_assignments(s):
+    """Ağ isteği yok, yalnızca veritabanı. (1) Adı ödev olan LMS dosya/linklerinden ödev kaydı açar (eski kayıtlar dahil).
+    (2) Yanlışlıkla ödev sanılmış açık kayıtları kaldırır: yoklama modülleri, sistem mailleri, ödev/sınav olmayan mailler.
+    Kullanıcının dokunduğu (yapıldı / yok sayıldı) kayıtlara dokunmaz."""
+    added = 0
+    for it in s.query(LmsItem).filter(LmsItem.modtype.in_(HW_MODTYPES)).all():
+        if not HOMEWORK.search(it.name or ""):
+            continue
+        key = f"lms_hw:{it.cmid}"
+        if s.query(Assignment.id).filter_by(source_key=key).first():
+            continue
+        title = it.name if len(it.name or "") > 12 else f"{it.name} — {it.section}"   # "Homework" tek başına bir şey anlatmıyor
+        s.add(Assignment(course_code=it.course_code, source="lms_homework", source_key=key, title=title[:300], url=it.url,
+                         description="LMS'te teslim tarihi yok; hocanın verdiği tarihi buraya gir."))
+        added += 1
+    removed = 0
+    for a in s.query(Assignment).filter(Assignment.status == "open", Assignment.source.in_(("lms_assign", "mail"))).all():
+        bad = False
+        if a.source == "lms_assign":
+            bad = bool(NOT_HOMEWORK.search(a.title or ""))
+        else:
+            m = s.query(Mail).filter_by(graph_id=a.source_key[len("mail:"):]).one_or_none()
+            bad = m is None or bool(SYSTEM_SENDERS.search(m.sender or "")) or m.category not in MAIL_TASK_CATEGORIES
+            if m is not None and SYSTEM_SENDERS.search(m.sender or ""):
+                m.importance = "low"
+                s.query(Note).filter_by(ref_type="mail", ref_id=m.id).update({"pinned": False})
+        if bad:
+            s.delete(a); removed += 1
+    s.commit()
+    if removed:
+        log.info("ödev listesinden %d yanlış kayıt kaldırıldı", removed)
+    return added
 
 
 def _reset_ai_markers(s):
@@ -232,7 +278,7 @@ def _lms_due(s, now_tr):
 def once(lms=True):
     init_db(); s = SessionLocal()
     _reset_ai_markers(s)
-    steps = [("outlook", sync_outlook), ("summarize", summarize_pending), ("explain", explain_pending)]
+    steps = [("outlook", sync_outlook), ("assignments", tidy_assignments), ("summarize", summarize_pending), ("explain", explain_pending)]
     if lms:
         steps.insert(0, ("lms", sync_lms))
     for name, fn in steps:

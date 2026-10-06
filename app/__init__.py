@@ -236,7 +236,14 @@ def create_app():
     @app.post("/api/assignments/<int:aid>")
     @auth_required
     def api_assignment_status(aid):
-        s = SessionLocal(); a = s.get(Assignment, aid); a.status = request.json.get("status", a.status); s.commit(); return jsonify(ok=True)
+        s = SessionLocal(); a = s.get(Assignment, aid); j = request.json or {}
+        if a is None:
+            return jsonify(error="yok"), 404
+        if j.get("status") in ("open", "done", "ignored"):
+            a.status = j["status"]
+        if "due" in j:                                           # teslim tarihi elle girilebilir ("" → tarihi sil)
+            a.due = datetime.fromisoformat(j["due"]) if j["due"] else None
+        s.commit(); return jsonify(ok=True)
 
     # ---------- LMS / mail / notlar ----------
     @app.get("/api/lms")
