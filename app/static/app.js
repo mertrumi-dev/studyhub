@@ -119,6 +119,8 @@
     ].filter(Boolean).map(s => `<span>${s}</span>`).join('');
     const cls = classList(day), tasks = taskList(day);
     const beforeStart = day.plan_start && date < day.plan_start;
+    // Ödevler günün işi: bugün bakarken teslimine 7 günden az kalan (ya da tarihi girilmemiş) açık ödevler listenin başında.
+    const hw = isToday ? sortOpen(assigns).filter(a => !a.due || Date.parse(a.due) - Date.now() < 7 * 864e5) : [];
 
     main.innerHTML = `<div class="wrap">
       <header class="day">
@@ -137,6 +139,7 @@
         ${cls.map(it => `<div class="tl"><div class="time">${esc(it.c.start)}<br>${esc(it.c.end)}</div>${classItem(day, it)}</div>`).join('')}
       </section>` : ''}
       <section class="flow" aria-labelledby="todoh"><h2 id="todoh">Bugün yapılacaklar</h2>
+        ${hw.length ? `<div class="hw"><p class="k2">Ödevler — teslime 7 günden az kalan ya da tarihi girilmemiş</p>${hw.map(hwItem).join('')}</div>` : ''}
         ${tasks.some(it => isTask(it.b)) ? '<p class="hint">Saat yok: bu görevleri bugün, istediğin sırayla bitir. Hepsi bitince günün serbest.</p>' : ''}
         ${tasks.length ? tasks.map(it => blockItem(day, it)).join('')
           : (beforeStart
@@ -147,6 +150,14 @@
     </div>`;
     updateDayChrome();
     bindToday();
+  }
+
+  function hwItem(a) {
+    const d = dueInfo(a);
+    return `<article class="card hwi" data-aid="${a.id}"><span class="due ${d.cls}">${esc(d.txt)}</span>
+      <div><div><b>${esc(a.course || '')}</b> ${a.url ? `<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : esc(a.title)}</div>
+        ${a.details && a.details.what ? `<div class="muted">${esc(a.details.what)}</div>` : ''}
+        <div class="acts"><button type="button" class="btn small" data-hwdone="${a.id}">Teslim ettim</button><a class="btn small" href="#/assignments">Ayrıntı</a></div></div></article>`;
   }
 
   function classItem(day, it) {
@@ -250,6 +261,11 @@
           $('.yes', box).setAttribute('aria-pressed', val === true); $('.no', box).setAttribute('aria-pressed', val === false);
           const c = state.day.classes.find(x => x.slot_id === +box.dataset.slot); if (c) c.attended = val;
         }
+        return;
+      }
+      const hwd = e.target.closest('[data-hwdone]');
+      if (hwd) {
+        if (await save('/api/assignments/' + hwd.dataset.hwdone, { status: 'done' })) { hwd.closest('.hwi').remove(); toast('Ödev teslim edildi olarak işaretlendi'); refreshStatus(); }
         return;
       }
       const seen = e.target.closest('[data-seen]');
