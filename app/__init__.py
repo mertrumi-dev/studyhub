@@ -7,6 +7,7 @@ from .db import SessionLocal, init_db
 from .models import (Course, ClassSlot, Attendance, Week, Block, GateCheck, Review, LmsItem, Assignment, Mail, Note, Setting, SyncLog, utcnow)
 
 DAYNAMES = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+AYLAR = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 
 
 def create_app():
@@ -96,6 +97,45 @@ def create_app():
         rx = re.compile("|".join(pats), re.I)
         q = s.query(LmsItem).filter_by(course_code=code).order_by(LmsItem.first_seen.desc()).limit(40).all()
         return sorted(q, key=lambda i: 0 if rx.search(f"{i.name or ''} {i.section or ''}") else 1)[:n]   # sorted kararlı: eşitlerde yenilik sırası korunur
+
+    # Kaan (8 Ekim): "katılmadığım dersleri otomatik olarak telafiye alsın, katıldıklarıma karışmasın".
+    # Ders kartında "Katılmadım" → o ders saati için bir Telafi görevi (role=catchup, anahtarı "a<yoklama id>"); dersin
+    # gününe yazılır, bitmezse ertesi günlerde "önceki günden kalan telafi" olarak Bugün'ün başına gelir. "Katıldım"a ya da
+    # boşa dönülürse, bitmemiş/notsuz görev silinir. Lablar telafi edilmez. Planın telafi kuyruğunun kapsadığı günlerde
+    # (planlı son telafi gününe kadar) ders zaten kuyrukta olduğu için ikinci görev açılmaz.
+    def auto_catchup(s, att):
+        key = f"a{att.id}"
+        b = s.query(Block).filter_by(on_date=att.on_date, time=key).one_or_none()
+        if att.attended is not False:
+            if b and not (b.done or (b.note or "").strip() or b.clock_user):
+                s.delete(b); return "removed"
+            return None
+        if b:
+            return "exists"
+        sl = s.get(ClassSlot, att.slot_id)
+        if not sl or sl.biweekly:
+            return None
+        last = s.query(func.max(Block.on_date)).filter(Block.role == "catchup", ~Block.time.like("a%")).scalar()
+        if last and att.on_date <= last:
+            return "planned"
+        w = week_of(s, att.on_date)
+        if not w:
+            return None
+        c = s.query(Course).filter_by(code=sl.course_code).one_or_none()
+        name = c.name if c else sl.course_code
+        uw = uni_week_of(s, att.on_date)
+        topic = topic_overrides(s).get(sl.course_code, {}).get(str(uw)) or ((c.syllabus or {}).get(str(uw)) if c else None)
+        try:
+            vids = json.loads(setting(s, "video_map", "{}") or "{}").get(sl.course_code, {}).get(str(uw), [])[:2]
+        except ValueError:
+            vids = []
+        head = f"Telafi — {name}, üni W{uw}: {att.on_date.day} {AYLAR[att.on_date.month]} {DAYNAMES[att.on_date.weekday()]} {sl.start} dersi (katılmadın)."
+        steps = [head, f"Konu: {topic}." if topic else "Konu: LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
+                 "LMS'teki o haftanın dosyasını/slaytını oku" + (", videoyu izle" if vids else "") + "; örnekleri kapatıp kendin çöz (kod dersiyse bakmadan yazıp çalıştır).",
+                 "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun. Anlamadığın yeri bir sonraki derste sor; derste ödev/duyuru verildiyse bir arkadaşına sor."]
+        s.add(Block(week_n=w.n, on_date=att.on_date, weekday=att.on_date.weekday(), kind="uni_study", time=key, minutes=60, role="catchup",
+                    text=" ".join(steps), steps=steps, links=[[t, u, ""] for t, u in vids], how=[]))
+        return "added"
 
     def day_payload(s, d):
         wd = d.weekday()
@@ -254,7 +294,9 @@ def create_app():
             att = Attendance(slot_id=j["slot_id"], on_date=d); s.add(att)
         if "attended" in j: att.attended = j["attended"]
         if "note" in j: att.note = j["note"]
-        s.commit(); return jsonify(ok=True)
+        s.flush()
+        catchup = auto_catchup(s, att) if "attended" in j else None
+        s.commit(); return jsonify(ok=True, catchup=catchup)
 
     @app.post("/api/gate")
     @auth_required
