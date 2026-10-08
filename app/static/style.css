@@ -127,6 +127,7 @@ details>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;f
 .saved{font-size:13px;color:var(--ok);min-height:1em}
 .empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:16px;color:var(--muted)}
 .hint{margin:0 0 4px;color:var(--muted);font-size:14px}
+.hint.late{color:var(--warn);font-weight:600} .item.late{outline:1px dashed var(--warn);outline-offset:-1px}
 
 /* dar ekran: etiket ve ok üst satırda, başlık tam genişlikte */
 @media (max-width:640px){
@@ -226,3 +227,7 @@ table.tbl{border-collapse:collapse;font-size:14px;min-width:640px;width:100%}
 .hw{display:grid;gap:8px;margin-bottom:6px}
 .hwi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;border-left:4px solid var(--warn)}
 .hwi .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+/* Saat düzeni: görevin başlangıç saati değiştirilebilir */
+.clockrow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
+.clockrow .f{flex:0 1 180px}
+.tl .time .nt{color:var(--warn);font-weight:600}

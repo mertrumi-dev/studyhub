@@ -54,7 +54,8 @@ def create_app():
         return bool(w and getattr(w, LAB_FLAG.get(code, "lab_week")))
 
     def ser_block(b):
-        return dict(id=b.id, week_n=b.week_n, date=b.on_date.isoformat(), weekday=b.weekday, kind=b.kind, time=b.time, minutes=b.minutes, role=b.role, text=b.text,
+        return dict(id=b.id, week_n=b.week_n, date=b.on_date.isoformat(), weekday=b.weekday, kind=b.kind, time=b.time, clock=b.clock, clock_user=b.clock_user,
+                    start=b.clock_user or b.clock or "", minutes=b.minutes, role=b.role, text=b.text,
                     steps=b.steps or [], links=b.links or [], how=b.how or [], lab_note=b.lab_note, summary=b.summary, done=bool(b.done), note=b.note)
 
     def ser_item(i):
@@ -115,6 +116,19 @@ def create_app():
             classes.append(dict(slot_id=sl.id, code=sl.course_code, name=c.name if c else sl.course_code, start=sl.start, end=sl.end, room=sl.room, biweekly=sl.biweekly,
                                 attended=None if not att else att.attended, note=att.note if att else None, uni_week=uw, topic=topic, topic_edited=topic != syl, latest=items))
         blocks = [ser_block(b) for b in s.query(Block).filter_by(on_date=d).order_by(Block.time).all()]
+        # Önce telafi (Kaan, 8 Ekim): geçmiş günlerden kalan bitmemiş telafiler bugünün başına gelir; telafi kuyruğu
+        # bitmeden günlük tekrar/hazırlık (rolü boş okul çalışması) gösterilmez. Yalnızca bugün için; geçmiş günler olduğu gibi.
+        held = 0
+        if d == date.today():
+            late = [ser_block(b) for b in s.query(Block).filter(Block.role == "catchup", Block.on_date < d, Block.done.isnot(True))
+                    .order_by(Block.on_date, Block.time).all()]
+            for b in late:
+                b["overdue"] = True; b["start"] = b["clock_user"] or ""      # başka günün saati bugün geçerli değil: Kaan saat verir
+            if late:
+                keep = [b for b in blocks if not (b["kind"] == "uni_study" and not b["role"])]
+                held = len(blocks) - len(keep)
+                blocks = late + keep
+        blocks.sort(key=lambda b: (b["start"] or "", b["time"] or ""))      # saate göre; saatsizler (kalan telafiler) en üstte
         cache = {}
         for b in blocks:
             if b["kind"] == "uni_study":
@@ -123,7 +137,7 @@ def create_app():
         lab_today = [c["code"] for c in classes if c["biweekly"]]
         labs_week = [n for code, n in (("PHYL1001", "Fizik I Lab (Pzt)"), ("PHYL1002", "Fizik II Lab (Per)")) if lab_on(w, code)]
         first = setting(s, "plan_start", None) or (lambda m: m.isoformat() if m else None)(s.query(func.min(Week.start)).scalar())
-        return dict(date=d.isoformat(), dayname=DAYNAMES[wd], plan_start=first, uni_week=uw, lab_week=bool(labs_week), labs_week=labs_week, lab_today=lab_today, week_n=w.n if w else None, week_title=w.title if w else None, classes=classes, blocks=blocks)
+        return dict(date=d.isoformat(), dayname=DAYNAMES[wd], plan_start=first, uni_week=uw, lab_week=bool(labs_week), labs_week=labs_week, lab_today=lab_today, week_n=w.n if w else None, week_title=w.title if w else None, classes=classes, blocks=blocks, held=held)
 
     # ---------- sağlık kontrolü (şifresiz; yalnızca sayılar, gizli bilgi yok) ----------
     @app.get("/healthz")
@@ -197,10 +211,17 @@ def create_app():
     @auth_required
     def api_block(bid):
         s = SessionLocal(); b = s.get(Block, bid); j = request.json or {}
+        if not b:
+            s.close(); return jsonify(error="blok yok"), 404
         if "done" in j:
             b.done = bool(j["done"]); b.done_at = utcnow() if b.done else None
         if "note" in j:
             b.note = j["note"]
+        if "clock" in j:                                        # Kaan görevin saatini değiştirir; "" → planın saatine dön
+            c = (j["clock"] or "").strip()
+            if c and not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", c):
+                s.close(); return jsonify(error="saat HH:MM olmalı"), 400
+            b.clock_user = c or None
         s.commit(); return jsonify(ser_block(b))
 
     @app.post("/api/topic")
