@@ -64,12 +64,17 @@
   const TAG = { bootcamp: 'Bootcamp', review: 'Değerlendirme', uni_study: 'Ders çalışması', holiday: 'Tatil' };
   const ROLE = { review: 'tekrar', check: 'mini test', maint: 'koruma', wr: 'haftalık değerlendirme', catchup: 'telafi' };
 
-  // Saatsiz plan (6 Ekim 2026): yalnızca DERSLERİN saati var. Ders dışı görevlerin saati/süresi yok;
-  // b.time yalnızca gün içi sıra numarasıdır ("01", "02", ...). Görevler o gün, istenen sırada bitirilir.
+  // Saat düzeni (8 Ekim 2026 akşamı geri geldi): her görevin önerilen başlangıcı b.clock, Kaan değiştirdiyse b.clock_user;
+  // sunucu geçerli olanı b.start olarak verir, süre b.minutes. b.time yalnızca gün içi sıra numarasıdır (sunucu anahtarı).
+  // Saati olmayan görev (önceki günden kalan telafi) listenin başında durur, Kaan saat verir.
   const classList = day => day.classes.map(c => ({ type: 'class', key: `c${c.slot_id}-${day.date}`, s: toMin(c.start), e: toMin(c.end), c }))
     .sort((x, y) => x.s - y.s);
-  const taskList = day => day.blocks.map(b => ({ type: 'block', key: 'b' + b.id, b }))
-    .sort((x, y) => String(x.b.time).localeCompare(String(y.b.time)));
+  const blockSpan = b => { if (!b.start) return [-1, -1]; const s = toMin(b.start); return [s, s + (b.minutes || 0)]; };
+  const taskList = day => day.blocks.map(b => { const [s, e] = blockSpan(b); return { type: 'block', key: 'b' + b.id, s, e, b }; })
+    .sort((x, y) => x.s - y.s || String(x.b.time).localeCompare(String(y.b.time)));
+  // Günün akışı: dersler + görevler tek, saate göre sıralı liste.
+  const timeline = day => classList(day).concat(taskList(day)).sort((x, y) => x.s - y.s || (x.type === 'class' ? -1 : 1));
+  const hhmm = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
   const isTask = b => b.kind === 'bootcamp' || b.kind === 'uni_study' || b.kind === 'review';
   // Ölçerler artık saat değil görev sayar: { boot: 3, bootDone: 1, okul: 2, okulDone: 0 }
   function totals(blocks) {
@@ -117,7 +122,7 @@
       day.uni_week >= 1 ? `Okul haftası ${day.uni_week}` : '',
       (day.labs_week || []).length ? `<span class="lab">Lab haftası: ${esc(day.labs_week.join(', '))}</span>` : ''
     ].filter(Boolean).map(s => `<span>${s}</span>`).join('');
-    const cls = classList(day), tasks = taskList(day);
+    const tasks = taskList(day), flow = timeline(day);
     const beforeStart = day.plan_start && date < day.plan_start;
     // Ödevler günün işi: bugün bakarken teslimine 7 günden az kalan (ya da tarihi girilmemiş) açık ödevler listenin başında.
     const hw = isToday ? sortOpen(assigns).filter(a => !a.due || Date.parse(a.due) - Date.now() < 7 * 864e5) : [];
@@ -135,13 +140,12 @@
         <div class="meters" id="meters"></div>
         <div id="next"></div>
       </header>
-      ${cls.length ? `<section class="flow" aria-labelledby="clsh"><h2 id="clsh">Dersler</h2>
-        ${cls.map(it => `<div class="tl"><div class="time">${esc(it.c.start)}<br>${esc(it.c.end)}</div>${classItem(day, it)}</div>`).join('')}
-      </section>` : ''}
-      <section class="flow" aria-labelledby="todoh"><h2 id="todoh">Bugün yapılacaklar</h2>
+      <section class="flow" aria-labelledby="todoh"><h2 id="todoh">Günün akışı</h2>
         ${hw.length ? `<div class="hw"><p class="k2">Ödevler — teslime 7 günden az kalan ya da tarihi girilmemiş</p>${hw.map(hwItem).join('')}</div>` : ''}
-        ${tasks.some(it => isTask(it.b)) ? '<p class="hint">Saat yok: bu görevleri bugün, istediğin sırayla bitir. Hepsi bitince günün serbest.</p>' : ''}
-        ${tasks.length ? tasks.map(it => blockItem(day, it)).join('')
+        ${tasks.some(it => isTask(it.b)) ? '<p class="hint">Saatler öneri: işin çıkarsa görevi aç, saatini değiştir. Liste yeni saate göre dizilir.</p>' : ''}
+        ${tasks.some(it => it.b.overdue) ? `<p class="hint late">Önce telafi: önceki günlerden kalan ${tasks.filter(it => it.b.overdue).length} telafi en üstte.${day.held ? ' Günlük tekrar/hazırlık telafi bitince açılır.' : ''}</p>` : ''}
+        ${flow.length ? flow.map(it => `<div class="tl"><div class="time">${it.type === 'class' ? `${esc(it.c.start)}<br>${esc(it.c.end)}`
+            : it.s >= 0 ? `${hhmm(it.s)}<br>${hhmm(it.e)}` : it.b.done ? '—' : '<span class="nt">saat<br>ver</span>'}</div>${it.type === 'class' ? classItem(day, it) : blockItem(day, it)}</div>`).join('')
           : (beforeStart
             ? `<div class="empty">Plan ${esc(fmtLong(day.plan_start))} ${esc(DAYNAMES[weekdayIdx(day.plan_start)])} başlıyor. <button type="button" class="btn small" data-go="${esc(day.plan_start)}">İlk güne git</button></div>`
             : '<div class="empty">Bu gün için görev yok.</div>')}
@@ -189,11 +193,12 @@
   function blockItem(day, it) {
     const b = it.b, lane = LANE[b.kind] || 'ders', open = state.open.has(it.key);
     const steps = (b.steps && b.steps.length ? b.steps : [b.text]);
-    const subParts = ROLE[b.role] || '';
+    const subParts = [b.minutes ? b.minutes + ' dk' : '', ROLE[b.role] || '', b.overdue ? `${fmtLong(b.date)} gününden kaldı` : '', b.clock_user && !b.overdue ? 'saatini değiştirdin' : '']
+      .filter(Boolean).join(' · ');
     const links = (b.links || []).map(l => `<a href="${safeUrl(l[1])}" target="_blank" rel="noopener"><span>${esc(l[0])}${l[2] ? `<small>${esc(l[2])}</small>` : ''}</span></a>`).join('');
     const mats = (b.materials || []).map(matCard).join('');
     const isWR = b.role === 'wr';
-    return `<article class="item ${lane} ${b.done ? 'done' : ''}" id="${it.key}" data-block="${b.id}">
+    return `<article class="item ${lane} ${b.done ? 'done' : ''} ${b.overdue ? 'late' : ''}" id="${it.key}" data-block="${b.id}">
       <button type="button" class="head" aria-expanded="${open}" aria-controls="${it.key}-b">
         <span class="tag ${lane}">${TAG[b.kind] || esc(b.kind)}</span>
         <span class="ttl">${esc(shortTitle(b.text))}<small>${esc(subParts)}</small></span>${CHEV}</button>
@@ -205,6 +210,8 @@
         ${mats ? `<div><p class="k2">Hocanın dosyaları (LMS)</p><div class="links">${mats}</div></div>` : ''}
         ${links ? `<div><p class="k2">${b.kind === 'uni_study' ? 'Videolar' : 'Kaynaklar'}</p><div class="links">${links}</div></div>` : ''}
         ${b.how && b.how.length ? `<div class="how"><p class="k2">Nasıl çalışılır</p>${b.how.map(h => `<p>${esc(h)}</p>`).join('')}</div>` : ''}
+        ${b.kind === 'holiday' ? '' : `<div class="clockrow"><label class="f">Başlangıç saati<input type="time" class="blk-clock" value="${esc(b.start || '')}" step="300"></label>
+          ${b.clock_user ? `<button type="button" class="btn small" data-clockreset="${b.id}">Planın saatine dön${b.clock && !b.overdue ? ' (' + esc(b.clock) + ')' : ''}</button>` : ''}</div>`}
         <label class="f">Not / takıldığım yer<textarea class="blk-note" rows="2">${esc(b.note || '')}</textarea></label>
         ${b.kind === 'holiday' ? '' : `<label class="check"><input type="checkbox" class="blk-done" ${b.done ? 'checked' : ''}> Bitti</label>`}
       </div></article>`;
@@ -216,22 +223,20 @@
     $('#meters').innerHTML = meters(totals(day.blocks));
     const box = $('#next');
     if (day.date !== todayISO()) { box.innerHTML = ''; return; }
-    // Önce şu an süren ders; yoksa ilk bitmemiş görev. Görevlerin saati olmadığı için "kaç görev kaldı" gösterilir.
-    const now = nowMin();
-    const inClass = classList(day).find(it => it.s <= now && it.e > now);
-    if (inClass) {
-      box.innerHTML = `<button type="button" class="next" data-jump="${inClass.key}"><span class="k">Şimdi derstesin</span><span class="t">${esc(className(inClass.c))}</span><span class="tm">${esc(inClass.c.start)}–${esc(inClass.c.end)}</span></button>`;
-      return;
-    }
-    const open = taskList(day).filter(it => isTask(it.b) && !it.b.done);
-    if (!open.length) {
+    // Şu an süren ders/görev; yoksa sıradaki; saatleri geçmiş ama bitmemiş görev varsa onu söyle.
+    const now = nowMin(), tl = timeline(day).filter(it => it.type === 'class' || (isTask(it.b) && !it.b.done));
+    const untimed = tl.find(it => it.type === 'block' && it.s < 0);
+    const nx = untimed || tl.find(it => it.s >= 0 && it.e > now);
+    if (!nx) {
+      const left = tl.filter(it => it.type === 'block').length;
       const any = day.blocks.some(isTask);
-      box.innerHTML = any ? '<div class="next"><span class="t">Bugünün görevleri tamam. Günün geri kalanı serbest.</span></div>' : '';
+      box.innerHTML = !any ? '' : `<div class="next"><span class="t">${left ? `Planlı saatler geçti; ${left} görev bitmedi. Saatini değiştirip yarına bırakma.` : 'Bugünün görevleri tamam. Günün geri kalanı serbest.'}</span></div>`;
       return;
     }
-    const nextCls = classList(day).find(it => it.s > now);
-    const tm = `${open.length} görev kaldı` + (nextCls ? ` · sonraki ders ${nextCls.c.start}` : '');
-    box.innerHTML = `<button type="button" class="next" data-jump="${open[0].key}"><span class="k">Sıradaki görev</span><span class="t">${esc(shortTitle(open[0].b.text))}</span><span class="tm">${esc(tm)}</span></button>`;
+    const title = nx.type === 'class' ? className(nx.c) : shortTitle(nx.b.text);
+    const kicker = nx.s < 0 ? 'Saat ver' : nx.s <= now ? (nx.type === 'class' ? 'Şimdi derstesin' : 'Şimdi') : 'Sıradaki';
+    const tm = nx.type === 'class' ? `${nx.c.start}–${nx.c.end}` : nx.s >= 0 ? `${hhmm(nx.s)}–${hhmm(nx.e)}` : 'önceki günden kalan telafi';
+    box.innerHTML = `<button type="button" class="next" data-jump="${nx.key}"><span class="k">${kicker}</span><span class="t">${esc(title)}</span><span class="tm">${esc(tm)}</span></button>`;
   }
 
   function toggleItem(head, force) {
@@ -269,6 +274,11 @@
         if (await save('/api/assignments/' + hwd.dataset.hwdone, { status: 'done' })) { hwd.closest('.hwi').remove(); toast('Ödev teslim edildi olarak işaretlendi'); refreshStatus(); }
         return;
       }
+      const cr = e.target.closest('[data-clockreset]');
+      if (cr) {
+        if (await save('/api/block/' + cr.dataset.clockreset, { clock: '' })) { toast('Planın saatine dönüldü'); renderToday(state.day.date); }
+        return;
+      }
       const seen = e.target.closest('[data-seen]');
       if (seen && await save(`/api/lms/${seen.dataset.seen}/seen`, {})) { seen.closest('.task').remove(); refreshStatus(); }
     };
@@ -278,6 +288,8 @@
         const b = state.day.blocks.find(x => x.id === +art.dataset.block);
         if (await save('/api/block/' + b.id, { done: t.checked })) { b.done = t.checked; art.classList.toggle('done', b.done); updateDayChrome(); }
         else t.checked = !t.checked;
+      } else if (t.classList.contains('blk-clock') && art) {
+        if (await save('/api/block/' + art.dataset.block, { clock: t.value })) { toast(t.value ? `Saat ${t.value} olarak kaydedildi` : 'Planın saatine dönüldü'); renderToday(state.day.date); }
       } else if (t.classList.contains('blk-note') && art) {
         const b = state.day.blocks.find(x => x.id === +art.dataset.block);
         if (await save('/api/block/' + b.id, { note: t.value })) { b.note = t.value; toast('Not kaydedildi'); }
@@ -343,7 +355,8 @@
     const dayCards = wk.days.map(d => {
       const t = totals(d.blocks);
       const rows = classList(d).map(it => `<li class="ders"><span class="dot"></span><span><b>${esc(it.c.start)}</b>${esc(it.c.code)}</span></li>`)
-        .concat(taskList(d).map(it => `<li class="${it.b.done ? 'done' : ''}"><span class="dot ${LANE[it.b.kind] === 'ders' ? '' : LANE[it.b.kind]}"></span><span>${esc(shortTitle(it.b.text))}</span></li>`)).join('');
+        .concat(taskList(d).map(it => `<li class="${it.b.done ? 'done' : ''}"><span class="dot ${LANE[it.b.kind] === 'ders' ? '' : LANE[it.b.kind]}"></span><span>${it.s >= 0 ? `<b>${hhmm(it.s)}</b>` : ''}${esc(shortTitle(it.b.text))}</span></li>`))
+        .sort((a, b) => (a.match(/<b>(\d\d:\d\d)/) || [, ''])[1].localeCompare((b.match(/<b>(\d\d:\d\d)/) || [, ''])[1])).join('');
       return `<button type="button" class="dcard ${d.date === today ? 'today' : ''}" data-go="${d.date}" aria-label="${esc(d.dayname)} ${fmtLong(d.date)}: bootcamp ${t.bootDone}/${t.boot} görev, ders çalışması ${t.okulDone}/${t.okul} görev. Güne git.">
         <span class="dh"><span class="dn">${esc(d.dayname)}</span><span class="dd">${fmtShort(d.date)}</span></span>
         <span class="tot"><span class="pill boot">B ${t.bootDone}/${t.boot}</span><span class="pill okul">D ${t.okulDone}/${t.okul}</span>${d.classes.length >= 4 ? '<span class="lab">uzun ders günü</span>' : ''}</span>

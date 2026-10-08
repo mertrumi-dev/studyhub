@@ -6,12 +6,21 @@ Plan değişince (blok saatleri kayınca) geçmiş günler olduğu gibi kalır, 
 - bugün ve sonrasında planda artık olmayan bloklar silinir; ama "bitti" işaretli ya da notlu olan blok silinmez,
 - planın ilk gününden önceki bloklar (plan ileri kaydırıldıysa) geçmişte olsalar da aynı kuralla silinir,
 - university.json'daki plan_version değiştiyse plan baştan kurulur: geçmiş günler de yeni plana göre yazılır (bitti/notlu bloklar hariç)."""
-import json, os
+import json, os, re
 from datetime import date
 from .db import SessionLocal, init_db
 from .models import Course, ClassSlot, Week, Block, Setting
 
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+
+
+def _has_user_data(b):
+    return bool(b.done or (b.note or "").strip() or b.clock_user)
+
+
+def _norm(text):
+    """Görev kimliği: "Telafi 4/43" ile "Telafi 2/61" aynı ders olabilir; numara karşılaştırmaya girmez."""
+    return re.sub(r"Telafi \d+/\d+", "Telafi", text or "").strip()
 
 
 def seed(today=None):
@@ -57,23 +66,34 @@ def seed(today=None):
             row.lab_week = bool(w.get("lab_default"))           # hafta başka tarihe kaydı: eski lab seçimi o tarihe aitti
             row.lab2_week = bool(w.get("lab2_default"))
         row.start = new_start
-        existing = {(b.on_date.isoformat(), b.time, b.kind): b for b in s.query(Block).filter_by(week_n=w["n"]).all()}
-        wanted = set()
+        rows = s.query(Block).filter_by(week_n=w["n"]).all()
+        # Plan baştan kurulunca (reset) görevlerin sırası/numarası değişebilir. Bitti/notlu/saati değişmiş bir blok, aynı göreve
+        # (numarası hariç aynı metin) taşınır; başka bir görevin üzerine asla yazılmaz (yoksa "bitti" işareti yanlış göreve geçer).
+        # Yeni planda karşılığı olmayan böyle bloklar silinmez; anahtarı "k<id>" yapılır ki sonraki seed'lerde plan bloğuyla çakışmasın.
+        user = {_norm(r.text): r for r in rows if _has_user_data(r)} if reset else {}
+        existing = {(r.on_date.isoformat(), r.time, r.kind): r for r in rows if not (reset and _has_user_data(r))}
+        used = set()
         for b in w["blocks"]:
             key = (b["date"], b["time"], b["kind"])
-            wanted.add(key)
-            row_b = existing.get(key)
+            row_b = user.pop(_norm(b["text"]), None)
+            if row_b:
+                row_b.on_date = date.fromisoformat(b["date"]); row_b.time = b["time"]
+            else:
+                row_b = existing.pop(key, None)
             if not row_b:
-                if existing and not reset and date.fromisoformat(b["date"]) < today:
+                if rows and not reset and date.fromisoformat(b["date"]) < today:
                     continue                                   # geçmiş gün: eski plan tarihte kalsın
                 row_b = Block(week_n=w["n"], on_date=date.fromisoformat(b["date"]), time=b["time"], kind=b["kind"]); s.add(row_b)
-            row_b.weekday = b["day"]; row_b.minutes = b["minutes"]; row_b.role = b.get("role", "")
+            used.add(id(row_b))
+            row_b.weekday = b["day"]; row_b.minutes = b["minutes"]; row_b.role = b.get("role", ""); row_b.clock = b.get("clock") or None
             row_b.text = b["text"]; row_b.steps = b["steps"]; row_b.links = b["links"]; row_b.how = b["how"]; row_b.lab_note = b.get("lab_note")
-        for key, old in existing.items():
-            if key in wanted or (not reset and plan_start <= old.on_date < today):
+        for old in rows:
+            if id(old) in used or (not reset and plan_start <= old.on_date < today):
                 continue
-            if old.done or (old.note or "").strip():
-                kept += 1                                      # kullanıcı verisi var: silme
+            if _has_user_data(old):
+                kept += 1                                      # kullanıcı verisi var (bitti/not/saat): silme, anahtarını ayır
+                if reset and not str(old.time).startswith("k"):
+                    old.time = f"k{old.id}"
             else:
                 s.delete(old); removed += 1
 

@@ -81,7 +81,9 @@ class Block(Base):
     on_date = Column(Date, nullable=False)
     weekday = Column(Integer)
     kind = Column(String(16))                                  # bootcamp | uni_study | review | holiday
-    time = Column(String(16))
+    time = Column(String(16))                                  # gün içi sıra ("01", "02"…): seed'in blok anahtarı
+    clock = Column(String(5))                                  # planın önerdiği başlangıç saati "HH:MM"
+    clock_user = Column(String(5))                             # Kaan'ın değiştirdiği saat (varsa bu geçerli)
     minutes = Column(Integer)
     role = Column(String(16))
     text = Column(Text)
