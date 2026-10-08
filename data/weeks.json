@@ -88,14 +88,20 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 1/65 — CS 1011 (Etik), üni W1: 14 Eylül Pazartesi dersi. Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz. Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 1/65 — CS 1011 (Etik), üni W1: 14 Eylül Pazartesi dersi. Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Abdullah Erhan Akkaya oynatma listesinin ilk videosuyla konuya giriş yapabilirsin. Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al.",
     "steps": [
      "Telafi 1/65 — CS 1011 (Etik), üni W1: 14 Eylül Pazartesi dersi.",
      "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
-     "Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz.",
+     "Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Abdullah Erhan Akkaya oynatma listesinin ilk videosuyla konuya giriş yapabilirsin.",
      "Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "Abdullah Erhan Akkaya — Bilgisayar Mühendisliğine Giriş — oynatma listesi",
+      "https://www.youtube.com/playlist?list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": "Lab haftası (Fizik II Lab 09:00–12:00, PHYL 1002): önce lab raporunu yaz.",
     "clock": "17:00"
@@ -144,14 +150,20 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 3/65 — Fizik II, üni W1: 15 Eylül Salı dersi (1/2). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 3/65 — Fizik II, üni W1: 15 Eylül Salı dersi (1/2). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Rehber Mühendis oynatma listesinin ilk videosuyla konuya giriş yapabilirsin. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
      "Telafi 3/65 — Fizik II, üni W1: 15 Eylül Salı dersi (1/2).",
      "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
-     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem.",
+     "Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Rehber Mühendis oynatma listesinin ilk videosuyla konuya giriş yapabilirsin.",
      "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "Rehber Mühendis — Genel Fizik II: Elektrik & Manyetizma — oynatma listesi",
+      "https://www.youtube.com/playlist?list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "21:15"
@@ -269,14 +281,20 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 5/65 — Matematik I, üni W1: 17 Eylül Perşembe dersi (1/2). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem. Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 5/65 — Matematik I, üni W1: 17 Eylül Perşembe dersi (1/2). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; BUders Boğaziçiliden Özel Ders oynatma listesinin ilk videosuyla konuya giriş yapabilirsin. Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
     "steps": [
      "Telafi 5/65 — Matematik I, üni W1: 17 Eylül Perşembe dersi (1/2).",
      "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
-     "BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem.",
+     "Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; BUders Boğaziçiliden Özel Ders oynatma listesinin ilk videosuyla konuya giriş yapabilirsin.",
      "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "BUders Boğaziçiliden Özel Ders — Calculus-1 (Analiz-1) — oynatma listesi",
+      "https://www.youtube.com/playlist?list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "19:30"
@@ -318,14 +336,20 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 7/65 — İngilizce, üni W1: 17 Eylül Perşembe dersi. Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap. Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 7/65 — İngilizce, üni W1: 17 Eylül Perşembe dersi. Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Hüseyin Demirtaş ile İngilizce oynatma listesinin ilk videosuyla konuya giriş yapabilirsin. Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
      "Telafi 7/65 — İngilizce, üni W1: 17 Eylül Perşembe dersi.",
      "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
-     "Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap.",
+     "Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Hüseyin Demirtaş ile İngilizce oynatma listesinin ilk videosuyla konuya giriş yapabilirsin.",
      "Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "Hüseyin Demirtaş ile İngilizce — Essay / Writing Dersleri — oynatma listesi",
+      "https://www.youtube.com/playlist?list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "22:00"
