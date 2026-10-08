@@ -223,3 +223,6 @@ table.tbl{border-collapse:collapse;font-size:14px;min-width:640px;width:100%}
 .badge{font:600 11px var(--f-display);text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .badge.high{background:var(--crit);border-color:var(--crit);color:var(--surface)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
+.hw{display:grid;gap:8px;margin-bottom:6px}
+.hwi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;border-left:4px solid var(--warn)}
+.hwi .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}

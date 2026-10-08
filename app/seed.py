@@ -45,7 +45,7 @@ def seed(today=None):
         row = s.get(Week, w["n"])
         if not row:
             row = Week(n=w["n"]); s.add(row)
-            row.lab_week = bool(w.get("lab_default"))
+            row.lab_week = bool(w.get("lab_default")); row.lab2_week = bool(w.get("lab2_default"))
             # autoflush kapalı ve Week↔Block arasında relationship yok: SQLAlchemy insert sırasını bilmez.
             # PostgreSQL foreign key'i denetler (SQLite denetlemez), bu yüzden haftayı bloklardan önce yaz.
             s.flush()
@@ -55,6 +55,7 @@ def seed(today=None):
         new_start = date.fromisoformat(w["start"])
         if reset or (row.start and row.start != new_start):
             row.lab_week = bool(w.get("lab_default"))           # hafta başka tarihe kaydı: eski lab seçimi o tarihe aitti
+            row.lab2_week = bool(w.get("lab2_default"))
         row.start = new_start
         existing = {(b.on_date.isoformat(), b.time, b.kind): b for b in s.query(Block).filter_by(week_n=w["n"]).all()}
         wanted = set()

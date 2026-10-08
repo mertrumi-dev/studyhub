@@ -115,10 +115,12 @@
     const sub = [
       day.week_n ? (day.week_n > 100 ? 'Sınav kampı' : `Bootcamp hafta ${day.week_n}/40`) + (day.week_title ? ' · ' + esc(shortTitle(day.week_title)) : '') : '',
       day.uni_week >= 1 ? `Okul haftası ${day.uni_week}` : '',
-      day.lab_week ? '<span class="lab">Lab haftası</span>' : ''
+      (day.labs_week || []).length ? `<span class="lab">Lab haftası: ${esc(day.labs_week.join(', '))}</span>` : ''
     ].filter(Boolean).map(s => `<span>${s}</span>`).join('');
     const cls = classList(day), tasks = taskList(day);
     const beforeStart = day.plan_start && date < day.plan_start;
+    // Ödevler günün işi: bugün bakarken teslimine 7 günden az kalan (ya da tarihi girilmemiş) açık ödevler listenin başında.
+    const hw = isToday ? sortOpen(assigns).filter(a => !a.due || Date.parse(a.due) - Date.now() < 7 * 864e5) : [];
 
     main.innerHTML = `<div class="wrap">
       <header class="day">
@@ -137,6 +139,7 @@
         ${cls.map(it => `<div class="tl"><div class="time">${esc(it.c.start)}<br>${esc(it.c.end)}</div>${classItem(day, it)}</div>`).join('')}
       </section>` : ''}
       <section class="flow" aria-labelledby="todoh"><h2 id="todoh">Bugün yapılacaklar</h2>
+        ${hw.length ? `<div class="hw"><p class="k2">Ödevler — teslime 7 günden az kalan ya da tarihi girilmemiş</p>${hw.map(hwItem).join('')}</div>` : ''}
         ${tasks.some(it => isTask(it.b)) ? '<p class="hint">Saat yok: bu görevleri bugün, istediğin sırayla bitir. Hepsi bitince günün serbest.</p>' : ''}
         ${tasks.length ? tasks.map(it => blockItem(day, it)).join('')
           : (beforeStart
@@ -147,6 +150,14 @@
     </div>`;
     updateDayChrome();
     bindToday();
+  }
+
+  function hwItem(a) {
+    const d = dueInfo(a);
+    return `<article class="card hwi" data-aid="${a.id}"><span class="due ${d.cls}">${esc(d.txt)}</span>
+      <div><div><b>${esc(a.course || '')}</b> ${a.url ? `<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : esc(a.title)}</div>
+        ${a.details && a.details.what ? `<div class="muted">${esc(a.details.what)}</div>` : ''}
+        <div class="acts"><button type="button" class="btn small" data-hwdone="${a.id}">Teslim ettim</button><a class="btn small" href="#/assignments">Ayrıntı</a></div></div></article>`;
   }
 
   function classItem(day, it) {
@@ -187,7 +198,7 @@
         <span class="ttl">${esc(shortTitle(b.text))}<small>${esc(subParts)}</small></span>${CHEV}</button>
       <div class="body" id="${it.key}-b" ${open ? '' : 'hidden'}>
         ${steps.length > 1 ? `<ol>${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : `<p>${esc(steps[0])}</p>`}
-        ${day.lab_week && b.lab_note ? `<p class="note-lab"><b>Lab haftası:</b> ${esc(b.lab_note)}</p>` : ''}
+        ${(day.lab_today || []).length && b.lab_note ? `<p class="note-lab"><b>Bugün lab var:</b> ${esc(b.lab_note)}</p>` : ''}
         ${isWR && day.week_n ? `<a class="btn" href="#/week/${day.week_n}/review">Haftalık değerlendirme formunu aç</a>` : ''}
         ${b.summary ? `<details><summary>Konu özeti</summary><div class="summ">${esc(b.summary)}</div></details>` : ''}
         ${mats ? `<div><p class="k2">Hocanın dosyaları (LMS)</p><div class="links">${mats}</div></div>` : ''}
@@ -250,6 +261,11 @@
           $('.yes', box).setAttribute('aria-pressed', val === true); $('.no', box).setAttribute('aria-pressed', val === false);
           const c = state.day.classes.find(x => x.slot_id === +box.dataset.slot); if (c) c.attended = val;
         }
+        return;
+      }
+      const hwd = e.target.closest('[data-hwdone]');
+      if (hwd) {
+        if (await save('/api/assignments/' + hwd.dataset.hwdone, { status: 'done' })) { hwd.closest('.hwi').remove(); toast('Ödev teslim edildi olarak işaretlendi'); refreshStatus(); }
         return;
       }
       const seen = e.target.closest('[data-seen]');
@@ -360,7 +376,9 @@
         <h4>Practice</h4>${ul(wk.practice)}
         ${wk.assignment ? `<h4>Assignment</h4><p>${esc(wk.assignment)}</p>` : ''}${wk.project ? `<h4>Project</h4><p>${esc(wk.project)}</p>` : ''}
         ${wk.uni ? `<h4>Okul ile bağ</h4><p>${esc(wk.uni)}</p>` : ''}
-        <label class="check"><input type="checkbox" id="labsw" ${wk.lab_week ? 'checked' : ''}> Lab haftası (Pzt Fizik I Lab, Per Fizik II Lab)</label>
+        <label class="check"><input type="checkbox" class="labsw" data-k="lab_week" ${wk.lab_week ? 'checked' : ''}> Bu hafta Fizik I Lab var (Pazartesi)</label>
+        <label class="check"><input type="checkbox" class="labsw" data-k="lab2_week" ${wk.lab2_week ? 'checked' : ''}> Bu hafta Fizik II Lab var (Perşembe)</label>
+        <p class="muted">İki lab dönüşümlü, ikisi de iki haftada bir. Bir hafta kaydıysa buradan düzelt.</p>
       </div></details>
       ${(wk.gate || []).length ? `<details class="sec gate" id="sec-gate"><summary>Mastery Gate (${wk.gate.filter(g => g.checked).length}/${wk.gate.length})</summary><div class="inner">
         <p class="muted">Bir sonraki haftaya geçmeden bunları bakmadan yapabilmelisin.</p>
@@ -395,7 +413,7 @@
     };
     main.onchange = async e => {
       const t = e.target;
-      if (t.id === 'labsw') { if (await save(`/api/week/${wk.n}/lab`, { lab_week: t.checked })) renderWeek(wk.n); else t.checked = !t.checked; }
+      if (t.classList.contains('labsw')) { if (await save(`/api/week/${wk.n}/lab`, { [t.dataset.k]: t.checked })) renderWeek(wk.n); else t.checked = !t.checked; }
       else if (t.dataset.gate !== undefined) {
         if (await save('/api/gate', { week_n: wk.n, idx: +t.dataset.gate, checked: t.checked })) {
           const g = wk.gate.find(x => x.idx === +t.dataset.gate); g.checked = t.checked;
