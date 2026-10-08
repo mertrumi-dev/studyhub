@@ -225,10 +225,13 @@ def explain_pending(s, limit=4):
         except Exception as e:
             log.warning("explain hatası %s: %s", it.name, e); break
         if not md:
-            it.explainer_md = ""; s.commit(); continue
+            it.explainer_md = ""; s.commit(); continue                  # yeniden üretimde başarısızsa eski PDF (explainer_path) kalır
+        again = bool(it.explainer_path)
         it.explainer_md = md
         it.explainer_path = explain.save_pdf(it.cmid, md, f"{it.course_code} · {it.name}")
         s.commit(); n += 1
+        if again:
+            continue                                                    # yenilenen anlatım için tekrar not düşme (Notlar dolmasın)
         _note(s, it.course_code, f"Konu anlatımı hazır: {it.course_code} — {it.name}", f"Hocanın dosyasından üretilen Türkçe konu anlatımı (PDF): /api/lms/{it.id}/explainer\n{it.url}", ref_type="lms_item", ref_id=it.id)
         s.commit()
     return n
@@ -335,6 +338,23 @@ def _reset_ai_markers(s):
     s.add(Setting(key="ai_reset_done", value=utcnow().isoformat())); s.commit()
 
 
+def _explain_version_reset(s):
+    """Konu anlatımı komutu (explain.VERSION) değişince bütün anlatımları bir kez yeniden kuyruğa al. Eski PDF, yenisi
+    üretilene kadar açılmaya devam eder (explainer_path silinmez). explain_pending en yeni dosyalardan başlar, tur başına 4 dosya."""
+    if not _ai_enabled():
+        return
+    st = s.get(Setting, "explain_version")
+    if st and st.value == explain.VERSION:
+        return
+    k = s.query(LmsItem).filter(LmsItem.modtype == "resource").update({LmsItem.explainer_md: None})
+    if st:
+        st.value = explain.VERSION
+    else:
+        s.add(Setting(key="explain_version", value=explain.VERSION))
+    s.commit()
+    log.info("konu anlatımı v%s: %d dosya yeniden üretilecek", explain.VERSION, k)
+
+
 def _lms_due(s, now_tr):
     if LMS_QUIET[0] <= now_tr.hour < LMS_QUIET[1]:
         return False
@@ -345,6 +365,7 @@ def _lms_due(s, now_tr):
 def once(lms=True):
     init_db(); s = SessionLocal()
     _reset_ai_markers(s)
+    _explain_version_reset(s)
     steps = [("outlook", sync_outlook), ("assignments", tidy_assignments), ("describe", describe_pending), ("summarize", summarize_pending), ("explain", explain_pending), ("quiz", quiz_pending)]
     if lms:
         steps.insert(0, ("lms", sync_lms))

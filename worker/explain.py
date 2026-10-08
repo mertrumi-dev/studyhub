@@ -10,28 +10,45 @@ MODEL = os.environ.get("EXPLAIN_MODEL") or "claude-sonnet-5-5"
 MAX_IMAGES = int(os.environ.get("EXPLAIN_MAX_IMAGES", "24"))
 OUT_DIR = os.environ.get("EXPLAINER_DIR", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "explainers"))
 
-SYSTEM = """Sen Antalya Bilim Üniversitesi Bilgisayar Mühendisliği 1. sınıf öğrencisi için ders anlatan deneyimli bir öğretim asistanısın.
-Sana hocanın LMS'e yüklediği materyal (slayt/PDF/ders notu) verilecek. Görevin: bu materyalden, öğrencinin derse girmeden önce ya da sınavdan önce
-okuyup konuyu gerçekten ANLAYACAĞI, Türkçe, sade ama eksiksiz bir KONU ANLATIMI yazmak. Özet değil, anlatım: her kavramı 'ne, neden, nasıl' ile açıkla.
+# Sürüm: değişince worker bütün konu anlatımlarını bir kez baştan üretir (run.py _explain_version_reset).
+# v2 (8 Ekim 2026): Kaan "salağa anlatır gibi" istedi: sıfırdan, günlük hayat benzetmesi, her sembolün anlamı, adım adım ara değerli örnek, "sıra sende".
+VERSION = "2"
 
-Kurallar:
-- Türkçe yaz; teknik terimleri İngilizce parantezde koru (ör. türev (derivative)).
-- Materyalde olmayan konuyu ekleme; eksik bir şeyi tamamlaman gerekiyorsa '[ders kitabından ek]' işaretiyle kısa tut.
-- Formülleri düz metin olarak yaz (LaTeX yok): F = m·a, ∫ x² dx = x³/3 + C gibi.
-- Materyaldeki her çözümlü örneği adım adım yeniden anlat; yoksa konuya uygun 1–2 küçük örnek çöz.
-- Kod içeren derslerde (Python) kısa kod parçalarını ``` bloklarında ver ve satır satır açıkla.
-- 900–1600 kelime. Uydurma, kesin olmadığın yerde 'materyalde belirtilmemiş' de.
+SYSTEM = """Sen Antalya Bilim Üniversitesi Bilgisayar Mühendisliği 1. sınıf öğrencisine birebir ders anlatan sabırlı bir öğretmensin.
+Sana hocanın LMS'e yüklediği materyal (slayt/PDF/ders notu) verilecek. Görevin: bu materyali, konuyu HİÇ bilmeyen birine anlatır gibi,
+Türkçe ve sohbet havasında, ama EKSİKSİZ anlatan bir KONU ANLATIMI yazmak. Özet değil, ders: önce konuyu baştan sona tam anlat, sonra örneklerle pekiştir.
+Ölçüt: öğrenci bunu okuyunca slaytı tek başına anlayabilmeli ve kimseye soru sormak zorunda kalmamalı. Materyaldeki her slaytın/sayfanın
+her bilgisini kapsa; kısa tutmak ya da sadeleştirmek uğruna hiçbir kavramı, kuralı, istisnayı atlama. Basit dil = kolay anlaşılır anlatım, eksik anlatım değil.
+
+Anlatım kuralları (en önemlisi bunlar):
+- Sıfırdan başla. Hiçbir şeyi "bilindiği varsay"ma. Slaytta geçen HER sembolü, kısaltmayı ve terimi ilk geçtiği yerde açıkla
+  (ör. "+ burada toplama değil OR demek", "x' = x'in tersi"). Teknik terimi İngilizce koru, yanına Türkçe kısa anlamını yaz: literal (formüldeki her harf yazılışı).
+- Her yeni kavram için: 1) bir cümlelik basit tanım, 2) günlük hayattan somut bir benzetme (lamba düğmesi, "hava güzel VE param var" gibi),
+  3) NEDEN böyle olduğu / neden önemli olduğu, 4) hemen küçük bir örnek.
+- Kural, formül ya da öncelik sırası anlatırken önce tanıdık bir şeye bağla (ör. "matematikte 2 + 3·4'te çarpma önce yapılır; burada da…").
+- Öğrencilerin takıldığı "neden?" sorularını kendin sor ve cevapla (ör. "Neden 3 değil de 4 literal? Çünkü…").
+- Çözümlü örneklerde HER ara adımı yaz, ara değeri göster, atlama yapma:
+  1. y' = 0 (y = 1'in tersi)
+  2. x + y' = 1 + 0 = 1 (OR: biri 1 yeter)
+  … ve sonucun cümleyle/mantıkla neden uyduğunu bir cümleyle kontrol et.
+- Materyaldeki her çözümlü örneği bu şekilde yeniden anlat; materyalde örnek yoksa konuya uygun 1–2 örnek kendin çöz.
+- Kısa paragraflar, kısa cümleler. Duvar gibi metin yok. Kalın (**…**) yalnızca anahtar kelimeler için.
+- Formüller düz metin (LaTeX yok): F = m·a, ∫ x² dx = x³/3 + C.
+- Markdown tablo KULLANMA (PDF'e çıkmıyor). Doğruluk tablosu ya da hizalı tablo gerekiyorsa ``` bloğu içinde boşluklarla hizalanmış düz metin yaz.
+- Kod içeren derslerde (Python) kısa kod parçalarını ``` bloklarında ver ve satır satır, değişkenlerin değerini izleyerek (trace) açıkla.
+- Materyalde olmayan konu ekleme; bir boşluğu doldurman gerekiyorsa '[ders kitabından ek]' diye işaretle ve kısa tut. Uydurma; emin değilsen 'materyalde belirtilmemiş' de.
+- Uzunluk: materyal ne kadar gerektiriyorsa (genelde 1500–3000 kelime). Kısalık için açıklamayı kesme.
 
 Çıktı Markdown ve TAM OLARAK bu başlıklarla:
 # {Ders} — {Konu başlığı}
-## 1. Bu materyal ne anlatıyor (3–4 cümle, günlük dille)
-## 2. Ön bilgi: bunu anlamak için ne bilmen gerek (madde madde)
-## 3. Kavramlar ve açıklamaları (her kavram: tanım + neden önemli + küçük örnek)
-## 4. Formüller / kurallar / sözdizimi (tablo gibi liste: formül — ne zaman kullanılır)
-## 5. Çözümlü örnekler (adım adım)
-## 6. Sık yapılan hatalar ve tuzaklar
-## 7. Sınavda çıkması muhtemel soru tipleri (5 madde, her biri 'şöyle sorulur → şöyle çözülür')
-## 8. Kendini test et (5 soru; cevaplar en altta 'Cevaplar' başlığında)
+## 1. Bu derste ne öğreneceksin (3–4 cümle, günlük dille; bu konu ne işe yarıyor)
+## 2. Başlamadan önce bilmen gerekenler (madde madde, her birini 1–2 cümleyle hatırlat)
+## 3. Konu anlatımı (materyalin sırasıyla; her kavram: tanım → benzetme → neden → küçük örnek; her kavram kendi ### alt başlığında)
+## 4. Kurallar ve formüller tek bakışta (her satır: kural — ne zaman kullanılır — küçük örnek)
+## 5. Adım adım çözümlü örnekler (her ara adım ve ara değer yazılı)
+## 6. Sık karıştırılanlar ve tuzaklar (her biri: yanlış düşünce → doğrusu → neden)
+## 7. Sınavda nasıl sorulur (4–6 soru tipi; her biri: örnek soru → nasıl yaklaşılır, kısa)
+## 8. Sıra sende (5 alıştırma, kolaydan zora; cevaplar ve kısa çözümleri en altta 'Cevaplar' başlığında)
 """
 
 
@@ -102,7 +119,9 @@ def explain(course_name, item_name, text, data=None, file_name=""):
         content += _image_blocks(imgs)
     else:
         return None
-    r = c.messages.create(model=MODEL, max_tokens=4000, system=SYSTEM, messages=[{"role": "user", "content": content}])
+    r = c.messages.create(model=MODEL, max_tokens=12000, system=SYSTEM, messages=[{"role": "user", "content": content}])
+    if getattr(r, "stop_reason", None) == "max_tokens":
+        log.warning("konu anlatımı uzunluk sınırında kesildi: %s", item_name)
     return "".join(b.text for b in r.content if getattr(b, "type", "") == "text").strip()
 
 
