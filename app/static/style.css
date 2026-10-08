@@ -231,3 +231,25 @@ table.tbl{border-collapse:collapse;font-size:14px;min-width:640px;width:100%}
 .clockrow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
 .clockrow .f{flex:0 1 180px}
 .tl .time .nt{color:var(--warn);font-weight:600}
+/* Sorular */
+.tag.bad{background:var(--crit);color:var(--surface)}
+.qlist{display:grid;gap:6px}
+.qrow{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none}
+.qrow:hover{border-color:var(--ink)}
+.qrow > span:first-child{flex:1;min-width:0;overflow-wrap:break-word}
+.qst{flex:none;white-space:nowrap;font:600 12px var(--f-mono);color:var(--muted)}
+.qst.done{color:var(--ok)}
+.quiz .back{justify-self:start}
+.q.good{border-left:4px solid var(--ok)} .q.miss{border-left:4px solid var(--crit)}
+.q .pre{white-space:pre-wrap;margin:0}
+.q .qtext{font-size:16px}
+.choices{display:grid;gap:6px}
+.choice{text-align:left;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;display:flex;gap:8px;align-items:baseline}
+.choice:hover:not(:disabled){border-color:var(--ink)}
+.choice:disabled{cursor:default}
+.choice.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.choice.wrong{border-color:var(--crit);background:color-mix(in srgb,var(--crit) 14%,var(--surface))}
+.ansbox{border:1px dashed var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:4px}
+.why{color:var(--muted);margin:0}
+.q .btn[aria-pressed="true"].yes{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.q .btn[aria-pressed="true"].no{background:var(--crit);border-color:var(--crit);color:var(--surface)}

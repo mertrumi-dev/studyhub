@@ -3,7 +3,7 @@ import os, sys, time, logging, re
 from datetime import datetime, date, timedelta
 from app.db import SessionLocal, init_db
 from app.models import Course, LmsItem, Assignment, Mail, Note, SyncLog, Block, Week, Setting, utcnow
-from . import moodle, extract, summarize, outlook, imapmail, explain
+from . import moodle, extract, summarize, outlook, imapmail, explain, quiz
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 log = logging.getLogger("worker")
@@ -234,6 +234,26 @@ def explain_pending(s, limit=4):
     return n
 
 
+# ---------------- Pekiştirme soruları ----------------
+def quiz_pending(s, limit=3):
+    """Her hoca dosyası için 15 soru (Sorular sekmesi). En yeni dosyalar önce; konu anlatımından sonra çalışır, böylece metni
+    olmayan slaytlarda anlatım kaynak olarak kullanılır ve LMS'ten yeniden indirme gerekmez. Panelden "Soruları üret" de aynı işi yapar."""
+    if not _ai_enabled():
+        return 0
+    n = 0; box = {}
+    def download(url):
+        box["m"] = box.get("m") or moodle.shared()
+        return box["m"].download(url, MAX_FILE)
+    q = (s.query(LmsItem).filter(LmsItem.quiz_status == None, LmsItem.modtype == "resource", LmsItem.explainer_md != None)
+         .order_by(LmsItem.first_seen.desc()).limit(limit).all())
+    for it in q:
+        try:
+            n += quiz.generate_for_item(s, it, download)
+        except Exception as e:
+            s.rollback(); log.warning("soru üretme hatası %s: %s", it.name, e); break
+    return n
+
+
 # ---------------- Outlook ----------------
 def sync_outlook(s):
     """İki kaynak: Graph (okul izin verirse) ve plan B olarak Gmail'e yönlendirilmiş kutu (IMAP)."""
@@ -325,7 +345,7 @@ def _lms_due(s, now_tr):
 def once(lms=True):
     init_db(); s = SessionLocal()
     _reset_ai_markers(s)
-    steps = [("outlook", sync_outlook), ("assignments", tidy_assignments), ("describe", describe_pending), ("summarize", summarize_pending), ("explain", explain_pending)]
+    steps = [("outlook", sync_outlook), ("assignments", tidy_assignments), ("describe", describe_pending), ("summarize", summarize_pending), ("explain", explain_pending), ("quiz", quiz_pending)]
     if lms:
         steps.insert(0, ("lms", sync_lms))
     for name, fn in steps:
