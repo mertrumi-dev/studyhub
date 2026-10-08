@@ -1,13 +1,13 @@
 /* studyhub — vanilla JS istemci.
    Yönlendirme adres çubuğundaki #'tan okunur (geri tuşu çalışsın, sayfa yenilense de aynı yerde kalınsın):
-     #/today/2026-10-05   #/week/4   #/week/4/review   #/assignments   #/notes
+     #/today/2026-10-05   #/week/4   #/week/4/review   #/assignments   #/notes   #/questions   #/questions/item/12   #/questions/week/1
    Veri: /api/* (Flask). Her ekran render* fonksiyonu: API'den çek → HTML üret → olayları bağla. */
 (function () {
   'use strict';
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const main = $('#main');
-  const state = { day: null, week: null, weeks: null, open: new Set(), assignFilter: 'open' };
+  const state = { day: null, week: null, weeks: null, open: new Set(), assignFilter: 'open', revealed: new Set() };
   const DAYNAMES = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
   const SHORT = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
   const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -186,7 +186,8 @@
 
   function matCard(m) {
     return `<div class="mat"><div class="mh"><b>${esc(m.course)}</b><a href="${safeUrl(m.url)}" target="_blank" rel="noopener">${esc(m.name)}</a>${m.seen ? '' : '<span class="newb">yeni</span>'}</div>
-      ${m.explainer_url ? `<a class="btn small" href="${safeUrl(m.explainer_url)}" target="_blank" rel="noopener">Konu anlatımı (PDF)</a>` : ''}
+      ${m.explainer_url || m.quizable ? `<div class="row">${m.explainer_url ? `<a class="btn small" href="${safeUrl(m.explainer_url)}" target="_blank" rel="noopener">Konu anlatımı (PDF)</a>` : ''}
+        ${m.quizable ? `<a class="btn small" href="#/questions/item/${m.id}">${m.quiz === 'ok' ? 'Sorular (15)' : 'Soruları üret'}</a>` : ''}</div>` : ''}
       ${m.summary ? `<details><summary>Özeti oku</summary><div class="summ">${esc(m.summary)}</div></details>` : ''}</div>`;
   }
 
@@ -400,6 +401,7 @@
         <label class="check"><input type="checkbox" class="labsw" data-k="lab2_week" ${wk.lab2_week ? 'checked' : ''}> Bu hafta Fizik II Lab var (Perşembe)</label>
         <p class="muted">İki lab dönüşümlü, ikisi de iki haftada bir. Bir hafta kaydıysa buradan düzelt.</p>
       </div></details>
+      ${(wk.kind || 'content') === 'content' ? `<a class="btn" href="#/questions/week/${wk.n}">Bu haftanın soruları (kendini test et)</a>` : ''}
       ${(wk.gate || []).length ? `<details class="sec gate" id="sec-gate"><summary>Mastery Gate (${wk.gate.filter(g => g.checked).length}/${wk.gate.length})</summary><div class="inner">
         <p class="muted">Bir sonraki haftaya geçmeden bunları bakmadan yapabilmelisin.</p>
         ${wk.gate.map(g => `<label><input type="checkbox" data-gate="${g.idx}" ${g.checked ? 'checked' : ''}><span>${esc(g.text)}</span></label>`).join('')}</div></details>` : ''}
@@ -535,24 +537,120 @@
   }
 
   // =====================================================================
+  // SORULAR (pekiştirme: hoca PDF'i başına 15 soru + bootcamp haftası soruları)
+  // =====================================================================
+  const KIND = { recall: 'Hatırla', mcq: 'Çoktan seçmeli', problem: 'Uygula', explain: 'Bakmadan anlat' };
+  const scoreTxt = x => (x.total ? `${x.correct}/${x.total} doğru${x.answered < x.total ? ` · ${x.total - x.answered} cevaplanmadı` : ''}` : '');
+
+  async function renderQuestions(kind, id) {
+    if (kind === 'item' && /^\d+$/.test(id || '')) return renderQuiz(`/api/questions/item/${id}`, { item: +id });
+    if (kind === 'week' && /^\d+$/.test(id || '')) return renderQuiz(`/api/questions/week/${id}`, { week: +id });
+    const d = await api('/api/questions');
+    // Listede kısa durum: başlanmadıysa soru sayısı, başlandıysa doğru/toplam.
+    const st = x => `<span class="qst ${x.total && x.answered === x.total ? 'done' : ''}">${!x.total ? (x.quiz === 'none' ? 'üretilemedi' : 'soru yok') : x.answered ? `${x.correct}/${x.total} doğru` : `${x.total} soru`}</span>`;
+    main.innerHTML = `<div class="page">
+      <h1>Sorular</h1>
+      <p class="muted">Bir PDF'i ya da bootcamp haftasını bitirince buradan kendini test et. Önce bakmadan cevapla, sonra kontrol et. Yanlışların, tekrar etmen gereken yerler.</p>
+      ${d.ai ? '' : '<p class="note-lab">Model anahtarı (ANTHROPIC_API_KEY) yok: ders PDF\'leri için soru üretilemez. Bootcamp soruları çalışır.</p>'}
+      <h2>Ders PDF'leri</h2>
+      ${d.courses.map(c => `<details class="sec"><summary>${esc(c.code)} · ${esc(c.name)} <span class="muted">(${c.items.length} dosya)</span></summary><div class="inner qlist">
+        ${c.items.map(i => `<a class="qrow" href="#/questions/item/${i.id}"><span>${esc(i.name)}</span>${st(i)}</a>`).join('')}</div></details>`).join('') || '<div class="empty">LMS\'ten henüz dosya gelmedi.</div>'}
+      <h2>Bootcamp haftaları</h2>
+      <p class="muted">Bootcamp soruları planından gelir (konular + Mastery Gate); yapay zekâ kullanılmaz. Cevabı haftanın resmi kaynağında kontrol edersin.</p>
+      <div class="qlist">${d.weeks.map(w => `<a class="qrow" href="#/questions/week/${w.n}"><span>Hafta ${w.n} · ${esc(w.title)}</span>${w.total ? st(w) : '<span class="qst">başla</span>'}</a>`).join('') || '<div class="empty">Bootcamp henüz başlamadı.</div>'}</div>
+    </div>`;
+  }
+
+  function qCard(q) {
+    const answered = q.result !== null && q.result !== undefined;
+    const shown = answered || state.revealed.has(q.id);
+    const res = answered ? `<span class="tag ${q.result ? 'ok' : 'bad'}">${q.result ? 'doğru' : 'yanlış'}</span>` : '';
+    let body;
+    if (q.kind === 'mcq') {
+      body = `<div class="choices" role="group" aria-label="Şıklar">${q.choices.map((c, i) => {
+        const cls = !answered ? '' : String(i) === q.answer ? 'right' : String(i) === q.user_answer ? 'wrong' : '';
+        return `<button type="button" class="choice ${cls}" data-pick="${i}" ${answered ? 'disabled' : ''}><b>${'ABCD'[i]}</b> ${esc(c)}</button>`; }).join('')}</div>
+        ${answered && q.explanation ? `<p class="why">${esc(q.explanation)}</p>` : ''}`;
+    } else {
+      body = `<label class="f">Cevabın (önce bakmadan yaz; kağıda da yazabilirsin)<textarea class="q-ans" rows="2">${esc(q.user_answer || '')}</textarea></label>
+        ${shown ? `<div class="ansbox"><p class="k2">${q.kind === 'explain' ? 'Nasıl kontrol edersin' : 'Örnek cevap'}</p><p class="pre">${esc(q.answer)}</p>${q.explanation ? `<p class="why">${esc(q.explanation)}</p>` : ''}</div>
+          <div class="row"><button type="button" class="btn small yes" data-grade="1" aria-pressed="${q.result === true}">Bildim</button><button type="button" class="btn small no" data-grade="0" aria-pressed="${q.result === false}">Bilemedim</button></div>`
+        : '<div class="row"><button type="button" class="btn small" data-reveal>Cevabı göster</button></div>'}`;
+    }
+    return `<article class="card q ${answered ? (q.result ? 'good' : 'miss') : ''}" data-q="${q.id}">
+      <div class="row"><span class="badge">${q.idx}</span><span class="muted">${esc(KIND[q.kind] || q.kind)}${q.topic ? ' · ' + esc(q.topic) : ''}</span>${res}</div>
+      <p class="pre qtext">${esc(q.question)}</p>${body}</article>`;
+  }
+
+  async function renderQuiz(path, ref) {
+    const d = await api(path);
+    const qs = d.questions;
+    const stats = { total: qs.length, answered: qs.filter(q => q.result !== null).length, correct: qs.filter(q => q.result === true).length };
+    const head = d.item
+      ? `<h1>${esc(d.item.course)} · ${esc(d.item.name)}</h1><div class="row"><a class="btn small" href="${safeUrl(d.item.url)}" target="_blank" rel="noopener">Hocanın dosyası (LMS)</a>${d.item.explainer_url ? `<a class="btn small" href="${safeUrl(d.item.explainer_url)}" target="_blank" rel="noopener">Konu anlatımı (PDF)</a>` : ''}</div>`
+      : `<h1>Hafta ${d.week.n} · ${esc(d.week.title)}</h1><p class="muted">Bootcamp soruları planından gelir, yapay zekâ yok. Bakmadan cevapla, sonra kaynaktan kontrol et: ${(d.week.resources || []).slice(0, 3).map(r => `<a href="${safeUrl(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a>`).join(', ')}</p>`;
+    const empty = d.item ? (d.ai
+      ? `<div class="empty"><p>Bu dosyanın soruları henüz yok. Worker zamanla kendisi üretir; hemen istersen:</p><button type="button" class="btn primary" id="q-gen">15 soruyu şimdi üret (yaklaşık 1 dakika)</button></div>`
+      : '<div class="empty">Model anahtarı yok; soru üretilemiyor.</div>') : '<div class="empty">Bu hafta için planda konu yok.</div>';
+    main.innerHTML = `<div class="page quiz"><a class="btn small back" href="#/questions">← Sorular</a>${head}
+      ${qs.length ? `<div class="row score"><b>${esc(scoreTxt(stats))}</b><button type="button" class="btn small" id="q-reset">Baştan çöz</button></div>` : ''}
+      ${qs.map(qCard).join('') || empty}</div>`;
+    const byId = id => qs.find(q => q.id === +id);
+    const redraw = q => { const el = $(`[data-q="${q.id}"]`); el.outerHTML = qCard(q);
+      const st = { total: qs.length, answered: qs.filter(x => x.result !== null).length, correct: qs.filter(x => x.result === true).length };
+      const sc = $('.score b'); if (sc) sc.textContent = scoreTxt(st); };
+    const post = async (q, body) => { try { Object.assign(q, await api('/api/question/' + q.id, body)); redraw(q); } catch (e) { toast('Kaydedilemedi: ' + e.message); } };
+    main.onclick = async e => {
+      const gen = e.target.closest('#q-gen');
+      if (gen) {
+        gen.disabled = true; gen.textContent = 'Üretiliyor… (sayfadan çıkma)';
+        try { await api(`/api/questions/item/${ref.item}/generate`, {}); renderQuiz(path, ref); }
+        catch (err) { gen.disabled = false; gen.textContent = '15 soruyu şimdi üret'; toast('Üretilemedi: ' + err.message); }
+        return;
+      }
+      if (e.target.closest('#q-reset')) {
+        if (confirm('Cevapların silinip baştan çözülsün mü?') && await save('/api/questions/reset', ref)) { qs.forEach(q => state.revealed.delete(q.id)); renderQuiz(path, ref); }
+        return;
+      }
+      const card = e.target.closest('[data-q]'); if (!card) return;
+      const q = byId(card.dataset.q);
+      const pick = e.target.closest('[data-pick]');
+      if (pick && !pick.disabled) { await post(q, { user_answer: pick.dataset.pick }); return; }
+      if (e.target.closest('[data-reveal]')) {
+        state.revealed.add(q.id); const ta = $('.q-ans', card); q.user_answer = ta ? ta.value : q.user_answer;
+        if (q.user_answer) await save('/api/question/' + q.id, { user_answer: q.user_answer });
+        redraw(q); return;
+      }
+      const g = e.target.closest('[data-grade]');
+      if (g) { const ta = $('.q-ans', card); await post(q, { user_answer: ta ? ta.value : null, result: g.dataset.grade === '1' }); }
+    };
+    main.onchange = e => {
+      if (!e.target.classList.contains('q-ans')) return;
+      const q = byId(e.target.closest('[data-q]').dataset.q); q.user_answer = e.target.value;
+      save('/api/question/' + q.id, { user_answer: e.target.value });
+    };
+  }
+
+  // =====================================================================
   // yönlendirme
   // =====================================================================
   function parseHash() {
     const p = location.hash.replace(/^#\/?/, '').split('/');
-    const tab = ['today', 'week', 'assignments', 'notes'].includes(p[0]) ? p[0] : 'today';
+    const tab = ['today', 'week', 'assignments', 'notes', 'questions'].includes(p[0]) ? p[0] : 'today';
     return { tab, arg: p[1] || null, sub: p[2] || null };
   }
   let lastTab = null;
   async function render() {
     const { tab, arg, sub } = parseHash();
     $$('#tabs button').forEach(b => { if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    const titles = { today: 'Bugün', week: 'Hafta', assignments: 'Ödevler', notes: 'Notlar' };
+    const titles = { today: 'Bugün', week: 'Hafta', assignments: 'Ödevler', notes: 'Notlar', questions: 'Sorular' };
     document.title = `${titles[tab]} · studyhub`;
     main.onclick = null; main.onchange = null;
     try {
       if (tab === 'today') await renderToday(/^\d{4}-\d\d-\d\d$/.test(arg || '') ? arg : todayISO());
       else if (tab === 'week') await renderWeek(arg && /^\d+$/.test(arg) ? +arg : null, sub);
       else if (tab === 'assignments') await renderAssignments();
+      else if (tab === 'questions') await renderQuestions(arg, sub);
       else await renderNotes();
     } catch (e) {
       main.innerHTML = `<div class="empty" role="alert">Yüklenemedi: ${esc(e.message)} <button type="button" class="btn small" id="retry">Tekrar dene</button></div>`;

@@ -4,7 +4,7 @@ from functools import wraps
 from flask import Flask, jsonify, request, send_from_directory, Response
 from sqlalchemy import func
 from .db import SessionLocal, init_db
-from .models import (Course, ClassSlot, Attendance, Week, Block, GateCheck, Review, LmsItem, Assignment, Mail, Note, Setting, SyncLog, utcnow)
+from .models import (Course, ClassSlot, Attendance, Week, Block, GateCheck, Review, LmsItem, Assignment, Mail, Note, Setting, SyncLog, Question, utcnow)
 
 DAYNAMES = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 AYLAR = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
@@ -62,7 +62,20 @@ def create_app():
     def ser_item(i):
         return dict(id=i.id, course=i.course_code, cmid=i.cmid, modtype=i.modtype, name=i.name, url=i.url, file_name=i.file_name, file_url=i.file_url, mime=i.mime,
                     section=i.section, first_seen=i.first_seen.isoformat() if i.first_seen else None, summary=i.summary, lecture_date=i.lecture_date.isoformat() if i.lecture_date else None, seen=bool(i.seen),
-                    explainer=bool(i.explainer_path), explainer_url=(f"/api/lms/{i.id}/explainer" if i.explainer_path else None))
+                    explainer=bool(i.explainer_path), explainer_url=(f"/api/lms/{i.id}/explainer" if i.explainer_path else None),
+                    quiz=i.quiz_status, quizable=quiz_ok(i))
+
+    def quiz_ok(i):
+        from worker.quiz import eligible
+        return eligible(i)
+
+    def ser_q(q):
+        return dict(id=q.id, idx=q.idx, kind=q.kind, topic=q.topic, question=q.question, choices=q.choices, answer=q.answer, explanation=q.explanation,
+                    user_answer=q.user_answer, result=q.result)
+
+    def q_stats(rows):
+        """[(result, ...)] → toplam / cevaplanan / doğru."""
+        return dict(total=len(rows), answered=sum(1 for r in rows if r is not None), correct=sum(1 for r in rows if r is True))
 
     # Ders çalışması bloğunun metninde geçen derslerin LMS'teki son dosyaları (özet / konu anlatımı) bloğa bağlanır.
     COURSE_PATTERNS = [("MATH1001", r"Matematik I\b"), ("PHYS1001", r"Fizik I\b"), ("PHYS1002", r"Fizik II\b"),
@@ -384,6 +397,96 @@ def create_app():
     @auth_required
     def api_lms_seen(iid):
         s = SessionLocal(); i = s.get(LmsItem, iid); i.seen = True; s.commit(); return jsonify(ok=True)
+
+    # ---------- Sorular (pekiştirme) ----------
+    @app.get("/api/questions")
+    @auth_required
+    def api_questions():
+        """Sorular sekmesinin listesi: derslere göre hoca dosyaları (soru durumu + puan) ve başlamış bootcamp haftaları."""
+        s = SessionLocal()
+        res = {}
+        for lid, wn, r in s.query(Question.lms_item_id, Question.week_n, Question.result).all():
+            res.setdefault(("i", lid) if lid else ("w", wn), []).append(r)
+        courses = []
+        for c in s.query(Course).order_by(Course.code).all():
+            items = [i for i in s.query(LmsItem).filter_by(course_code=c.code, modtype="resource").order_by(LmsItem.first_seen.desc()).all() if quiz_ok(i)]
+            if items:
+                courses.append(dict(code=c.code, name=c.name, items=[dict(id=i.id, name=i.name, url=i.url, quiz=i.quiz_status, first_seen=i.first_seen.isoformat() if i.first_seen else None,
+                                                                            **q_stats(res.get(("i", i.id), []))) for i in items]))
+        weeks = [dict(n=w.n, title=w.title, dates=w.dates, **q_stats(res.get(("w", w.n), [])))
+                 for w in s.query(Week).filter(Week.start <= date.today(), Week.kind == "content").order_by(Week.start).all()]
+        return jsonify(courses=courses, weeks=weeks, ai=bool(os.environ.get("ANTHROPIC_API_KEY")))
+
+    @app.get("/api/questions/item/<int:iid>")
+    @auth_required
+    def api_questions_item(iid):
+        s = SessionLocal(); i = s.get(LmsItem, iid)
+        if not i:
+            return jsonify(error="dosya yok"), 404
+        qs = s.query(Question).filter_by(lms_item_id=iid).order_by(Question.idx).all()
+        return jsonify(item=ser_item(i), questions=[ser_q(q) for q in qs], ai=bool(os.environ.get("ANTHROPIC_API_KEY")))
+
+    @app.post("/api/questions/item/<int:iid>/generate")
+    @auth_required
+    def api_questions_generate(iid):
+        """Soruları hemen üret (worker'ı beklemeden; model ~1 dk sürer). Zaten varsa olduğu gibi döner."""
+        from worker import quiz, moodle
+        s = SessionLocal(); i = s.get(LmsItem, iid)
+        if not i:
+            return jsonify(error="dosya yok"), 404
+        if not os.environ.get("ANTHROPIC_API_KEY"):
+            return jsonify(error="ANTHROPIC_API_KEY yok; soru üretilemez"), 503
+        if not quiz.eligible(i):
+            return jsonify(error="Bu bir ödev/sınav dosyası; notlu iş olduğu için soru-cevap üretilmez"), 400
+        i.quiz_status = None                                # "üretilemedi" daha önce yazıldıysa yeniden dene
+        try:
+            quiz.generate_for_item(s, i, lambda url: moodle.shared().download(url, int(os.environ.get("MAX_FILE_MB", "40")) * 1_000_000))
+        except Exception as e:
+            s.rollback(); return jsonify(error=f"model hatası: {type(e).__name__}"), 502
+        return api_questions_item(iid)
+
+    @app.get("/api/questions/week/<int:n>")
+    @auth_required
+    def api_questions_week(n):
+        """Bootcamp haftasının soruları (plandan, modelsiz; ilk açılışta oluşur)."""
+        from worker import quiz
+        s = SessionLocal(); w = s.get(Week, n)
+        if not w:
+            return jsonify(error="hafta yok"), 404
+        quiz.ensure_week(s, n)
+        qs = s.query(Question).filter_by(week_n=n).order_by(Question.idx).all()
+        return jsonify(week=dict(n=w.n, title=w.title, dates=w.dates, resources=w.resources or []), questions=[ser_q(q) for q in qs])
+
+    @app.post("/api/question/<int:qid>")
+    @auth_required
+    def api_question(qid):
+        """Cevap kaydet: {"user_answer": "...", "result": true|false|null}. mcq'da doğruluk sunucuda hesaplanır."""
+        s = SessionLocal(); q = s.get(Question, qid); j = request.json or {}
+        if not q:
+            return jsonify(error="soru yok"), 404
+        if "user_answer" in j:
+            q.user_answer = (str(j["user_answer"]) if j["user_answer"] is not None else None)
+            if q.kind == "mcq" and q.user_answer is not None:
+                q.result = q.user_answer == q.answer
+        if "result" in j and q.kind != "mcq":
+            q.result = None if j["result"] is None else bool(j["result"])
+        q.answered_at = utcnow() if q.result is not None else None
+        s.commit(); return jsonify(ser_q(q))
+
+    @app.post("/api/questions/reset")
+    @auth_required
+    def api_questions_reset():
+        """Baştan çöz (tekrar için): {"item": id} ya da {"week": n} → cevaplar silinir, sorular kalır."""
+        s = SessionLocal(); j = request.json or {}
+        q = s.query(Question)
+        if j.get("item"):
+            q = q.filter_by(lms_item_id=int(j["item"]))
+        elif j.get("week"):
+            q = q.filter_by(week_n=int(j["week"]))
+        else:
+            return jsonify(error="item ya da week gerekli"), 400
+        q.update({Question.user_answer: None, Question.result: None, Question.answered_at: None}); s.commit()
+        return jsonify(ok=True)
 
     @app.get("/api/mails")
     @auth_required

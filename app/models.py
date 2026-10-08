@@ -140,6 +140,29 @@ class LmsItem(Base):
     seen = Column(Boolean, default=False)                      # kullanıcı gördü
     explainer_md = Column(Text)                                # modelin ürettiği konu anlatımı (Markdown); "" = üretilemedi
     explainer_path = Column(String(400))                       # PDF dosya yolu (EXPLAINER_DIR altında)
+    quiz_status = Column(String(10))                           # sorular: NULL = üretilmedi, "ok" = hazır, "none" = üretilemedi (metin yok)
+
+
+class Question(Base):
+    """Pekiştirme sorusu (Sorular sekmesi). İki kaynak:
+    - lms_item_id: hocanın PDF'inden modelin ürettiği 15 soru (üniversite materyali: model çağrısı serbest).
+    - week_n: bootcamp haftasının planından (konular + Mastery Gate) türetilen soru; MODEL YOK (bootcamp AI-free), cevabı resmi kaynakta."""
+    __tablename__ = "questions"
+    id = Column(Integer, primary_key=True)
+    lms_item_id = Column(Integer, ForeignKey("lms_items.id"))
+    week_n = Column(Integer, ForeignKey("weeks.n"))
+    course_code = Column(String(16))
+    idx = Column(Integer)                                      # sıra (1..15)
+    kind = Column(String(10))                                  # recall | mcq | problem | explain (bootcamp)
+    topic = Column(String(200))
+    question = Column(Text)
+    choices = Column(JSON)                                     # mcq: 4 şık
+    answer = Column(Text)                                      # mcq: doğru şıkkın sırası ("0".."3"); diğerleri: örnek cevap
+    explanation = Column(Text)                                 # neden doğru (1–3 cümle)
+    user_answer = Column(Text)
+    result = Column(Boolean)                                   # True bildim / False bilemedim / NULL cevaplanmadı
+    answered_at = Column(DateTime)
+    created_at = Column(DateTime, default=utcnow)
 
 
 class Assignment(Base):
