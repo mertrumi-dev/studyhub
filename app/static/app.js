@@ -169,7 +169,8 @@
         <span class="ttl">${esc(className(c))}<small>${esc(c.room || 'sınıf belirsiz')}${c.topic ? ' · ' + esc(c.topic) : ''}</small></span>
         ${c.attended === true ? '<span class="tag ok">katıldım</span>' : ''}${CHEV}</button>
       <div class="body" id="${it.key}-b" ${open ? '' : 'hidden'}>
-        ${c.topic ? `<p><b>Bu hafta (okul haftası ${c.uni_week}):</b> ${esc(c.topic)}</p>` : '<p class="muted">Syllabus\'ta bu hafta için konu yok.</p>'}
+        ${c.topic ? `<p><b>Bu hafta (okul haftası ${c.uni_week}):</b> ${esc(c.topic)}${c.topic_edited ? ' <span class="muted">(senin düzeltmen)</span>' : ''}</p>` : '<p class="muted">Syllabus\'ta bu hafta için konu yok.</p>'}
+        <label class="f">Derste gerçekte işlenen konu farklıysa yaz (panel buna göre dosya seçer; boş bırakırsan syllabus)<input class="topic-edit" data-code="${esc(c.code)}" data-week="${c.uni_week}" value="${c.topic_edited ? esc(c.topic) : ''}" placeholder="ör. Chapter 4: while döngüsü"></label>
         ${latest ? `<div><p class="k2">LMS'teki son dosyalar</p><div class="links">${latest}</div></div>` : ''}
         <div class="att" data-slot="${c.slot_id}" data-date="${day.date}">
           <button type="button" class="btn small yes" aria-pressed="${c.attended === true}">Katıldım</button>
@@ -280,6 +281,8 @@
       } else if (t.classList.contains('blk-note') && art) {
         const b = state.day.blocks.find(x => x.id === +art.dataset.block);
         if (await save('/api/block/' + b.id, { note: t.value })) { b.note = t.value; toast('Not kaydedildi'); }
+      } else if (t.classList.contains('topic-edit')) {
+        if (await save('/api/topic', { code: t.dataset.code, week: +t.dataset.week, topic: t.value })) { toast('Konu kaydedildi'); renderToday(state.day.date); }
       } else if (t.classList.contains('att-note')) {
         if (await save('/api/attendance', { slot_id: +t.dataset.slot, date: t.dataset.date, note: t.value })) toast('Not kaydedildi');
       }

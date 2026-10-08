@@ -78,6 +78,24 @@ def create_app():
             out += cache[code]
         return out
 
+    def topic_overrides(s):
+        """Derste gerçekte işlenen konu (Kaan ders kartından düzeltir): {"CS1001": {"4": "Chapter 4: while"}}. Syllabus'tan önce gelir."""
+        try:
+            return json.loads(setting(s, "topic_override", "{}") or "{}")
+        except ValueError:
+            return {}
+
+    def pick_items(s, code, uw, topic, n=3):
+        """Ders kartındaki LMS dosyaları: önce bu haftaya/bölüme ait olanlar (adında ya da bölüm başlığında "Week 4", "Hafta 4",
+        konu "Chapter 4" ise "Chapter 4"/"Ch4" geçen), sonra en yeniler. Eski haftanın slaytı en üste çıkmasın."""
+        pats = [rf"\b(week|hafta)\s*0?{uw}\b", rf"\b0?{uw}\.?\s*(hafta|week)\b"]
+        m = re.search(r"chapter\s*(\d+)", topic or "", re.I)
+        if m:
+            pats.append(rf"\b(chapter|ch\.?|bölüm)\s*0?{m.group(1)}\b")
+        rx = re.compile("|".join(pats), re.I)
+        q = s.query(LmsItem).filter_by(course_code=code).order_by(LmsItem.first_seen.desc()).limit(40).all()
+        return sorted(q, key=lambda i: 0 if rx.search(f"{i.name or ''} {i.section or ''}") else 1)[:n]   # sorted kararlı: eşitlerde yenilik sırası korunur
+
     def day_payload(s, d):
         wd = d.weekday()
         uw = uni_week_of(s, d)
@@ -85,18 +103,17 @@ def create_app():
         holiday = s.query(Block.id).filter_by(on_date=d, kind="holiday").first() is not None   # resmi tatil: ders/lab yok
         slots = [] if holiday else s.query(ClassSlot).filter_by(weekday=wd, active=True).order_by(ClassSlot.start).all()
         classes = []
+        overrides = topic_overrides(s)
         for sl in slots:
             if sl.biweekly and not lab_on(wk, sl.course_code):
                 continue
             c = s.query(Course).filter_by(code=sl.course_code).one_or_none()
             att = s.query(Attendance).filter_by(slot_id=sl.id, on_date=d).one_or_none()
-            topic = (c.syllabus or {}).get(str(uw)) if c and c.syllabus else None
-            items = []
-            if c:
-                q = s.query(LmsItem).filter_by(course_code=c.code).order_by(LmsItem.first_seen.desc()).limit(3).all()
-                items = [ser_item(i) for i in q]
+            syl = (c.syllabus or {}).get(str(uw)) if c and c.syllabus else None
+            topic = overrides.get(sl.course_code, {}).get(str(uw)) or syl
+            items = [ser_item(i) for i in pick_items(s, sl.course_code, uw, topic)] if c else []
             classes.append(dict(slot_id=sl.id, code=sl.course_code, name=c.name if c else sl.course_code, start=sl.start, end=sl.end, room=sl.room, biweekly=sl.biweekly,
-                                attended=None if not att else att.attended, note=att.note if att else None, uni_week=uw, topic=topic, latest=items))
+                                attended=None if not att else att.attended, note=att.note if att else None, uni_week=uw, topic=topic, topic_edited=topic != syl, latest=items))
         blocks = [ser_block(b) for b in s.query(Block).filter_by(on_date=d).order_by(Block.time).all()]
         cache = {}
         for b in blocks:
@@ -185,6 +202,26 @@ def create_app():
         if "note" in j:
             b.note = j["note"]
         s.commit(); return jsonify(ser_block(b))
+
+    @app.post("/api/topic")
+    @auth_required
+    def api_topic():
+        """Ders kartında "Bu hafta işlenen konu"yu düzelt: {"code": "CS1001", "week": 4, "topic": "Chapter 4: while"} ("" → syllabus'a dön)."""
+        s = SessionLocal(); j = request.json or {}
+        code, week, topic = str(j.get("code") or ""), str(int(j.get("week") or 0)), (j.get("topic") or "").strip()[:200]
+        if not code or week == "0":
+            return jsonify(error="code ve week gerekli"), 400
+        ov = topic_overrides(s)
+        if topic:
+            ov.setdefault(code, {})[week] = topic
+        else:
+            ov.get(code, {}).pop(week, None)
+        st = s.get(Setting, "topic_override")
+        if st:
+            st.value = json.dumps(ov, ensure_ascii=False)
+        else:
+            s.add(Setting(key="topic_override", value=json.dumps(ov, ensure_ascii=False)))
+        s.commit(); return jsonify(ok=True)
 
     @app.post("/api/attendance")
     @auth_required

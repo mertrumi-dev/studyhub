@@ -69,7 +69,7 @@
   },
   "assignment": "Assignment yok",
   "project": "Project yok",
-  "uni": "CS 1001 (üni W4): Operators & conditionals (decision making) — bootcamp bu hafta aynı konuda; okul anlatımını dinle, bootcamp problem setine ağırlık ver. Matematik I: Applications of differentiation: max/min, mean value theorem. Fizik I: Vectors: components, addition, scalar multiplication. Fizik II: Gauss's law (LMS'te syllabus yok, tahmini). İngilizce: Descriptive paragraph. Etik: Basic gates, Boolean logic, truth tables. Her üniversite bloğunda o haftanın Türkçe videosu linkli (BUders / Rehber Mühendis / Akkaya / Demirtaş).",
+  "uni": "CS 1001 (üni W4): Chapter 4: Loops (while, for, range) — DİKKAT: okul bootcamp'in önünde (bootcamp Hafta 2'de derinleştirecek). Okul konusunu Pazartesi bloğunda LMS notlarından çalış; quiz/vize kapsamına girer. Matematik I: Applications of differentiation: max/min, mean value theorem. Fizik I: Vectors: components, addition, scalar multiplication. Fizik II: Gauss's law (LMS'te syllabus yok, tahmini). İngilizce: Descriptive paragraph. Etik: Basic gates, Boolean logic, truth tables. Her üniversite bloğunda o haftanın Türkçe videosu linkli (BUders / Rehber Mühendis / Akkaya / Demirtaş).",
   "gate": [
    "'Expression' ile 'statement' farkını kendi cümlelerimle açıklayabiliyorum",
    "`x = x + 1` satırının ne yaptığını adım adım anlatabiliyorum",
@@ -134,9 +134,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "",
-    "text": "Yarına hazırlık — Cuma CS 1001 lab dersi. CS 1001 (Operators & conditionals (decision making)): LMS ders notunu oku, örnekleri kendin yaz.",
+    "text": "Yarına hazırlık — Cuma CS 1001 lab dersi. CS 1001 (Chapter 4: Loops (while, for, range)): LMS ders notunu oku, örnekleri kendin yaz.",
     "steps": [
-     "Yarına hazırlık — Cuma CS 1001 lab dersi. CS 1001 (Operators & conditionals (decision making)): LMS ders notunu oku, örnekleri kendin yaz."
+     "Yarına hazırlık — Cuma CS 1001 lab dersi. CS 1001 (Chapter 4: Loops (while, for, range)): LMS ders notunu oku, örnekleri kendin yaz."
     ],
     "links": [],
     "how": [],
@@ -184,10 +184,10 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 2/43 — CS 1001, üni W1: 14 Eylül Pazartesi dersi (1/3). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 2/43 — CS 1001, üni W1: 14 Eylül Pazartesi dersi (1/3). Konu: Introduction to computers and programming. LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
      "Telafi 2/43 — CS 1001, üni W1: 14 Eylül Pazartesi dersi (1/3).",
-     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
+     "Konu: Introduction to computers and programming.",
      "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır.",
      "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
@@ -287,9 +287,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "",
-    "text": "Bugünün tekrarı (üni W4) — önce LMS özetlerini oku. Matematik I (Applications of differentiation: max/min, mean value theorem): dersteki örnekleri bakmadan yeniden çöz + 5 problem; Fizik I (Vectors: components, addition, scalar multiplication): dersteki örnekleri bakmadan çöz + 4 problem; CS 1001 (Operators & conditionals (decision making)): son dersin örnek kodunu bakmadan yeniden yaz; lab ödevi varsa başla. Yanlışlar hata defterine.",
+    "text": "Bugünün tekrarı (üni W4) — önce LMS özetlerini oku. Matematik I (Applications of differentiation: max/min, mean value theorem): dersteki örnekleri bakmadan yeniden çöz + 5 problem; Fizik I (Vectors: components, addition, scalar multiplication): dersteki örnekleri bakmadan çöz + 4 problem; CS 1001 (Chapter 4: Loops (while, for, range)): son dersin örnek kodunu bakmadan yeniden yaz; lab ödevi varsa başla. Yanlışlar hata defterine.",
     "steps": [
-     "Bugünün tekrarı (üni W4) — önce LMS özetlerini oku. Matematik I (Applications of differentiation: max/min, mean value theorem): dersteki örnekleri bakmadan yeniden çöz + 5 problem; Fizik I (Vectors: components, addition, scalar multiplication): dersteki örnekleri bakmadan çöz + 4 problem; CS 1001 (Operators & conditionals (decision making)): son dersin örnek kodunu bakmadan yeniden yaz; lab ödevi varsa başla. Yanlışlar hata defterine."
+     "Bugünün tekrarı (üni W4) — önce LMS özetlerini oku. Matematik I (Applications of differentiation: max/min, mean value theorem): dersteki örnekleri bakmadan yeniden çöz + 5 problem; Fizik I (Vectors: components, addition, scalar multiplication): dersteki örnekleri bakmadan çöz + 4 problem; CS 1001 (Chapter 4: Loops (while, for, range)): son dersin örnek kodunu bakmadan yeniden yaz; lab ödevi varsa başla. Yanlışlar hata defterine."
     ],
     "links": [
      [
@@ -514,10 +514,10 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 8/43 — CS 1001, üni W1: 17 Eylül Perşembe dersi (2/3). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 8/43 — CS 1001, üni W1: 17 Eylül Perşembe dersi (2/3). Konu: Introduction to computers and programming. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
      "Telafi 8/43 — CS 1001, üni W1: 17 Eylül Perşembe dersi (2/3).",
-     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
+     "Konu: Introduction to computers and programming.",
      "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
      "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
@@ -586,9 +586,9 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "",
-    "text": "Gelecek haftaya hazırlık (üni W5) — her dersin yeni konusuna videodan ve LMS özetinden kısa bir giriş yap, sorularını not al. Matematik I: Curve sketching, L'Hospital, optimization; Fizik I: Motion in two dimensions, projectile; Fizik II: Electric potential; CS 1001: Loops; CS 1011 (Etik): Binary representation: 2's complement, ASCII, strings; İngilizce: Process writing; passive voice.",
+    "text": "Gelecek haftaya hazırlık (üni W5) — her dersin yeni konusuna videodan ve LMS özetinden kısa bir giriş yap, sorularını not al. Matematik I: Curve sketching, L'Hospital, optimization; Fizik I: Motion in two dimensions, projectile; Fizik II: Electric potential; CS 1001: Loops (devam) + functions'a giriş (tahmini); CS 1011 (Etik): Binary representation: 2's complement, ASCII, strings; İngilizce: Process writing; passive voice.",
     "steps": [
-     "Gelecek haftaya hazırlık (üni W5) — her dersin yeni konusuna videodan ve LMS özetinden kısa bir giriş yap, sorularını not al. Matematik I: Curve sketching, L'Hospital, optimization; Fizik I: Motion in two dimensions, projectile; Fizik II: Electric potential; CS 1001: Loops; CS 1011 (Etik): Binary representation: 2's complement, ASCII, strings; İngilizce: Process writing; passive voice."
+     "Gelecek haftaya hazırlık (üni W5) — her dersin yeni konusuna videodan ve LMS özetinden kısa bir giriş yap, sorularını not al. Matematik I: Curve sketching, L'Hospital, optimization; Fizik I: Motion in two dimensions, projectile; Fizik II: Electric potential; CS 1001: Loops (devam) + functions'a giriş (tahmini); CS 1011 (Etik): Binary representation: 2's complement, ASCII, strings; İngilizce: Process writing; passive voice."
     ],
     "links": [
      [
@@ -665,10 +665,10 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 11/43 — CS 1001, üni W1: 18 Eylül Cuma dersi (3/3). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 11/43 — CS 1001, üni W1: 18 Eylül Cuma dersi (3/3). Konu: Introduction to computers and programming. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
      "Telafi 11/43 — CS 1001, üni W1: 18 Eylül Cuma dersi (3/3).",
-     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
+     "Konu: Introduction to computers and programming.",
      "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
      "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
@@ -712,10 +712,10 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 13/43 — CS 1001, üni W2: 21 Eylül Pazartesi dersi (1/3). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 13/43 — CS 1001, üni W2: 21 Eylül Pazartesi dersi (1/3). Konu: Data types, variables, input/output, casting. LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
      "Telafi 13/43 — CS 1001, üni W2: 21 Eylül Pazartesi dersi (1/3).",
-     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
+     "Konu: Data types, variables, input/output, casting.",
      "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır.",
      "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
@@ -790,7 +790,7 @@
   },
   "assignment": "Guided Assignment 1 — MIT 6.100L Problem Set 1 (birikim/tasarruf hesapları; döngü + koşul). PDF'teki adımları takip et, her fonksiyonu önce kağıtta tasarla. Süre: Cumartesi 2 blok + gerekirse Pazar review bloğunun 30 dk'sı.",
   "project": "Project yok",
-  "uni": "CS 1001 (üni W5): Loops — bootcamp bu hafta aynı konuda; okul anlatımını dinle, bootcamp problem setine ağırlık ver. Matematik I: Curve sketching, L'Hospital, optimization. Fizik I: Motion in two dimensions, projectile. Fizik II: Electric potential (LMS'te syllabus yok, tahmini). İngilizce: Process writing; passive voice. Etik: Binary representation: 2's complement, ASCII, strings. Her üniversite bloğunda o haftanın Türkçe videosu linkli (BUders / Rehber Mühendis / Akkaya / Demirtaş).",
+  "uni": "CS 1001 (üni W5): Loops (devam) + functions'a giriş (tahmini) — bootcamp bu hafta aynı konuda; okul anlatımını dinle, bootcamp problem setine ağırlık ver. Matematik I: Curve sketching, L'Hospital, optimization. Fizik I: Motion in two dimensions, projectile. Fizik II: Electric potential (LMS'te syllabus yok, tahmini). İngilizce: Process writing; passive voice. Etik: Binary representation: 2's complement, ASCII, strings. Her üniversite bloğunda o haftanın Türkçe videosu linkli (BUders / Rehber Mühendis / Akkaya / Demirtaş).",
   "gate": [
    "while ve for arasında ne zaman hangisini seçeceğimi gerekçesiyle söyleyebiliyorum",
    "Bir döngüyü 5 iterasyon boyunca kağıtta doğru trace edebiliyorum",
@@ -847,9 +847,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "",
-    "text": "Bugünün tekrarı (üni W5) — önce LMS özetlerini oku. CS 1011 (Etik) (Binary representation: 2's complement, ASCII, strings): ana kavramları bakmadan 5 madde yaz, LMS özetiyle karşılaştır; CS 1001 (Loops): son dersin örnek kodunu bakmadan yeniden yaz; lab ödevi varsa başla. CS 1001: bootcamp bu hafta aynı konuda, problem setleri birbirini tamamlar. Yanlışlar hata defterine.",
+    "text": "Bugünün tekrarı (üni W5) — önce LMS özetlerini oku. CS 1011 (Etik) (Binary representation: 2's complement, ASCII, strings): ana kavramları bakmadan 5 madde yaz, LMS özetiyle karşılaştır; CS 1001 (Loops (devam) + functions'a giriş (tahmini)): son dersin örnek kodunu bakmadan yeniden yaz; lab ödevi varsa başla. CS 1001: bootcamp bu hafta aynı konuda, problem setleri birbirini tamamlar. Yanlışlar hata defterine.",
     "steps": [
-     "Bugünün tekrarı (üni W5) — önce LMS özetlerini oku. CS 1011 (Etik) (Binary representation: 2's complement, ASCII, strings): ana kavramları bakmadan 5 madde yaz, LMS özetiyle karşılaştır; CS 1001 (Loops): son dersin örnek kodunu bakmadan yeniden yaz; lab ödevi varsa başla. CS 1001: bootcamp bu hafta aynı konuda, problem setleri birbirini tamamlar. Yanlışlar hata defterine."
+     "Bugünün tekrarı (üni W5) — önce LMS özetlerini oku. CS 1011 (Etik) (Binary representation: 2's complement, ASCII, strings): ana kavramları bakmadan 5 madde yaz, LMS özetiyle karşılaştır; CS 1001 (Loops (devam) + functions'a giriş (tahmini)): son dersin örnek kodunu bakmadan yeniden yaz; lab ödevi varsa başla. CS 1001: bootcamp bu hafta aynı konuda, problem setleri birbirini tamamlar. Yanlışlar hata defterine."
     ],
     "links": [
      [
@@ -1119,10 +1119,10 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 19/43 — CS 1001, üni W2: 24 Eylül Perşembe dersi (2/3). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 19/43 — CS 1001, üni W2: 24 Eylül Perşembe dersi (2/3). Konu: Data types, variables, input/output, casting. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
      "Telafi 19/43 — CS 1001, üni W2: 24 Eylül Perşembe dersi (2/3).",
-     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
+     "Konu: Data types, variables, input/output, casting.",
      "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
      "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
@@ -1293,10 +1293,10 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 22/43 — CS 1001, üni W2: 25 Eylül Cuma dersi (3/3). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 22/43 — CS 1001, üni W2: 25 Eylül Cuma dersi (3/3). Konu: Data types, variables, input/output, casting. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
      "Telafi 22/43 — CS 1001, üni W2: 25 Eylül Cuma dersi (3/3).",
-     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
+     "Konu: Data types, variables, input/output, casting.",
      "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
      "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
@@ -1357,9 +1357,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "",
-    "text": "Yarına hazırlık — Cuma CS 1001 lab dersi. CS 1001 (Loops): LMS ders notunu oku, örnekleri kendin yaz.",
+    "text": "Yarına hazırlık — Cuma CS 1001 lab dersi. CS 1001 (Loops (devam) + functions'a giriş (tahmini)): LMS ders notunu oku, örnekleri kendin yaz.",
     "steps": [
-     "Yarına hazırlık — Cuma CS 1001 lab dersi. CS 1001 (Loops): LMS ders notunu oku, örnekleri kendin yaz."
+     "Yarına hazırlık — Cuma CS 1001 lab dersi. CS 1001 (Loops (devam) + functions'a giriş (tahmini)): LMS ders notunu oku, örnekleri kendin yaz."
     ],
     "links": [],
     "how": [],
@@ -1420,10 +1420,10 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 24/43 — CS 1001, üni W3: 28 Eylül Pazartesi dersi (1/3). Konu: Data types, variables, casting. LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 24/43 — CS 1001, üni W3: 28 Eylül Pazartesi dersi (1/3). Konu: Operators & conditionals (decision making). LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
      "Telafi 24/43 — CS 1001, üni W3: 28 Eylül Pazartesi dersi (1/3).",
-     "Konu: Data types, variables, casting.",
+     "Konu: Operators & conditionals (decision making).",
      "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır.",
      "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
@@ -1471,9 +1471,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "",
-    "text": "Bugünün tekrarı (üni W5) — önce LMS özetlerini oku. Matematik I (Curve sketching, L'Hospital, optimization): dersteki örnekleri bakmadan yeniden çöz + 5 problem; Fizik I (Motion in two dimensions, projectile): dersteki örnekleri bakmadan çöz + 4 problem; CS 1001 (Loops): son dersin örnek kodunu bakmadan yeniden yaz; lab ödevi varsa başla. Yanlışlar hata defterine.",
+    "text": "Bugünün tekrarı (üni W5) — önce LMS özetlerini oku. Matematik I (Curve sketching, L'Hospital, optimization): dersteki örnekleri bakmadan yeniden çöz + 5 problem; Fizik I (Motion in two dimensions, projectile): dersteki örnekleri bakmadan çöz + 4 problem; CS 1001 (Loops (devam) + functions'a giriş (tahmini)): son dersin örnek kodunu bakmadan yeniden yaz; lab ödevi varsa başla. Yanlışlar hata defterine.",
     "steps": [
-     "Bugünün tekrarı (üni W5) — önce LMS özetlerini oku. Matematik I (Curve sketching, L'Hospital, optimization): dersteki örnekleri bakmadan yeniden çöz + 5 problem; Fizik I (Motion in two dimensions, projectile): dersteki örnekleri bakmadan çöz + 4 problem; CS 1001 (Loops): son dersin örnek kodunu bakmadan yeniden yaz; lab ödevi varsa başla. Yanlışlar hata defterine."
+     "Bugünün tekrarı (üni W5) — önce LMS özetlerini oku. Matematik I (Curve sketching, L'Hospital, optimization): dersteki örnekleri bakmadan yeniden çöz + 5 problem; Fizik I (Motion in two dimensions, projectile): dersteki örnekleri bakmadan çöz + 4 problem; CS 1001 (Loops (devam) + functions'a giriş (tahmini)): son dersin örnek kodunu bakmadan yeniden yaz; lab ödevi varsa başla. Yanlışlar hata defterine."
     ],
     "links": [
      [
@@ -1731,10 +1731,10 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 30/43 — CS 1001, üni W3: 1 Ekim Perşembe dersi (2/3). Konu: Data types, variables, casting. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 30/43 — CS 1001, üni W3: 1 Ekim Perşembe dersi (2/3). Konu: Operators & conditionals (decision making). aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
      "Telafi 30/43 — CS 1001, üni W3: 1 Ekim Perşembe dersi (2/3).",
-     "Konu: Data types, variables, casting.",
+     "Konu: Operators & conditionals (decision making).",
      "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
      "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
@@ -1851,10 +1851,10 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 33/43 — CS 1001, üni W3: 2 Ekim Cuma dersi (3/3). Konu: Data types, variables, casting. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 33/43 — CS 1001, üni W3: 2 Ekim Cuma dersi (3/3). Konu: Operators & conditionals (decision making). aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
      "Telafi 33/43 — CS 1001, üni W3: 2 Ekim Cuma dersi (3/3).",
-     "Konu: Data types, variables, casting.",
+     "Konu: Operators & conditionals (decision making).",
      "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
      "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
@@ -1898,10 +1898,10 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 35/43 — CS 1001, üni W4: 5 Ekim Pazartesi dersi. Konu: Operators & conditionals (decision making). LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 35/43 — CS 1001, üni W4: 5 Ekim Pazartesi dersi. Konu: Chapter 4: Loops (while, for, range). LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
      "Telafi 35/43 — CS 1001, üni W4: 5 Ekim Pazartesi dersi.",
-     "Konu: Operators & conditionals (decision making).",
+     "Konu: Chapter 4: Loops (while, for, range).",
      "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır.",
      "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
@@ -1921,7 +1921,7 @@
   "month": 0,
   "semester": "fall",
   "badge": "KAMP — vize öncesi 1. hafta (bootcamp durdu, yalnızca üniversite)",
-  "plain": "Bu hafta bootcamp DURUR (Kaan kuralı: sınavdan 2 hafta önce kamp). Üni W6: CS 1001 Loops & functions (advanced control) · Matematik I Area/distance, definite integrals, Fundamental Theorem of Calculus · Fizik I Uniform circular motion, centripetal/tangential acceleration · İngilizce Space exploration; plagiarism; reflection paragraph · Etik Von Neumann architecture: machine instructions, fetch–decode–execute. Ağırlık sırası: Matematik I (vize %50, final %50) → Fizik I (%40/%60) → CS 1011 (%35/%50) → İngilizce (%40/%40) → CS 1001 (%30/%45) → Fizik II. Her blokta o konunun Türkçe videosu linkli; video izlemek çalışmak değildir — her videodan sonra en az 5 problem.",
+  "plain": "Bu hafta bootcamp DURUR (Kaan kuralı: sınavdan 2 hafta önce kamp). Üni W6: CS 1001 Functions (tahmini) · Matematik I Area/distance, definite integrals, Fundamental Theorem of Calculus · Fizik I Uniform circular motion, centripetal/tangential acceleration · İngilizce Space exploration; plagiarism; reflection paragraph · Etik Von Neumann architecture: machine instructions, fetch–decode–execute. Ağırlık sırası: Matematik I (vize %50, final %50) → Fizik I (%40/%60) → CS 1011 (%35/%50) → İngilizce (%40/%40) → CS 1001 (%30/%45) → Fizik II. Her blokta o konunun Türkçe videosu linkli; video izlemek çalışmak değildir — her videodan sonra en az 5 problem.",
   "goal": "Konu özeti: her konu için 1 sayfa özet + formül/kavram kartı; videoyu 1.25x izle, örnekte durdur, kendin çöz; sonra ders notundaki çözümlü örnekleri kapatıp yeniden çöz.",
   "why": "3.70 hedefi: sınavdan 2 hafta önce bootcamp durur; içerik haftaları ertelenir, kaybolmaz.",
   "topics": [],
@@ -1961,7 +1961,7 @@
   },
   "assignment": "Yok (kamp)",
   "project": "Yok (kamp)",
-  "uni": "Bu hafta bootcamp DURUR (Kaan kuralı: sınavdan 2 hafta önce kamp). Üni W6: CS 1001 Loops & functions (advanced control) · Matematik I Area/distance, definite integrals, Fundamental Theorem of Calculus · Fizik I Uniform circular motion, centripetal/tangential acceleration · İngilizce Space exploration; plagiarism; reflection paragraph · Etik Von Neumann architecture: machine instructions, fetch–decode–execute. Ağırlık sırası: Matematik I (vize %50, final %50) → Fizik I (%40/%60) → CS 1011 (%35/%50) → İngilizce (%40/%40) → CS 1001 (%30/%45) → Fizik II. Her blokta o konunun Türkçe videosu linkli; video izlemek çalışmak değildir — her videodan sonra en az 5 problem.",
+  "uni": "Bu hafta bootcamp DURUR (Kaan kuralı: sınavdan 2 hafta önce kamp). Üni W6: CS 1001 Functions (tahmini) · Matematik I Area/distance, definite integrals, Fundamental Theorem of Calculus · Fizik I Uniform circular motion, centripetal/tangential acceleration · İngilizce Space exploration; plagiarism; reflection paragraph · Etik Von Neumann architecture: machine instructions, fetch–decode–execute. Ağırlık sırası: Matematik I (vize %50, final %50) → Fizik I (%40/%60) → CS 1011 (%35/%50) → İngilizce (%40/%40) → CS 1001 (%30/%45) → Fizik II. Her blokta o konunun Türkçe videosu linkli; video izlemek çalışmak değildir — her videodan sonra en az 5 problem.",
   "gate": [
    "Her günün 3–4 üniversite bloğu yapıldı",
    "Hata defteri güncel",
@@ -2019,9 +2019,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "",
-    "text": "CS 1001 — vize kampı, Konu özeti (W3: Data types, variables, casting; W4: Operators & conditionals (decision making); W5: Loops). LMS ders notlarını (Halil Özmen notes) ve slaytları oku; her örneği kapatıp kendin yaz, çalıştır; kavram kartı (tip, operatör, döngü, string/list metodu). Çıktı: 1 sayfa özet + kartlar.",
+    "text": "CS 1001 — vize kampı, Konu özeti (W1: Introduction to computers and programming; W2: Data types, variables, input/output, casting; W3: Operators & conditionals (decision making); W4: Chapter 4: Loops (while, for, range)). LMS ders notlarını (Halil Özmen notes) ve slaytları oku; her örneği kapatıp kendin yaz, çalıştır; kavram kartı (tip, operatör, döngü, string/list metodu). Çıktı: 1 sayfa özet + kartlar.",
     "steps": [
-     "CS 1001 — vize kampı, Konu özeti (W3: Data types, variables, casting; W4: Operators & conditionals (decision making); W5: Loops). LMS ders notlarını (Halil Özmen notes) ve slaytları oku; her örneği kapatıp kendin yaz, çalıştır; kavram kartı (tip, operatör, döngü, string/list metodu). Çıktı: 1 sayfa özet + kartlar."
+     "CS 1001 — vize kampı, Konu özeti (W1: Introduction to computers and programming; W2: Data types, variables, input/output, casting; W3: Operators & conditionals (decision making); W4: Chapter 4: Loops (while, for, range)). LMS ders notlarını (Halil Özmen notes) ve slaytları oku; her örneği kapatıp kendin yaz, çalıştır; kavram kartı (tip, operatör, döngü, string/list metodu). Çıktı: 1 sayfa özet + kartlar."
     ],
     "links": [],
     "how": [],
@@ -2897,9 +2897,9 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "",
-    "text": "CS 1001 — vize kampı, Konu özeti (W6: Loops & functions (advanced control); W7: Functions deep dive; W8: Strings + QUIZ 1 (Strings'e kadar)). LMS ders notlarını (Halil Özmen notes) ve slaytları oku; her örneği kapatıp kendin yaz, çalıştır; kavram kartı (tip, operatör, döngü, string/list metodu). Çıktı: 1 sayfa özet + kartlar.",
+    "text": "CS 1001 — vize kampı, Konu özeti (W5: Loops (devam) + functions'a giriş (tahmini); W6: Functions (tahmini); W7: Functions deep dive (tahmini); W8: Strings + QUIZ 1 (Strings'e kadar)). LMS ders notlarını (Halil Özmen notes) ve slaytları oku; her örneği kapatıp kendin yaz, çalıştır; kavram kartı (tip, operatör, döngü, string/list metodu). Çıktı: 1 sayfa özet + kartlar.",
     "steps": [
-     "CS 1001 — vize kampı, Konu özeti (W6: Loops & functions (advanced control); W7: Functions deep dive; W8: Strings + QUIZ 1 (Strings'e kadar)). LMS ders notlarını (Halil Özmen notes) ve slaytları oku; her örneği kapatıp kendin yaz, çalıştır; kavram kartı (tip, operatör, döngü, string/list metodu). Çıktı: 1 sayfa özet + kartlar."
+     "CS 1001 — vize kampı, Konu özeti (W5: Loops (devam) + functions'a giriş (tahmini); W6: Functions (tahmini); W7: Functions deep dive (tahmini); W8: Strings + QUIZ 1 (Strings'e kadar)). LMS ders notlarını (Halil Özmen notes) ve slaytları oku; her örneği kapatıp kendin yaz, çalıştır; kavram kartı (tip, operatör, döngü, string/list metodu). Çıktı: 1 sayfa özet + kartlar."
     ],
     "links": [],
     "how": [],
@@ -2949,7 +2949,7 @@
   "month": 0,
   "semester": "fall",
   "badge": "KAMP — vize öncesi 2. hafta (bootcamp durdu, yalnızca üniversite)",
-  "plain": "Bu hafta bootcamp DURUR (Kaan kuralı: sınavdan 2 hafta önce kamp). Üni W7: CS 1001 Functions deep dive · Matematik I Area between curves, volume · Fizik I Laws of motion: Newton 1–2, force, mass · İngilizce Midterm practice (29 Ekim tatil) · Etik Registers (MAR/MDR/IR/PC); assemblers, higher-level languages. Ağırlık sırası: Matematik I (vize %50, final %50) → Fizik I (%40/%60) → CS 1011 (%35/%50) → İngilizce (%40/%40) → CS 1001 (%30/%45) → Fizik II. Her blokta o konunun Türkçe videosu linkli; video izlemek çalışmak değildir — her videodan sonra en az 5 problem.",
+  "plain": "Bu hafta bootcamp DURUR (Kaan kuralı: sınavdan 2 hafta önce kamp). Üni W7: CS 1001 Functions deep dive (tahmini) · Matematik I Area between curves, volume · Fizik I Laws of motion: Newton 1–2, force, mass · İngilizce Midterm practice (29 Ekim tatil) · Etik Registers (MAR/MDR/IR/PC); assemblers, higher-level languages. Ağırlık sırası: Matematik I (vize %50, final %50) → Fizik I (%40/%60) → CS 1011 (%35/%50) → İngilizce (%40/%40) → CS 1001 (%30/%45) → Fizik II. Her blokta o konunun Türkçe videosu linkli; video izlemek çalışmak değildir — her videodan sonra en az 5 problem.",
   "goal": "Soru çözümü: geçmiş/örnek sınav soruları ve bölüm sonu problemleri; süre tutmadan ama çözümü görmeden; her yanlış → hata defteri + ilgili videoyu tekrar.",
   "why": "3.70 hedefi: sınavdan 2 hafta önce bootcamp durur; içerik haftaları ertelenir, kaybolmaz.",
   "topics": [],
@@ -2989,7 +2989,7 @@
   },
   "assignment": "Yok (kamp)",
   "project": "Yok (kamp)",
-  "uni": "Bu hafta bootcamp DURUR (Kaan kuralı: sınavdan 2 hafta önce kamp). Üni W7: CS 1001 Functions deep dive · Matematik I Area between curves, volume · Fizik I Laws of motion: Newton 1–2, force, mass · İngilizce Midterm practice (29 Ekim tatil) · Etik Registers (MAR/MDR/IR/PC); assemblers, higher-level languages. Ağırlık sırası: Matematik I (vize %50, final %50) → Fizik I (%40/%60) → CS 1011 (%35/%50) → İngilizce (%40/%40) → CS 1001 (%30/%45) → Fizik II. Her blokta o konunun Türkçe videosu linkli; video izlemek çalışmak değildir — her videodan sonra en az 5 problem.",
+  "uni": "Bu hafta bootcamp DURUR (Kaan kuralı: sınavdan 2 hafta önce kamp). Üni W7: CS 1001 Functions deep dive (tahmini) · Matematik I Area between curves, volume · Fizik I Laws of motion: Newton 1–2, force, mass · İngilizce Midterm practice (29 Ekim tatil) · Etik Registers (MAR/MDR/IR/PC); assemblers, higher-level languages. Ağırlık sırası: Matematik I (vize %50, final %50) → Fizik I (%40/%60) → CS 1011 (%35/%50) → İngilizce (%40/%40) → CS 1001 (%30/%45) → Fizik II. Her blokta o konunun Türkçe videosu linkli; video izlemek çalışmak değildir — her videodan sonra en az 5 problem.",
   "gate": [
    "Her günün 3–4 üniversite bloğu yapıldı",
    "Hata defteri güncel",
@@ -3037,9 +3037,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "",
-    "text": "CS 1001 — vize kampı, Soru çözümü: Data types, variables, casting; Operators & conditionals (decision making) → bölüm sonu problemleri (en az 8) + geçmiş sınav soruları (LMS/üst sınıf/ödevler). geçmiş lab ödevlerini ve ders örneklerini bakmadan yeniden yaz; eski quiz/vize soruları (üst sınıf/LMS); her hata → hata defteri.",
+    "text": "CS 1001 — vize kampı, Soru çözümü: Introduction to computers and programming; Data types, variables, input/output, casting → bölüm sonu problemleri (en az 8) + geçmiş sınav soruları (LMS/üst sınıf/ödevler). geçmiş lab ödevlerini ve ders örneklerini bakmadan yeniden yaz; eski quiz/vize soruları (üst sınıf/LMS); her hata → hata defteri.",
     "steps": [
-     "CS 1001 — vize kampı, Soru çözümü: Data types, variables, casting; Operators & conditionals (decision making) → bölüm sonu problemleri (en az 8) + geçmiş sınav soruları (LMS/üst sınıf/ödevler). geçmiş lab ödevlerini ve ders örneklerini bakmadan yeniden yaz; eski quiz/vize soruları (üst sınıf/LMS); her hata → hata defteri."
+     "CS 1001 — vize kampı, Soru çözümü: Introduction to computers and programming; Data types, variables, input/output, casting → bölüm sonu problemleri (en az 8) + geçmiş sınav soruları (LMS/üst sınıf/ödevler). geçmiş lab ödevlerini ve ders örneklerini bakmadan yeniden yaz; eski quiz/vize soruları (üst sınıf/LMS); her hata → hata defteri."
     ],
     "links": [],
     "how": [],
@@ -3606,9 +3606,9 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "",
-    "text": "CS 1001 — vize kampı, Soru çözümü: Loops; Loops & functions (advanced control) → bölüm sonu problemleri (en az 8) + geçmiş sınav soruları (LMS/üst sınıf/ödevler). geçmiş lab ödevlerini ve ders örneklerini bakmadan yeniden yaz; eski quiz/vize soruları (üst sınıf/LMS); her hata → hata defteri.",
+    "text": "CS 1001 — vize kampı, Soru çözümü: Operators & conditionals (decision making); Chapter 4: Loops (while, for, range) → bölüm sonu problemleri (en az 8) + geçmiş sınav soruları (LMS/üst sınıf/ödevler). geçmiş lab ödevlerini ve ders örneklerini bakmadan yeniden yaz; eski quiz/vize soruları (üst sınıf/LMS); her hata → hata defteri.",
     "steps": [
-     "CS 1001 — vize kampı, Soru çözümü: Loops; Loops & functions (advanced control) → bölüm sonu problemleri (en az 8) + geçmiş sınav soruları (LMS/üst sınıf/ödevler). geçmiş lab ödevlerini ve ders örneklerini bakmadan yeniden yaz; eski quiz/vize soruları (üst sınıf/LMS); her hata → hata defteri."
+     "CS 1001 — vize kampı, Soru çözümü: Operators & conditionals (decision making); Chapter 4: Loops (while, for, range) → bölüm sonu problemleri (en az 8) + geçmiş sınav soruları (LMS/üst sınıf/ödevler). geçmiş lab ödevlerini ve ders örneklerini bakmadan yeniden yaz; eski quiz/vize soruları (üst sınıf/LMS); her hata → hata defteri."
     ],
     "links": [],
     "how": [],
@@ -3793,9 +3793,9 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "",
-    "text": "CS 1001 — VİZE HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W3, W4, W5, W6, W7, W8.",
+    "text": "CS 1001 — VİZE HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W1, W2, W3, W4, W5, W6, W7, W8.",
     "steps": [
-     "CS 1001 — VİZE HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W3, W4, W5, W6, W7, W8."
+     "CS 1001 — VİZE HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W1, W2, W3, W4, W5, W6, W7, W8."
     ],
     "links": [],
     "how": [],
@@ -3988,9 +3988,9 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "",
-    "text": "CS 1001 — VİZE HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W3, W4, W5, W6, W7, W8.",
+    "text": "CS 1001 — VİZE HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W1, W2, W3, W4, W5, W6, W7, W8.",
     "steps": [
-     "CS 1001 — VİZE HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W3, W4, W5, W6, W7, W8."
+     "CS 1001 — VİZE HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W1, W2, W3, W4, W5, W6, W7, W8."
     ],
     "links": [],
     "how": [],
@@ -4337,9 +4337,9 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "",
-    "text": "CS 1001 — VİZE HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W3, W4, W5, W6, W7, W8.",
+    "text": "CS 1001 — VİZE HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W1, W2, W3, W4, W5, W6, W7, W8.",
     "steps": [
-     "CS 1001 — VİZE HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W3, W4, W5, W6, W7, W8."
+     "CS 1001 — VİZE HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W1, W2, W3, W4, W5, W6, W7, W8."
     ],
     "links": [],
     "how": [],
@@ -4446,9 +4446,9 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "",
-    "text": "CS 1001 — VİZE HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W3, W4, W5, W6, W7, W8.",
+    "text": "CS 1001 — VİZE HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W1, W2, W3, W4, W5, W6, W7, W8.",
     "steps": [
-     "CS 1001 — VİZE HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W3, W4, W5, W6, W7, W8."
+     "CS 1001 — VİZE HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W1, W2, W3, W4, W5, W6, W7, W8."
     ],
     "links": [],
     "how": [],
@@ -8893,9 +8893,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "",
-    "text": "CS 1001 — final kampı, Konu özeti (W9: Strings & lists + MIDTERM (Lists'e kadar, %30); W10: Lists; W11: Tuples; W12: Sets; W13: Dictionaries + QUIZ 2 (Dictionaries'e kadar); W14: File I/O (persistence); W15: Dönem sonu / final hazırlığı). LMS ders notlarını (Halil Özmen notes) ve slaytları oku; her örneği kapatıp kendin yaz, çalıştır; kavram kartı (tip, operatör, döngü, string/list metodu). Çıktı: 1 sayfa özet + kartlar.",
+    "text": "CS 1001 — final kampı, Konu özeti (W9: Strings & lists + MIDTERM (Lists'e kadar, %30); W10: Lists; W11: Tuples; W12: Sets; W13: Dictionaries + QUIZ 2 (Dictionaries'e kadar); W14: File I/O (persistence); W15: Dönem sonu / final hazırlığı; W1: Introduction to computers and programming). LMS ders notlarını (Halil Özmen notes) ve slaytları oku; her örneği kapatıp kendin yaz, çalıştır; kavram kartı (tip, operatör, döngü, string/list metodu). Çıktı: 1 sayfa özet + kartlar.",
     "steps": [
-     "CS 1001 — final kampı, Konu özeti (W9: Strings & lists + MIDTERM (Lists'e kadar, %30); W10: Lists; W11: Tuples; W12: Sets; W13: Dictionaries + QUIZ 2 (Dictionaries'e kadar); W14: File I/O (persistence); W15: Dönem sonu / final hazırlığı). LMS ders notlarını (Halil Özmen notes) ve slaytları oku; her örneği kapatıp kendin yaz, çalıştır; kavram kartı (tip, operatör, döngü, string/list metodu). Çıktı: 1 sayfa özet + kartlar."
+     "CS 1001 — final kampı, Konu özeti (W9: Strings & lists + MIDTERM (Lists'e kadar, %30); W10: Lists; W11: Tuples; W12: Sets; W13: Dictionaries + QUIZ 2 (Dictionaries'e kadar); W14: File I/O (persistence); W15: Dönem sonu / final hazırlığı; W1: Introduction to computers and programming). LMS ders notlarını (Halil Özmen notes) ve slaytları oku; her örneği kapatıp kendin yaz, çalıştır; kavram kartı (tip, operatör, döngü, string/list metodu). Çıktı: 1 sayfa özet + kartlar."
     ],
     "links": [],
     "how": [],
@@ -9662,9 +9662,9 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "",
-    "text": "CS 1001 — final kampı, Konu özeti (W3: Data types, variables, casting; W4: Operators & conditionals (decision making); W5: Loops; W6: Loops & functions (advanced control); W7: Functions deep dive; W8: Strings + QUIZ 1 (Strings'e kadar)). LMS ders notlarını (Halil Özmen notes) ve slaytları oku; her örneği kapatıp kendin yaz, çalıştır; kavram kartı (tip, operatör, döngü, string/list metodu). Çıktı: 1 sayfa özet + kartlar.",
+    "text": "CS 1001 — final kampı, Konu özeti (W2: Data types, variables, input/output, casting; W3: Operators & conditionals (decision making); W4: Chapter 4: Loops (while, for, range); W5: Loops (devam) + functions'a giriş (tahmini); W6: Functions (tahmini); W7: Functions deep dive (tahmini); W8: Strings + QUIZ 1 (Strings'e kadar)). LMS ders notlarını (Halil Özmen notes) ve slaytları oku; her örneği kapatıp kendin yaz, çalıştır; kavram kartı (tip, operatör, döngü, string/list metodu). Çıktı: 1 sayfa özet + kartlar.",
     "steps": [
-     "CS 1001 — final kampı, Konu özeti (W3: Data types, variables, casting; W4: Operators & conditionals (decision making); W5: Loops; W6: Loops & functions (advanced control); W7: Functions deep dive; W8: Strings + QUIZ 1 (Strings'e kadar)). LMS ders notlarını (Halil Özmen notes) ve slaytları oku; her örneği kapatıp kendin yaz, çalıştır; kavram kartı (tip, operatör, döngü, string/list metodu). Çıktı: 1 sayfa özet + kartlar."
+     "CS 1001 — final kampı, Konu özeti (W2: Data types, variables, input/output, casting; W3: Operators & conditionals (decision making); W4: Chapter 4: Loops (while, for, range); W5: Loops (devam) + functions'a giriş (tahmini); W6: Functions (tahmini); W7: Functions deep dive (tahmini); W8: Strings + QUIZ 1 (Strings'e kadar)). LMS ders notlarını (Halil Özmen notes) ve slaytları oku; her örneği kapatıp kendin yaz, çalıştır; kavram kartı (tip, operatör, döngü, string/list metodu). Çıktı: 1 sayfa özet + kartlar."
     ],
     "links": [],
     "how": [],
@@ -10500,9 +10500,9 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "",
-    "text": "CS 1001 — final kampı, Soru çözümü: Dönem sonu / final hazırlığı; Data types, variables, casting → bölüm sonu problemleri (en az 8) + geçmiş sınav soruları (LMS/üst sınıf/ödevler). geçmiş lab ödevlerini ve ders örneklerini bakmadan yeniden yaz; eski quiz/vize soruları (üst sınıf/LMS); her hata → hata defteri.",
+    "text": "CS 1001 — final kampı, Soru çözümü: Dönem sonu / final hazırlığı; Introduction to computers and programming → bölüm sonu problemleri (en az 8) + geçmiş sınav soruları (LMS/üst sınıf/ödevler). geçmiş lab ödevlerini ve ders örneklerini bakmadan yeniden yaz; eski quiz/vize soruları (üst sınıf/LMS); her hata → hata defteri.",
     "steps": [
-     "CS 1001 — final kampı, Soru çözümü: Dönem sonu / final hazırlığı; Data types, variables, casting → bölüm sonu problemleri (en az 8) + geçmiş sınav soruları (LMS/üst sınıf/ödevler). geçmiş lab ödevlerini ve ders örneklerini bakmadan yeniden yaz; eski quiz/vize soruları (üst sınıf/LMS); her hata → hata defteri."
+     "CS 1001 — final kampı, Soru çözümü: Dönem sonu / final hazırlığı; Introduction to computers and programming → bölüm sonu problemleri (en az 8) + geçmiş sınav soruları (LMS/üst sınıf/ödevler). geçmiş lab ödevlerini ve ders örneklerini bakmadan yeniden yaz; eski quiz/vize soruları (üst sınıf/LMS); her hata → hata defteri."
     ],
     "links": [],
     "how": [],
@@ -10687,9 +10687,9 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "",
-    "text": "CS 1001 — FİNAL HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W9, W10, W11, W12, W13, W14, W15, W3.",
+    "text": "CS 1001 — FİNAL HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W9, W10, W11, W12, W13, W14, W15, W1.",
     "steps": [
-     "CS 1001 — FİNAL HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W9, W10, W11, W12, W13, W14, W15, W3."
+     "CS 1001 — FİNAL HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W9, W10, W11, W12, W13, W14, W15, W1."
     ],
     "links": [],
     "how": [],
@@ -10882,9 +10882,9 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "",
-    "text": "CS 1001 — FİNAL HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W9, W10, W11, W12, W13, W14, W15, W3.",
+    "text": "CS 1001 — FİNAL HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W9, W10, W11, W12, W13, W14, W15, W1.",
     "steps": [
-     "CS 1001 — FİNAL HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W9, W10, W11, W12, W13, W14, W15, W3."
+     "CS 1001 — FİNAL HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W9, W10, W11, W12, W13, W14, W15, W1."
     ],
     "links": [],
     "how": [],
@@ -11231,9 +11231,9 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "",
-    "text": "CS 1001 — FİNAL HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W9, W10, W11, W12, W13, W14, W15, W3.",
+    "text": "CS 1001 — FİNAL HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W9, W10, W11, W12, W13, W14, W15, W1.",
     "steps": [
-     "CS 1001 — FİNAL HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W9, W10, W11, W12, W13, W14, W15, W3."
+     "CS 1001 — FİNAL HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W9, W10, W11, W12, W13, W14, W15, W1."
     ],
     "links": [],
     "how": [],
@@ -11340,9 +11340,9 @@
     "kind": "uni_study",
     "minutes": 90,
     "role": "",
-    "text": "CS 1001 — FİNAL HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W9, W10, W11, W12, W13, W14, W15, W3.",
+    "text": "CS 1001 — FİNAL HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W9, W10, W11, W12, W13, W14, W15, W1.",
     "steps": [
-     "CS 1001 — FİNAL HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W9, W10, W11, W12, W13, W14, W15, W3."
+     "CS 1001 — FİNAL HAFTASI, Deneme + sınav: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). zamanlı deneme: 5 kod yazma + 5 'çıktı ne olur' sorusu (kağıtta trace); sınav günü sabah 30 dk kart tekrarı. Kapsam: W9, W10, W11, W12, W13, W14, W15, W1."
     ],
     "links": [],
     "how": [],
