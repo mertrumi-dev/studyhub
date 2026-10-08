@@ -47,9 +47,11 @@ def create_app():
     def week_of(s, d):
         return s.query(Week).filter(Week.start <= d).order_by(Week.start.desc()).first()
 
-    def is_lab_week(s, d):
-        w = week_of(s, d)
-        return bool(w and w.lab_week)
+    # İki lab dönüşümlü (iki haftada bir): hangi lab hangi hafta bayrağına bağlı.
+    LAB_FLAG = {"PHYL1001": "lab_week", "PHYL1002": "lab2_week"}
+
+    def lab_on(w, code):
+        return bool(w and getattr(w, LAB_FLAG.get(code, "lab_week")))
 
     def ser_block(b):
         return dict(id=b.id, week_n=b.week_n, date=b.on_date.isoformat(), weekday=b.weekday, kind=b.kind, time=b.time, minutes=b.minutes, role=b.role, text=b.text,
@@ -79,11 +81,12 @@ def create_app():
     def day_payload(s, d):
         wd = d.weekday()
         uw = uni_week_of(s, d)
-        lab = is_lab_week(s, d)
-        slots = s.query(ClassSlot).filter_by(weekday=wd, active=True).order_by(ClassSlot.start).all()
+        wk = week_of(s, d)
+        holiday = s.query(Block.id).filter_by(on_date=d, kind="holiday").first() is not None   # resmi tatil: ders/lab yok
+        slots = [] if holiday else s.query(ClassSlot).filter_by(weekday=wd, active=True).order_by(ClassSlot.start).all()
         classes = []
         for sl in slots:
-            if sl.biweekly and not lab:
+            if sl.biweekly and not lab_on(wk, sl.course_code):
                 continue
             c = s.query(Course).filter_by(code=sl.course_code).one_or_none()
             att = s.query(Attendance).filter_by(slot_id=sl.id, on_date=d).one_or_none()
@@ -99,9 +102,11 @@ def create_app():
         for b in blocks:
             if b["kind"] == "uni_study":
                 b["materials"] = materials_for(s, b["text"], cache)
-        w = week_of(s, d)
+        w = wk
+        lab_today = [c["code"] for c in classes if c["biweekly"]]
+        labs_week = [n for code, n in (("PHYL1001", "Fizik I Lab (Pzt)"), ("PHYL1002", "Fizik II Lab (Per)")) if lab_on(w, code)]
         first = setting(s, "plan_start", None) or (lambda m: m.isoformat() if m else None)(s.query(func.min(Week.start)).scalar())
-        return dict(date=d.isoformat(), dayname=DAYNAMES[wd], plan_start=first, uni_week=uw, lab_week=lab, week_n=w.n if w else None, week_title=w.title if w else None, classes=classes, blocks=blocks)
+        return dict(date=d.isoformat(), dayname=DAYNAMES[wd], plan_start=first, uni_week=uw, lab_week=bool(labs_week), labs_week=labs_week, lab_today=lab_today, week_n=w.n if w else None, week_title=w.title if w else None, classes=classes, blocks=blocks)
 
     # ---------- sağlık kontrolü (şifresiz; yalnızca sayılar, gizli bilgi yok) ----------
     @app.get("/healthz")
@@ -148,7 +153,7 @@ def create_app():
         review = None if not rv else dict(hours=rv.hours, problems=rv.problems, hard=rv.hard, cannot=rv.cannot, errors=rv.errors, gate=rv.gate, scores=rv.scores or {})
         return jsonify(dict(n=w.n, title=w.title, dates=w.dates, start=w.start.isoformat(), badge=w.badge, month=w.month, plain=w.plain, goal=w.goal, why=w.why,
                             topics=w.topics, resources=w.resources, practice=w.practice, counts=w.counts, assignment=w.assignment, project=w.project, uni=w.uni,
-                            gate=[dict(idx=i, text=g, checked=bool(gates.get(i))) for i, g in enumerate(w.gate or [])], lab_week=bool(w.lab_week), review=review, days=days,
+                            gate=[dict(idx=i, text=g, checked=bool(gates.get(i))) for i, g in enumerate(w.gate or [])], lab_week=bool(w.lab_week), lab2_week=bool(w.lab2_week), review=review, days=days,
                             kind=w.kind or "content", prev_n=(lambda p: p.n if p else None)(s.query(Week).filter(Week.start < w.start).order_by(Week.start.desc()).first()),
                             next_n=(lambda p: p.n if p else None)(s.query(Week).filter(Week.start > w.start).order_by(Week.start.asc()).first()),
                             total=s.query(Week).count()))
@@ -164,7 +169,11 @@ def create_app():
     @app.post("/api/week/<int:n>/lab")
     @auth_required
     def api_week_lab(n):
-        s = SessionLocal(); w = s.get(Week, n); w.lab_week = bool(request.json.get("lab_week")); s.commit()
+        s = SessionLocal(); w = s.get(Week, n); j = request.json or {}
+        for k in ("lab_week", "lab2_week"):
+            if k in j:
+                setattr(w, k, bool(j[k]))
+        s.commit()
         return jsonify(ok=True)
 
     @app.post("/api/block/<int:bid>")

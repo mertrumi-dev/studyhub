@@ -68,7 +68,8 @@ class Week(Base):
     project = Column(Text)
     uni = Column(Text)
     gate = Column(JSON)
-    lab_week = Column(Boolean, default=False)
+    lab_week = Column(Boolean, default=False)                  # Fizik I Lab (Pzt, PHYL1001) bu hafta var mı
+    lab2_week = Column(Boolean, default=False)                 # Fizik II Lab (Per, PHYL1002) bu hafta var mı — iki lab dönüşümlü
     kind = Column(String(10), default="content")               # content | camp (vize/final kampı: bootcamp durur)
 
 

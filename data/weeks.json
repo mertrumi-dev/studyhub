@@ -78,6 +78,7 @@
    "SyntaxError, NameError, TypeError mesajlarından hatanın satırını ve nedenini buluyorum"
   ],
   "lab_default": true,
+  "lab2_default": false,
   "catchup": "<strong>İki haftalık ağır telafi — 8 Ekim'den önceki bütün dersler (14 Eylül – 7 Ekim, 37 ders saati).</strong> Program 8 Ekim Perşembe başladı; bootcamp Hafta 1 de bugün başlıyor. Kaçırılan her teorik ders ayrı bir \"Telafi\" görevi (lablar hariç), işlendiği sırayla; saat yok, o gün içinde bitir.\n<ul>\n<li><strong>8–19 Ekim:</strong> günde 2–4 ders (Perşembe 2, hafta içi 3, hafta sonu 4).</li>\n<li><strong>20–21 Ekim:</strong> her derse W1–W4 kapalı kitap kontrolü (günde 3).</li>\n<li><strong>İlk gün (8 Ekim) ilk iş, 20 dk:</strong> LMS'te her dersin duyurularını ve OBS devamsızlığı kontrol et; kaçırılan quiz/ödev varsa hocaya yaz. Açık ödevler Ödevler sekmesinde.</li>\n</ul>",
   "blocks": [
    {
@@ -798,6 +799,7 @@
    "Lecture 4'teki guess-and-check fikrini kendi örneğimle açıklayabiliyorum"
   ],
   "lab_default": false,
+  "lab2_default": true,
   "catchup": "<strong>Telafi devam ediyor:</strong> 12–18 Ekim her gün 3–4 kaçırılan ders (hafta sonu 4). 19 Ekim son dersler, 20–21 Ekim kapalı kitap kontrolleri; doğru çıkmayan konu hata defterine ve vize kampı görevlerine girer.",
   "blocks": [
    {
@@ -1966,6 +1968,7 @@
    "Sınav programına göre sıra güncellendi"
   ],
   "lab_default": true,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -2993,6 +2996,7 @@
    "Sınav programına göre sıra güncellendi"
   ],
   "lab_default": false,
+  "lab2_default": true,
   "catchup": null,
   "blocks": [
    {
@@ -3701,6 +3705,7 @@
    "Sınav programına göre sıra güncellendi"
   ],
   "lab_default": true,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -4555,6 +4560,7 @@
    "Hafta 1–2 konularında retrieval testinden %80+ alıyorum"
   ],
   "lab_default": false,
+  "lab2_default": true,
   "catchup": null,
   "blocks": [
    {
@@ -5261,6 +5267,7 @@
    "Checkpoint 1'den ≥ %75 aldım"
   ],
   "lab_default": true,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -5971,6 +5978,7 @@
    "Assignment 5 çalışıyor ve her fonksiyonun tek işi var"
   ],
   "lab_default": false,
+  "lab2_default": true,
   "catchup": null,
   "blocks": [
    {
@@ -6673,6 +6681,7 @@
    "Assignment 6 çalışıyor; her fonksiyonun 'değiştiriyor mu' tablosu doğru"
   ],
   "lab_default": true,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -7381,6 +7390,7 @@
    "with open(...) neden tercih edilir, açıklayabiliyorum"
   ],
   "lab_default": false,
+  "lab2_default": true,
   "catchup": null,
   "blocks": [
    {
@@ -8100,6 +8110,7 @@
    "Checkpoint 2'den ≥ %75 aldım"
   ],
   "lab_default": true,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -8831,6 +8842,7 @@
    "Sınav programına göre sıra güncellendi"
   ],
   "lab_default": false,
+  "lab2_default": true,
   "catchup": null,
   "blocks": [
    {
@@ -9749,6 +9761,7 @@
    "Sınav programına göre sıra güncellendi"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -10586,6 +10599,7 @@
    "Sınav programına göre sıra güncellendi"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -11425,6 +11439,7 @@
    "Sınav programına göre sıra güncellendi"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -12041,6 +12056,7 @@
    "Derleyici hata mesajından satır ve nedeni bulup düzeltebiliyorum"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -12475,6 +12491,7 @@
    "Caesar'ı bakmadan yazabiliyorum (ASCII aritmetiğiyle)"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -12898,6 +12915,7 @@
    "swap fonksiyonunu pointer ile bakmadan yazabiliyorum"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -13313,6 +13331,7 @@
    "Checkpoint 3'ten ≥ %75 aldım"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -13707,6 +13726,7 @@
    "1 milyon elemanda linear vs binary search adım sayısını tahmin edebiliyorum"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -14184,6 +14204,7 @@
    "Assignment 12 süre tablosu ve açıklaması hazır; C sürümü ASan temiz"
   ],
   "lab_default": true,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -14808,6 +14829,7 @@
    "Assignment 13 çalışıyor; undo/redo 10 komutluk senaryoda doğru"
   ],
   "lab_default": false,
+  "lab2_default": true,
   "catchup": null,
   "blocks": [
    {
@@ -15375,6 +15397,7 @@
    "Assignment 14 doğru sayıyor ve dict sürümüyle sonucu aynı"
   ],
   "lab_default": true,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -15889,6 +15912,7 @@
    "Bir önermenin truth table'ını çıkarıp ∀/∃ ifadelerini Türkçeye çevirebiliyorum"
   ],
   "lab_default": false,
+  "lab2_default": true,
   "catchup": null,
   "blocks": [
    {
@@ -16489,6 +16513,7 @@
    "Bir ispatı 'neden yeterli/yetersiz' diye eleştirebiliyorum"
   ],
   "lab_default": true,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -17065,6 +17090,7 @@
    "Sınav programına göre sıra güncellendi"
   ],
   "lab_default": false,
+  "lab2_default": true,
   "catchup": null,
   "blocks": [
    {
@@ -17541,6 +17567,7 @@
    "Sınav programına göre sıra güncellendi"
   ],
   "lab_default": true,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -18017,6 +18044,7 @@
    "Sınav programına göre sıra güncellendi"
   ],
   "lab_default": false,
+  "lab2_default": true,
   "catchup": null,
   "blocks": [
    {
@@ -18627,6 +18655,7 @@
    "Big-O'nun formal tanımını (c, n₀) yazıp bir örnekte gösterebiliyorum"
   ],
   "lab_default": true,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -19203,6 +19232,7 @@
    "Soyutlama haritasını (gate → Python) 6 katmanla çizebiliyorum"
   ],
   "lab_default": false,
+  "lab2_default": true,
   "catchup": null,
   "blocks": [
    {
@@ -19736,6 +19766,7 @@
    "PATH'in ne olduğunu ve `which python3`'ün ne yaptığını söyleyebiliyorum"
   ],
   "lab_default": true,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -20333,6 +20364,7 @@
    "git log --oneline --graph çıktısını okuyabiliyorum"
   ],
   "lab_default": false,
+  "lab2_default": true,
   "catchup": null,
   "blocks": [
    {
@@ -20855,6 +20887,7 @@
    "Bandit 25'e kadar geldim"
   ],
   "lab_default": true,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -21372,6 +21405,7 @@
    "Sınav programına göre sıra güncellendi"
   ],
   "lab_default": false,
+  "lab2_default": true,
   "catchup": null,
   "blocks": [
    {
@@ -21848,6 +21882,7 @@
    "Sınav programına göre sıra güncellendi"
   ],
   "lab_default": true,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -22324,6 +22359,7 @@
    "Sınav programına göre sıra güncellendi"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -22920,6 +22956,7 @@
    "Sınav programına göre sıra güncellendi"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -23557,6 +23594,7 @@
    "Checkpoint 6'dan ≥ %75 aldım"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -23971,6 +24009,7 @@
    "'connection refused' ile 'timeout' farkını teşhis edebiliyorum"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -24426,6 +24465,7 @@
    "http.server ile GET+POST işleyen bir endpoint yazabiliyorum"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -24884,6 +24924,7 @@
    "psql'de tabloları listeleyip yapısını görebiliyorum"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -25327,6 +25368,7 @@
    "Checkpoint 7'den ≥ %75 aldım"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -25753,6 +25795,7 @@
    "Assignment 15 validator'dan temiz geçiyor ve 3 sayfa ortak CSS kullanıyor"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -26153,6 +26196,7 @@
    "Tam Checkpoint 7'den ≥ %75 aldım"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -26569,6 +26613,7 @@
    "Bir array'i sayısal olarak doğru sıralayabiliyorum (comparator)"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -26985,6 +27030,7 @@
    "Checkpoint 8'den ≥ %75 aldım"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -27427,6 +27473,7 @@
    "8 kullanıcı hikayesinin her birinin kabul kriteri bir teste karşılık geliyor"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -27867,6 +27914,7 @@
    "docs/architecture.md'deki her modül için 'neden burada' sorusunu cevaplayabiliyorum"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -28279,6 +28327,7 @@
    "README'mi okuyan biri projeyi 10 dakikada çalıştırabiliyor (bir arkadaşınla dene)"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -28674,6 +28723,7 @@
    "2. sınıf güz programı için bootcamp bloklarını kaydırma planım hazır"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -28995,6 +29045,7 @@
    "07-plan.md'de Hafta 38–40 günlük hedefler ve kesme sırası var"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -29329,6 +29380,7 @@
    "Must 1 ve must 2 uçtan uca çalışıyor; her biri integration testli ve PR ile merge edildi"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -29654,6 +29706,7 @@
    "Kod self-review checklist'inden geçti (6 PR)"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
@@ -29981,6 +30034,7 @@
    "Retrospektif ve sonraki 6 ay planı yazıldı"
   ],
   "lab_default": false,
+  "lab2_default": false,
   "catchup": null,
   "blocks": [
    {
