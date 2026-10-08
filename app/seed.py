@@ -66,7 +66,8 @@ def seed(today=None):
             row.lab_week = bool(w.get("lab_default"))           # hafta başka tarihe kaydı: eski lab seçimi o tarihe aitti
             row.lab2_week = bool(w.get("lab2_default"))
         row.start = new_start
-        rows = s.query(Block).filter_by(week_n=w["n"]).all()
+        # "a<id>" anahtarlı bloklar plandan değil, "Katılmadım" işaretinden gelen telafiler (app.auto_catchup): seed dokunmaz.
+        rows = [r for r in s.query(Block).filter_by(week_n=w["n"]).all() if not str(r.time or "").startswith("a")]
         # Plan baştan kurulunca (reset) görevlerin sırası/numarası değişebilir. Bitti/notlu/saati değişmiş bir blok, aynı göreve
         # (numarası hariç aynı metin) taşınır; başka bir görevin üzerine asla yazılmaz (yoksa "bitti" işareti yanlış göreve geçer).
         # Yeni planda karşılığı olmayan böyle bloklar silinmez; anahtarı "k<id>" yapılır ki sonraki seed'lerde plan bloğuyla çakışmasın.

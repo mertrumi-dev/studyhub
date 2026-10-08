@@ -263,10 +263,14 @@
       if (att) {
         const box = att.parentElement, yes = att.classList.contains('yes');
         const val = att.getAttribute('aria-pressed') === 'true' ? null : yes;     // aynı düğmeye tekrar basınca geri al
-        if (await save('/api/attendance', { slot_id: +box.dataset.slot, date: box.dataset.date, attended: val })) {
-          $('.yes', box).setAttribute('aria-pressed', val === true); $('.no', box).setAttribute('aria-pressed', val === false);
-          const c = state.day.classes.find(x => x.slot_id === +box.dataset.slot); if (c) c.attended = val;
-        }
+        let r;
+        try { r = await api('/api/attendance', { slot_id: +box.dataset.slot, date: box.dataset.date, attended: val }); }
+        catch (err) { toast('Kaydedilemedi: ' + err.message); return; }
+        // Katılmadım → sunucu o ders için telafi görevi açar (katıldım/geri al → bitmemişse siler); liste yeniden çizilir.
+        const msg = { added: 'Telafi görevi eklendi', removed: 'Telafi görevi kaldırıldı', planned: 'Bu ders zaten telafi planında' }[r && r.catchup];
+        if (msg) { toast(msg); renderToday(state.day.date); return; }
+        $('.yes', box).setAttribute('aria-pressed', val === true); $('.no', box).setAttribute('aria-pressed', val === false);
+        const c = state.day.classes.find(x => x.slot_id === +box.dataset.slot); if (c) c.attended = val;
         return;
       }
       const hwd = e.target.closest('[data-hwdone]');
