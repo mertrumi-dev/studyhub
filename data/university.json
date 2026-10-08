@@ -185,11 +185,13 @@
  ],
  "syllabus": {
   "CS1001": {
-   "3": "Data types, variables, casting",
-   "4": "Operators & conditionals (decision making)",
-   "5": "Loops",
-   "6": "Loops & functions (advanced control)",
-   "7": "Functions deep dive",
+   "1": "Introduction to computers and programming",
+   "2": "Data types, variables, input/output, casting",
+   "3": "Operators & conditionals (decision making)",
+   "4": "Chapter 4: Loops (while, for, range)",
+   "5": "Loops (devam) + functions'a giriş (tahmini)",
+   "6": "Functions (tahmini)",
+   "7": "Functions deep dive (tahmini)",
    "8": "Strings + QUIZ 1 (Strings'e kadar)",
    "9": "Strings & lists + MIDTERM (Lists'e kadar, %30)",
    "10": "Lists",
