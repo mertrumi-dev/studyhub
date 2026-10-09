@@ -79,58 +79,14 @@
   ],
   "lab_default": true,
   "lab2_default": false,
-  "catchup": "<strong>Önce telafi, sonra günlük düzen.</strong> 14 Eylül'den bu yana işlenen her teorik ders sırayla ayrı bir \"Telafi\" görevi (lablar hariç; kontrollerle 65 görev). Telafi sürerken işlenen yeni dersler de kuyruğa eklenir, kuyruk bugüne yetişince biter. Bu süre boyunca \"Bugünün tekrarı / Yarına hazırlık\" blokları yok: okul çalışma zamanının tamamı telafiye gider. Bootcamp aynen devam eder.\n<ul>\n<li><strong>Tempo (çok yoğun):</strong> günün bütün boş saatleri; ders ve bootcamp dışında 60 dk telafi + 15 dk mola, öğle ve akşam yemeğine 45 dk. Hafta içi 3–6, hafta sonu 5 telafi.</li>\n<li><strong>20–21 Ekim:</strong> her derse kapalı kitap kontrolü (W1–W6). <strong>21 Ekim Çarşamba</strong> telafi kapanır; 22 Ekim'den itibaren vize kampının günlük düzeni.</li>\n<li>Saatler öneridir: işin çıkarsa görevin saatini Bugün ekranından değiştir. Bir günü yetiştiremezsen kalan telafiler ertesi günün başında görünür; telafi bitmeden günlük tekrar/hazırlık açılmaz.</li>\n</ul>",
+  "catchup": "<strong>Önce telafi, sonra günlük düzen.</strong> 14 Eylül'den bu yana işlenen her teorik ders sırayla ayrı bir \"Telafi\" görevi (lablar hariç; kontrollerle 72 görev). Telafi sürerken işlenen yeni dersler de kuyruğa eklenir, kuyruk bugüne yetişince biter. Bu süre boyunca \"Bugünün tekrarı / Yarına hazırlık\" blokları yok: okul çalışma zamanının tamamı telafiye gider. Bootcamp aynen devam eder.\n<ul>\n<li><strong>Tempo (çok yoğun):</strong> günün bütün boş saatleri; ders ve bootcamp dışında 60 dk telafi + 15 dk mola, öğle ve akşam yemeğine 45 dk. Hafta içi 3–7, hafta sonu 2–8 telafi; ilk hafta sonu bootcamp Hafta 1 de var.</li>\n<li><strong>24 Ekim Cumartesi:</strong> her derse kapalı kitap kontrolü (W1–W6) ve telafi kapanır; 25 Ekim'den itibaren vize kampının günlük düzeni.</li>\n<li>Saatler öneridir: işin çıkarsa görevin saatini Bugün ekranından değiştir. Bir günü yetiştiremezsen kalan telafiler ertesi günün başında görünür; telafi bitmeden günlük tekrar/hazırlık açılmaz.</li>\n</ul>",
   "blocks": [
    {
-    "date": "2026-10-08",
-    "day": 3,
+    "date": "2026-10-10",
+    "day": 5,
     "time": "01",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "catchup",
-    "text": "Telafi 1/65 — CS 1011 (Etik), üni W1: 14 Eylül Pazartesi dersi. Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Abdullah Erhan Akkaya oynatma listesinin ilk videosuyla konuya giriş yapabilirsin. Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al.",
-    "steps": [
-     "Telafi 1/65 — CS 1011 (Etik), üni W1: 14 Eylül Pazartesi dersi.",
-     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
-     "Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Abdullah Erhan Akkaya oynatma listesinin ilk videosuyla konuya giriş yapabilirsin.",
-     "Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al."
-    ],
-    "links": [
-     [
-      "Abdullah Erhan Akkaya — Bilgisayar Mühendisliğine Giriş — oynatma listesi",
-      "https://www.youtube.com/playlist?list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": "Lab haftası (Fizik II Lab 09:00–12:00, PHYL 1002): önce lab raporunu yaz.",
-    "clock": "17:00"
-   },
-   {
-    "date": "2026-10-08",
-    "day": 3,
-    "time": "02",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "catchup",
-    "text": "Telafi 2/65 — CS 1001, üni W1: 14 Eylül Pazartesi dersi (1/3). Konu: Introduction to computers and programming. LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
-    "steps": [
-     "Telafi 2/65 — CS 1001, üni W1: 14 Eylül Pazartesi dersi (1/3).",
-     "Konu: Introduction to computers and programming.",
-     "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır.",
-     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "19:15"
-   },
-   {
-    "date": "2026-10-08",
-    "day": 3,
-    "time": "03",
     "kind": "bootcamp",
-    "minutes": 60,
+    "minutes": 120,
     "role": "work",
     "text": "Kurulum: Python 3 (python.org) + VS Code + Python extension. Terminal: `python3 --version`, `mkdir bootcamp`, `cd bootcamp`, `hello.py` yaz → `python3 hello.py`. Kendi cümlelerinle 5 satır: program nedir, source code nedir, interpreter ne yapar.",
     "steps": [
@@ -141,58 +97,14 @@
     "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "20:15"
+    "clock": "09:30"
    },
    {
-    "date": "2026-10-08",
-    "day": 3,
-    "time": "04",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "catchup",
-    "text": "Telafi 3/65 — Fizik II, üni W1: 15 Eylül Salı dersi (1/2). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Rehber Mühendis oynatma listesinin ilk videosuyla konuya giriş yapabilirsin. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
-    "steps": [
-     "Telafi 3/65 — Fizik II, üni W1: 15 Eylül Salı dersi (1/2).",
-     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
-     "Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Rehber Mühendis oynatma listesinin ilk videosuyla konuya giriş yapabilirsin.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
-    ],
-    "links": [
-     [
-      "Rehber Mühendis — Genel Fizik II: Elektrik & Manyetizma — oynatma listesi",
-      "https://www.youtube.com/playlist?list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "21:15"
-   },
-   {
-    "date": "2026-10-09",
-    "day": 4,
-    "time": "01",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "catchup",
-    "text": "Telafi 4/65 — Fizik II, üni W1: 16 Eylül Çarşamba dersi (2/2). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
-    "steps": [
-     "Telafi 4/65 — Fizik II, üni W1: 16 Eylül Çarşamba dersi (2/2).",
-     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
-     "aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "12:45"
-   },
-   {
-    "date": "2026-10-09",
-    "day": 4,
+    "date": "2026-10-10",
+    "day": 5,
     "time": "02",
     "kind": "bootcamp",
-    "minutes": 60,
+    "minutes": 120,
     "role": "work",
     "text": "MIT 6.100L Lecture 1 — Introduction (video). Videoyu 20 dk'da bir durdur, ekranı kapat, gördüğün kavramı kendi kelimelerinle yaz. Python Tutor'da `3 + 4 * 2`, `x = 5; y = x; x = 7` adımlarını izle. ▸ Aynı blokta devam: Lecture 1 finger exercises + 8 mikro egzersiz: aritmetik ifadeler, `//` ve `%`, `type()`, int/float/str dönüşümü, değişkeni yeniden atama. Her egzersizde önce sonucu kağıda yaz, sonra çalıştır, farkları not et.",
     "steps": [
@@ -228,14 +140,14 @@
      "Video: 20 dakikada bir durdur, ekranı kapat, gördüğün kavramı kendi cümlelerinle `notes.md`'ye yaz. Anlamadığın yeri geri sar; hızını 1.25x'e çıkarma (ilk izleme)."
     ],
     "lab_note": null,
-    "clock": "16:30"
+    "clock": "11:45"
    },
    {
-    "date": "2026-10-09",
-    "day": 4,
+    "date": "2026-10-10",
+    "day": 5,
     "time": "03",
     "kind": "bootcamp",
-    "minutes": 60,
+    "minutes": 120,
     "role": "work",
     "text": "MIT 6.100L Lecture 2 — Strings, Input/Output, Branching (video) + Python Tutorial 3.1 (Numbers, Strings). `input()`'ın her zaman str döndürdüğünü 3 deneyle kanıtla (`type(input())`). ▸ Aynı blokta devam: 6 mikro egzersiz: input + int()/float() dönüşümü + f-string ile biçimli çıktı. Ardından bilerek 3 hata üret (SyntaxError, NameError, TypeError); her mesajın hangi satırı ve neyi söylediğini 1 cümleyle yaz.",
     "steps": [
@@ -272,91 +184,80 @@
     ],
     "how": [],
     "lab_note": null,
-    "clock": "17:40"
-   },
-   {
-    "date": "2026-10-09",
-    "day": 4,
-    "time": "04",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "catchup",
-    "text": "Telafi 5/65 — Matematik I, üni W1: 17 Eylül Perşembe dersi (1/2). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; BUders Boğaziçiliden Özel Ders oynatma listesinin ilk videosuyla konuya giriş yapabilirsin. Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
-    "steps": [
-     "Telafi 5/65 — Matematik I, üni W1: 17 Eylül Perşembe dersi (1/2).",
-     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
-     "Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; BUders Boğaziçiliden Özel Ders oynatma listesinin ilk videosuyla konuya giriş yapabilirsin.",
-     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
-    ],
-    "links": [
-     [
-      "BUders Boğaziçiliden Özel Ders — Calculus-1 (Analiz-1) — oynatma listesi",
-      "https://www.youtube.com/playlist?list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "19:30"
-   },
-   {
-    "date": "2026-10-09",
-    "day": 4,
-    "time": "05",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "catchup",
-    "text": "Telafi 6/65 — Fizik I, üni W1: 17 Eylül Perşembe dersi (1/2). Konu: Physics and measurement. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
-    "steps": [
-     "Telafi 6/65 — Fizik I, üni W1: 17 Eylül Perşembe dersi (1/2).",
-     "Konu: Physics and measurement.",
-     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
-    ],
-    "links": [
-     [
-      "Fizik ve Ölçme | Giriş",
-      "https://www.youtube.com/watch?v=g9PUcmKRMnY&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=3",
-      ""
-     ],
-     [
-      "Fiziksel Büyüklükler & Birim Dönüşümleri",
-      "https://www.youtube.com/watch?v=Zsm-souyRb8&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=4",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "20:45"
-   },
-   {
-    "date": "2026-10-09",
-    "day": 4,
-    "time": "06",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "catchup",
-    "text": "Telafi 7/65 — İngilizce, üni W1: 17 Eylül Perşembe dersi. Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Hüseyin Demirtaş ile İngilizce oynatma listesinin ilk videosuyla konuya giriş yapabilirsin. Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al.",
-    "steps": [
-     "Telafi 7/65 — İngilizce, üni W1: 17 Eylül Perşembe dersi.",
-     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
-     "Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Hüseyin Demirtaş ile İngilizce oynatma listesinin ilk videosuyla konuya giriş yapabilirsin.",
-     "Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al."
-    ],
-    "links": [
-     [
-      "Hüseyin Demirtaş ile İngilizce — Essay / Writing Dersleri — oynatma listesi",
-      "https://www.youtube.com/playlist?list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "22:00"
+    "clock": "14:30"
    },
    {
     "date": "2026-10-10",
     "day": 5,
+    "time": "04",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 1/72 — CS 1011 (Etik), üni W1: 14 Eylül Pazartesi dersi. Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Abdullah Erhan Akkaya oynatma listesinin ilk videosuyla konuya giriş yapabilirsin. Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al.",
+    "steps": [
+     "Telafi 1/72 — CS 1011 (Etik), üni W1: 14 Eylül Pazartesi dersi.",
+     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
+     "Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Abdullah Erhan Akkaya oynatma listesinin ilk videosuyla konuya giriş yapabilirsin.",
+     "Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al."
+    ],
+    "links": [
+     [
+      "Abdullah Erhan Akkaya — Bilgisayar Mühendisliğine Giriş — oynatma listesi",
+      "https://www.youtube.com/playlist?list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk",
+      ""
+     ]
+    ],
+    "how": [],
+    "lab_note": null,
+    "clock": "16:30"
+   },
+   {
+    "date": "2026-10-10",
+    "day": 5,
+    "time": "05",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 2/72 — CS 1001, üni W1: 14 Eylül Pazartesi dersi (1/3). Konu: Introduction to computers and programming. LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "steps": [
+     "Telafi 2/72 — CS 1001, üni W1: 14 Eylül Pazartesi dersi (1/3).",
+     "Konu: Introduction to computers and programming.",
+     "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "19:15"
+   },
+   {
+    "date": "2026-10-10",
+    "day": 5,
+    "time": "06",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 3/72 — Fizik II, üni W1: 15 Eylül Salı dersi (1/2). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Rehber Mühendis oynatma listesinin ilk videosuyla konuya giriş yapabilirsin. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "steps": [
+     "Telafi 3/72 — Fizik II, üni W1: 15 Eylül Salı dersi (1/2).",
+     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
+     "Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Rehber Mühendis oynatma listesinin ilk videosuyla konuya giriş yapabilirsin.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
+    ],
+    "links": [
+     [
+      "Rehber Mühendis — Genel Fizik II: Elektrik & Manyetizma — oynatma listesi",
+      "https://www.youtube.com/playlist?list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP",
+      ""
+     ]
+    ],
+    "how": [],
+    "lab_note": null,
+    "clock": "20:30"
+   },
+   {
+    "date": "2026-10-11",
+    "day": 6,
     "time": "01",
     "kind": "bootcamp",
     "minutes": 120,
@@ -375,8 +276,8 @@
     "clock": "09:30"
    },
    {
-    "date": "2026-10-10",
-    "day": 5,
+    "date": "2026-10-11",
+    "day": 6,
     "time": "02",
     "kind": "bootcamp",
     "minutes": 120,
@@ -396,115 +297,9 @@
     "clock": "11:45"
    },
    {
-    "date": "2026-10-10",
-    "day": 5,
-    "time": "03",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "catchup",
-    "text": "Telafi 8/65 — CS 1001, üni W1: 17 Eylül Perşembe dersi (2/3). Konu: Introduction to computers and programming. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
-    "steps": [
-     "Telafi 8/65 — CS 1001, üni W1: 17 Eylül Perşembe dersi (2/3).",
-     "Konu: Introduction to computers and programming.",
-     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
-     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "14:30"
-   },
-   {
-    "date": "2026-10-10",
-    "day": 5,
-    "time": "04",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "catchup",
-    "text": "Telafi 9/65 — Matematik I, üni W1: 18 Eylül Cuma dersi (2/2). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora). Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
-    "steps": [
-     "Telafi 9/65 — Matematik I, üni W1: 18 Eylül Cuma dersi (2/2).",
-     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
-     "aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora).",
-     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "15:45"
-   },
-   {
-    "date": "2026-10-10",
-    "day": 5,
-    "time": "05",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "catchup",
-    "text": "Telafi 10/65 — Fizik I, üni W1: 18 Eylül Cuma dersi (2/2). Konu: Physics and measurement. aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
-    "steps": [
-     "Telafi 10/65 — Fizik I, üni W1: 18 Eylül Cuma dersi (2/2).",
-     "Konu: Physics and measurement.",
-     "aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "17:00"
-   },
-   {
-    "date": "2026-10-10",
-    "day": 5,
-    "time": "06",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "catchup",
-    "text": "Telafi 11/65 — CS 1001, üni W1: 18 Eylül Cuma dersi (3/3). Konu: Introduction to computers and programming. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
-    "steps": [
-     "Telafi 11/65 — CS 1001, üni W1: 18 Eylül Cuma dersi (3/3).",
-     "Konu: Introduction to computers and programming.",
-     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
-     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "19:15"
-   },
-   {
-    "date": "2026-10-10",
-    "day": 5,
-    "time": "07",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "catchup",
-    "text": "Telafi 12/65 — CS 1011 (Etik), üni W2: 21 Eylül Pazartesi dersi. Konu: Introduction; what is computing. Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz. Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al.",
-    "steps": [
-     "Telafi 12/65 — CS 1011 (Etik), üni W2: 21 Eylül Pazartesi dersi.",
-     "Konu: Introduction; what is computing.",
-     "Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz.",
-     "Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al."
-    ],
-    "links": [
-     [
-      "01 Veri Depolama #1 (bit, kapılar, Boolean)",
-      "https://www.youtube.com/watch?v=0ZXIx0A_eSY&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=1",
-      ""
-     ],
-     [
-      "01 Veri Depolama #2 (bellek, ikili sayılar)",
-      "https://www.youtube.com/watch?v=j09FgdymP48&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=2",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "20:30"
-   },
-   {
     "date": "2026-10-11",
     "day": 6,
-    "time": "01",
+    "time": "03",
     "kind": "bootcamp",
     "minutes": 90,
     "role": "review",
@@ -518,12 +313,12 @@
      "Retrieval: notlar ve ekran kapalı, boş kağıda 10 dakika yaz; sonra notlarla karşılaştır, eksikleri `notes.md`'deki 'zayıf' listesine ekle."
     ],
     "lab_note": null,
-    "clock": "10:00"
+    "clock": "14:30"
    },
    {
     "date": "2026-10-11",
     "day": 6,
-    "time": "02",
+    "time": "04",
     "kind": "bootcamp",
     "minutes": 60,
     "role": "check",
@@ -537,56 +332,7 @@
      "Test: kapalı kitap, süreyi tut, kendini puanla; sonucu `review.md`'ye yaz. Yanlış çıkanlar Pazartesi ilk bloğun tekrar konusu."
     ],
     "lab_note": null,
-    "clock": "11:45"
-   },
-   {
-    "date": "2026-10-11",
-    "day": 6,
-    "time": "03",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "catchup",
-    "text": "Telafi 13/65 — CS 1001, üni W2: 21 Eylül Pazartesi dersi (1/3). Konu: Data types, variables, input/output, casting. LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
-    "steps": [
-     "Telafi 13/65 — CS 1001, üni W2: 21 Eylül Pazartesi dersi (1/3).",
-     "Konu: Data types, variables, input/output, casting.",
-     "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır.",
-     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "13:30"
-   },
-   {
-    "date": "2026-10-11",
-    "day": 6,
-    "time": "04",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "catchup",
-    "text": "Telafi 14/65 — Fizik II, üni W2: 22 Eylül Salı dersi (1/2). Konu: Electric charge, Coulomb's law. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
-    "steps": [
-     "Telafi 14/65 — Fizik II, üni W2: 22 Eylül Salı dersi (1/2).",
-     "Konu: Electric charge, Coulomb's law.",
-     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
-    ],
-    "links": [
-     [
-      "Elektrik Alan Giriş | Yüklerin Özellikleri",
-      "https://www.youtube.com/watch?v=7zgQb55RNtE&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=1",
-      ""
-     ],
-     [
-      "İletken ve Yalıtkan",
-      "https://www.youtube.com/watch?v=bzAqEr492mM&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=2",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "14:45"
+    "clock": "16:15"
    },
    {
     "date": "2026-10-11",
@@ -602,7 +348,7 @@
     "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "16:00"
+    "clock": "17:30"
    },
    {
     "date": "2026-10-11",
@@ -611,17 +357,17 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 15/65 — Fizik II, üni W2: 23 Eylül Çarşamba dersi (2/2). Konu: Electric charge, Coulomb's law. aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 4/72 — Fizik II, üni W1: 16 Eylül Çarşamba dersi (2/2). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 15/65 — Fizik II, üni W2: 23 Eylül Çarşamba dersi (2/2).",
-     "Konu: Electric charge, Coulomb's law.",
+     "Telafi 4/72 — Fizik II, üni W1: 16 Eylül Çarşamba dersi (2/2).",
+     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
      "aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine.",
      "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "16:45"
+    "clock": "19:15"
    },
    {
     "date": "2026-10-11",
@@ -630,52 +376,17 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 16/65 — Matematik I, üni W2: 24 Eylül Perşembe dersi (1/2). Konu: Limits, continuity. BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem. Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 5/72 — Matematik I, üni W1: 17 Eylül Perşembe dersi (1/2). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; BUders Boğaziçiliden Özel Ders oynatma listesinin ilk videosuyla konuya giriş yapabilirsin. Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 16/65 — Matematik I, üni W2: 24 Eylül Perşembe dersi (1/2).",
-     "Konu: Limits, continuity.",
-     "BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem.",
+     "Telafi 5/72 — Matematik I, üni W1: 17 Eylül Perşembe dersi (1/2).",
+     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
+     "Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; BUders Boğaziçiliden Özel Ders oynatma listesinin ilk videosuyla konuya giriş yapabilirsin.",
      "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [
      [
-      "Limit Nedir?",
-      "https://www.youtube.com/watch?v=x5gre8Pf-ZY&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=7",
-      ""
-     ],
-     [
-      "Bir Noktada Limit Olma Şartı",
-      "https://www.youtube.com/watch?v=dsr-1Z268fA&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=8",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "19:15"
-   },
-   {
-    "date": "2026-10-11",
-    "day": 6,
-    "time": "08",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "catchup",
-    "text": "Telafi 17/65 — Fizik I, üni W2: 24 Eylül Perşembe dersi (1/2). Konu: Units, significant figures, vectors intro. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
-    "steps": [
-     "Telafi 17/65 — Fizik I, üni W2: 24 Eylül Perşembe dersi (1/2).",
-     "Konu: Units, significant figures, vectors intro.",
-     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
-    ],
-    "links": [
-     [
-      "Fizik ve Ölçme | Giriş",
-      "https://www.youtube.com/watch?v=g9PUcmKRMnY&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=3",
-      ""
-     ],
-     [
-      "Fiziksel Büyüklükler & Birim Dönüşümleri",
-      "https://www.youtube.com/watch?v=Zsm-souyRb8&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=4",
+      "BUders Boğaziçiliden Özel Ders — Calculus-1 (Analiz-1) — oynatma listesi",
+      "https://www.youtube.com/playlist?list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C",
       ""
      ]
     ],
@@ -760,7 +471,7 @@
   ],
   "lab_default": false,
   "lab2_default": true,
-  "catchup": "<strong>Telafi devam ediyor:</strong> 12–18 Ekim günün boş saatlerinde telafi (hafta içi 3–6, hafta sonu 5). 19 Ekim'de vize kampı başlar; telafi 21 Ekim Çarşamba kapanır, 20–21 Ekim kapalı kitap kontrolleri. Doğru çıkmayan konu hata defterine ve kamp görevlerine girer.",
+  "catchup": "<strong>Telafi devam ediyor:</strong> 12–18 Ekim günün boş saatlerinde telafi (hafta içi 3–6, hafta sonu 5). 19 Ekim'de vize kampı başlar; telafi 24 Ekim Cumartesi kapalı kitap kontrolleriyle kapanır. Doğru çıkmayan konu hata defterine ve kamp görevlerine girer.",
   "blocks": [
    {
     "date": "2026-10-12",
@@ -808,22 +519,22 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 18/65 — İngilizce, üni W2: 24 Eylül Perşembe dersi. Konu: Course intro; sentence basics. Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap. Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 6/72 — Fizik I, üni W1: 17 Eylül Perşembe dersi (1/2). Konu: Physics and measurement. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 18/65 — İngilizce, üni W2: 24 Eylül Perşembe dersi.",
-     "Konu: Course intro; sentence basics.",
-     "Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap.",
-     "Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al."
+     "Telafi 6/72 — Fizik I, üni W1: 17 Eylül Perşembe dersi (1/2).",
+     "Konu: Physics and measurement.",
+     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [
      [
-      "Writing nasıl gelişir?",
-      "https://www.youtube.com/watch?v=bugt0Fnq41Y&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=1",
+      "Fizik ve Ölçme | Giriş",
+      "https://www.youtube.com/watch?v=g9PUcmKRMnY&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=3",
       ""
      ],
      [
-      "İngilizce Cümle Nasıl Kurulur?",
-      "https://www.youtube.com/watch?v=HDnRwdaZSnI&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=2",
+      "Fiziksel Büyüklükler & Birim Dönüşümleri",
+      "https://www.youtube.com/watch?v=Zsm-souyRb8&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=4",
       ""
      ]
     ],
@@ -838,14 +549,20 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 19/65 — CS 1001, üni W2: 24 Eylül Perşembe dersi (2/3). Konu: Data types, variables, input/output, casting. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 7/72 — İngilizce, üni W1: 17 Eylül Perşembe dersi. Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Hüseyin Demirtaş ile İngilizce oynatma listesinin ilk videosuyla konuya giriş yapabilirsin. Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 19/65 — CS 1001, üni W2: 24 Eylül Perşembe dersi (2/3).",
-     "Konu: Data types, variables, input/output, casting.",
-     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
-     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
+     "Telafi 7/72 — İngilizce, üni W1: 17 Eylül Perşembe dersi.",
+     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
+     "Bu haftaya eşleşmiş video yok (W1 genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; Hüseyin Demirtaş ile İngilizce oynatma listesinin ilk videosuyla konuya giriş yapabilirsin.",
+     "Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "Hüseyin Demirtaş ile İngilizce — Essay / Writing Dersleri — oynatma listesi",
+      "https://www.youtube.com/playlist?list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "19:15"
@@ -857,12 +574,12 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 20/65 — Matematik I, üni W2: 25 Eylül Cuma dersi (2/2). Konu: Limits, continuity. aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora). Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 8/72 — CS 1001, üni W1: 17 Eylül Perşembe dersi (2/3). Konu: Introduction to computers and programming. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 20/65 — Matematik I, üni W2: 25 Eylül Cuma dersi (2/2).",
-     "Konu: Limits, continuity.",
-     "aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora).",
-     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
+     "Telafi 8/72 — CS 1001, üni W1: 17 Eylül Perşembe dersi (2/3).",
+     "Konu: Introduction to computers and programming.",
+     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [],
     "how": [],
@@ -876,12 +593,12 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 21/65 — Fizik I, üni W2: 25 Eylül Cuma dersi (2/2). Konu: Units, significant figures, vectors intro. aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 9/72 — Matematik I, üni W1: 18 Eylül Cuma dersi (2/2). Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak. aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora). Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 21/65 — Fizik I, üni W2: 25 Eylül Cuma dersi (2/2).",
-     "Konu: Units, significant figures, vectors intro.",
-     "aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
+     "Telafi 9/72 — Matematik I, üni W1: 18 Eylül Cuma dersi (2/2).",
+     "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak.",
+     "aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora).",
+     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [],
     "how": [],
@@ -931,12 +648,12 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 22/65 — CS 1001, üni W2: 25 Eylül Cuma dersi (3/3). Konu: Data types, variables, input/output, casting. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 10/72 — Fizik I, üni W1: 18 Eylül Cuma dersi (2/2). Konu: Physics and measurement. aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 22/65 — CS 1001, üni W2: 25 Eylül Cuma dersi (3/3).",
-     "Konu: Data types, variables, input/output, casting.",
-     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
-     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
+     "Telafi 10/72 — Fizik I, üni W1: 18 Eylül Cuma dersi (2/2).",
+     "Konu: Physics and measurement.",
+     "aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [],
     "how": [],
@@ -950,10 +667,29 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 23/65 — CS 1011 (Etik), üni W3: 28 Eylül Pazartesi dersi. Konu: Computing & computation: digital vs analog; switches, transistors, gates. Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz. Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 11/72 — CS 1001, üni W1: 18 Eylül Cuma dersi (3/3). Konu: Introduction to computers and programming. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 23/65 — CS 1011 (Etik), üni W3: 28 Eylül Pazartesi dersi.",
-     "Konu: Computing & computation: digital vs analog; switches, transistors, gates.",
+     "Telafi 11/72 — CS 1001, üni W1: 18 Eylül Cuma dersi (3/3).",
+     "Konu: Introduction to computers and programming.",
+     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "16:00"
+   },
+   {
+    "date": "2026-10-13",
+    "day": 1,
+    "time": "05",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 12/72 — CS 1011 (Etik), üni W2: 21 Eylül Pazartesi dersi. Konu: Introduction; what is computing. Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz. Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al.",
+    "steps": [
+     "Telafi 12/72 — CS 1011 (Etik), üni W2: 21 Eylül Pazartesi dersi.",
+     "Konu: Introduction; what is computing.",
      "Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz.",
      "Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al."
     ],
@@ -971,25 +707,6 @@
     ],
     "how": [],
     "lab_note": null,
-    "clock": "16:00"
-   },
-   {
-    "date": "2026-10-13",
-    "day": 1,
-    "time": "05",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "catchup",
-    "text": "Telafi 24/65 — CS 1001, üni W3: 28 Eylül Pazartesi dersi (1/3). Konu: Operators & conditionals (decision making). LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
-    "steps": [
-     "Telafi 24/65 — CS 1001, üni W3: 28 Eylül Pazartesi dersi (1/3).",
-     "Konu: Operators & conditionals (decision making).",
-     "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır.",
-     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
     "clock": "17:15"
    },
    {
@@ -999,25 +716,14 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 25/65 — Fizik II, üni W3: 29 Eylül Salı dersi (1/2). Konu: Electric field (point/continuous charges), field lines. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 13/72 — CS 1001, üni W2: 21 Eylül Pazartesi dersi (1/3). Konu: Data types, variables, input/output, casting. LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 25/65 — Fizik II, üni W3: 29 Eylül Salı dersi (1/2).",
-     "Konu: Electric field (point/continuous charges), field lines.",
-     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
+     "Telafi 13/72 — CS 1001, üni W2: 21 Eylül Pazartesi dersi (1/3).",
+     "Konu: Data types, variables, input/output, casting.",
+     "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [
-     [
-      "Coulomb Bileşke Kuvvet Örnek-3",
-      "https://www.youtube.com/watch?v=JNPThAILxGU&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=6",
-      ""
-     ],
-     [
-      "Noktasal Yükün Elektrik Alanı",
-      "https://www.youtube.com/watch?v=JlrUfVxaI0g&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=7",
-      ""
-     ]
-    ],
+    "links": [],
     "how": [],
     "lab_note": null,
     "clock": "19:15"
@@ -1029,14 +735,25 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 26/65 — Fizik II, üni W3: 30 Eylül Çarşamba dersi (2/2). Konu: Electric field (point/continuous charges), field lines. aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 14/72 — Fizik II, üni W2: 22 Eylül Salı dersi (1/2). Konu: Electric charge, Coulomb's law. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 26/65 — Fizik II, üni W3: 30 Eylül Çarşamba dersi (2/2).",
-     "Konu: Electric field (point/continuous charges), field lines.",
-     "aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine.",
+     "Telafi 14/72 — Fizik II, üni W2: 22 Eylül Salı dersi (1/2).",
+     "Konu: Electric charge, Coulomb's law.",
+     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem.",
      "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "Elektrik Alan Giriş | Yüklerin Özellikleri",
+      "https://www.youtube.com/watch?v=7zgQb55RNtE&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=1",
+      ""
+     ],
+     [
+      "İletken ve Yalıtkan",
+      "https://www.youtube.com/watch?v=bzAqEr492mM&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=2",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "20:30"
@@ -1048,25 +765,14 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 27/65 — Matematik I, üni W3: 1 Ekim Perşembe dersi (1/2). Konu: Tangents and derivative, differentiation rules. BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem. Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 15/72 — Fizik II, üni W2: 23 Eylül Çarşamba dersi (2/2). Konu: Electric charge, Coulomb's law. aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 27/65 — Matematik I, üni W3: 1 Ekim Perşembe dersi (1/2).",
-     "Konu: Tangents and derivative, differentiation rules.",
-     "BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem.",
-     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
+     "Telafi 15/72 — Fizik II, üni W2: 23 Eylül Çarşamba dersi (2/2).",
+     "Konu: Electric charge, Coulomb's law.",
+     "aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [
-     [
-      "Türevin Var Olma Şartları",
-      "https://www.youtube.com/watch?v=3fEn64MDM1c&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=28",
-      ""
-     ],
-     [
-      "Türevin Tanım Kuralları",
-      "https://www.youtube.com/watch?v=Qa8A0qjh27Y&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=29",
-      ""
-     ]
-    ],
+    "links": [],
     "how": [],
     "lab_note": null,
     "clock": "21:45"
@@ -1078,22 +784,22 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 28/65 — Fizik I, üni W3: 1 Ekim Perşembe dersi (1/2). Konu: Motion in one dimension, kinematic equations, free fall. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 16/72 — Matematik I, üni W2: 24 Eylül Perşembe dersi (1/2). Konu: Limits, continuity. BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem. Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 28/65 — Fizik I, üni W3: 1 Ekim Perşembe dersi (1/2).",
-     "Konu: Motion in one dimension, kinematic equations, free fall.",
-     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
+     "Telafi 16/72 — Matematik I, üni W2: 24 Eylül Perşembe dersi (1/2).",
+     "Konu: Limits, continuity.",
+     "BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem.",
+     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [
      [
-      "+PDF Bir Boyutta Hareket | Giriş",
-      "https://www.youtube.com/watch?v=klZvjMmDAkw&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=14",
+      "Limit Nedir?",
+      "https://www.youtube.com/watch?v=x5gre8Pf-ZY&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=7",
       ""
      ],
      [
-      "Konum, Yer Değiştirme, Hız",
-      "https://www.youtube.com/watch?v=xu-idcRWfWE&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=15",
+      "Bir Noktada Limit Olma Şartı",
+      "https://www.youtube.com/watch?v=dsr-1Z268fA&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=8",
       ""
      ]
     ],
@@ -1168,22 +874,22 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 29/65 — İngilizce, üni W3: 1 Ekim Perşembe dersi. Konu: Evolution of engineering; instructional writing; past tense. Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap. Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 17/72 — Fizik I, üni W2: 24 Eylül Perşembe dersi (1/2). Konu: Units, significant figures, vectors intro. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 29/65 — İngilizce, üni W3: 1 Ekim Perşembe dersi.",
-     "Konu: Evolution of engineering; instructional writing; past tense.",
-     "Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap.",
-     "Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al."
+     "Telafi 17/72 — Fizik I, üni W2: 24 Eylül Perşembe dersi (1/2).",
+     "Konu: Units, significant figures, vectors intro.",
+     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [
      [
-      "İngilizce Cümle Nasıl Kurulur?",
-      "https://www.youtube.com/watch?v=HDnRwdaZSnI&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=2",
+      "Fizik ve Ölçme | Giriş",
+      "https://www.youtube.com/watch?v=g9PUcmKRMnY&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=3",
       ""
      ],
      [
-      "Cümle Kurma Becerisi",
-      "https://www.youtube.com/watch?v=NJ14qDlQRZc&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=3",
+      "Fiziksel Büyüklükler & Birim Dönüşümleri",
+      "https://www.youtube.com/watch?v=Zsm-souyRb8&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=4",
       ""
      ]
     ],
@@ -1198,14 +904,25 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 30/65 — CS 1001, üni W3: 1 Ekim Perşembe dersi (2/3). Konu: Operators & conditionals (decision making). aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 18/72 — İngilizce, üni W2: 24 Eylül Perşembe dersi. Konu: Course intro; sentence basics. Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap. Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 30/65 — CS 1001, üni W3: 1 Ekim Perşembe dersi (2/3).",
-     "Konu: Operators & conditionals (decision making).",
-     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
-     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
+     "Telafi 18/72 — İngilizce, üni W2: 24 Eylül Perşembe dersi.",
+     "Konu: Course intro; sentence basics.",
+     "Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap.",
+     "Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "Writing nasıl gelişir?",
+      "https://www.youtube.com/watch?v=bugt0Fnq41Y&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=1",
+      ""
+     ],
+     [
+      "İngilizce Cümle Nasıl Kurulur?",
+      "https://www.youtube.com/watch?v=HDnRwdaZSnI&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=2",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "17:00"
@@ -1217,12 +934,12 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 31/65 — Matematik I, üni W3: 2 Ekim Cuma dersi (2/2). Konu: Tangents and derivative, differentiation rules. aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora). Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 19/72 — CS 1001, üni W2: 24 Eylül Perşembe dersi (2/3). Konu: Data types, variables, input/output, casting. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 31/65 — Matematik I, üni W3: 2 Ekim Cuma dersi (2/2).",
-     "Konu: Tangents and derivative, differentiation rules.",
-     "aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora).",
-     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
+     "Telafi 19/72 — CS 1001, üni W2: 24 Eylül Perşembe dersi (2/3).",
+     "Konu: Data types, variables, input/output, casting.",
+     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [],
     "how": [],
@@ -1236,12 +953,12 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 32/65 — Fizik I, üni W3: 2 Ekim Cuma dersi (2/2). Konu: Motion in one dimension, kinematic equations, free fall. aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 20/72 — Matematik I, üni W2: 25 Eylül Cuma dersi (2/2). Konu: Limits, continuity. aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora). Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 32/65 — Fizik I, üni W3: 2 Ekim Cuma dersi (2/2).",
-     "Konu: Motion in one dimension, kinematic equations, free fall.",
-     "aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
+     "Telafi 20/72 — Matematik I, üni W2: 25 Eylül Cuma dersi (2/2).",
+     "Konu: Limits, continuity.",
+     "aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora).",
+     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [],
     "how": [],
@@ -1255,12 +972,12 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 33/65 — CS 1001, üni W3: 2 Ekim Cuma dersi (3/3). Konu: Operators & conditionals (decision making). aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 21/72 — Fizik I, üni W2: 25 Eylül Cuma dersi (2/2). Konu: Units, significant figures, vectors intro. aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 33/65 — CS 1001, üni W3: 2 Ekim Cuma dersi (3/3).",
-     "Konu: Operators & conditionals (decision making).",
-     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
-     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
+     "Telafi 21/72 — Fizik I, üni W2: 25 Eylül Cuma dersi (2/2).",
+     "Konu: Units, significant figures, vectors intro.",
+     "aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [],
     "how": [],
@@ -1274,25 +991,14 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 34/65 — CS 1011 (Etik), üni W4: 5 Ekim Pazartesi dersi. Konu: Basic gates, Boolean logic, truth tables. Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz. Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 22/72 — CS 1001, üni W2: 25 Eylül Cuma dersi (3/3). Konu: Data types, variables, input/output, casting. aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 34/65 — CS 1011 (Etik), üni W4: 5 Ekim Pazartesi dersi.",
-     "Konu: Basic gates, Boolean logic, truth tables.",
-     "Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz.",
-     "Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al."
+     "Telafi 22/72 — CS 1001, üni W2: 25 Eylül Cuma dersi (3/3).",
+     "Konu: Data types, variables, input/output, casting.",
+     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [
-     [
-      "01 Veri Depolama #2 (bellek, ikili sayılar)",
-      "https://www.youtube.com/watch?v=j09FgdymP48&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=2",
-      ""
-     ],
-     [
-      "01 Veri Depolama #3 (2'ye tümleyen, ASCII)",
-      "https://www.youtube.com/watch?v=RAB6I8wzDkI&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=3",
-      ""
-     ]
-    ],
+    "links": [],
     "how": [],
     "lab_note": "Lab haftası (Fizik II Lab 09:00–12:00, PHYL 1002): önce lab raporunu yaz.",
     "clock": "17:00"
@@ -1304,14 +1010,25 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 35/65 — CS 1001, üni W4: 5 Ekim Pazartesi dersi (1/3). Konu: Chapter 4: Loops (while, for, range). LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 23/72 — CS 1011 (Etik), üni W3: 28 Eylül Pazartesi dersi. Konu: Computing & computation: digital vs analog; switches, transistors, gates. Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz. Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 35/65 — CS 1001, üni W4: 5 Ekim Pazartesi dersi (1/3).",
-     "Konu: Chapter 4: Loops (while, for, range).",
-     "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır.",
-     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
+     "Telafi 23/72 — CS 1011 (Etik), üni W3: 28 Eylül Pazartesi dersi.",
+     "Konu: Computing & computation: digital vs analog; switches, transistors, gates.",
+     "Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz.",
+     "Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "01 Veri Depolama #1 (bit, kapılar, Boolean)",
+      "https://www.youtube.com/watch?v=0ZXIx0A_eSY&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=1",
+      ""
+     ],
+     [
+      "01 Veri Depolama #2 (bellek, ikili sayılar)",
+      "https://www.youtube.com/watch?v=j09FgdymP48&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=2",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "19:15"
@@ -1343,25 +1060,14 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 36/65 — Fizik II, üni W4: 6 Ekim Salı dersi (1/2). Konu: Gauss's law. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 24/72 — CS 1001, üni W3: 28 Eylül Pazartesi dersi (1/3). Konu: Operators & conditionals (decision making). LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 36/65 — Fizik II, üni W4: 6 Ekim Salı dersi (1/2).",
-     "Konu: Gauss's law.",
-     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
+     "Telafi 24/72 — CS 1001, üni W3: 28 Eylül Pazartesi dersi (1/3).",
+     "Konu: Operators & conditionals (decision making).",
+     "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [
-     [
-      "Elektrik Akı & Gauss Yasası",
-      "https://www.youtube.com/watch?v=vQoGOzPN16w&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=13",
-      ""
-     ],
-     [
-      "Gauss Yasası Uygulamaları",
-      "https://www.youtube.com/watch?v=M_y2dH_sDt8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=14",
-      ""
-     ]
-    ],
+    "links": [],
     "how": [],
     "lab_note": null,
     "clock": "21:15"
@@ -1373,14 +1079,25 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 37/65 — Fizik II, üni W4: 7 Ekim Çarşamba dersi (2/2). Konu: Gauss's law. aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 25/72 — Fizik II, üni W3: 29 Eylül Salı dersi (1/2). Konu: Electric field (point/continuous charges), field lines. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 37/65 — Fizik II, üni W4: 7 Ekim Çarşamba dersi (2/2).",
-     "Konu: Gauss's law.",
-     "aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine.",
+     "Telafi 25/72 — Fizik II, üni W3: 29 Eylül Salı dersi (1/2).",
+     "Konu: Electric field (point/continuous charges), field lines.",
+     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem.",
      "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "Coulomb Bileşke Kuvvet Örnek-3",
+      "https://www.youtube.com/watch?v=JNPThAILxGU&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=6",
+      ""
+     ],
+     [
+      "Noktasal Yükün Elektrik Alanı",
+      "https://www.youtube.com/watch?v=JlrUfVxaI0g&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=7",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "12:45"
@@ -1427,25 +1144,14 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 38/65 — Matematik I, üni W4: 8 Ekim Perşembe dersi (1/2). Konu: Applications of differentiation: max/min, mean value theorem. BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem. Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 26/72 — Fizik II, üni W3: 30 Eylül Çarşamba dersi (2/2). Konu: Electric field (point/continuous charges), field lines. aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 38/65 — Matematik I, üni W4: 8 Ekim Perşembe dersi (1/2).",
-     "Konu: Applications of differentiation: max/min, mean value theorem.",
-     "BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem.",
-     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
+     "Telafi 26/72 — Fizik II, üni W3: 30 Eylül Çarşamba dersi (2/2).",
+     "Konu: Electric field (point/continuous charges), field lines.",
+     "aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [
-     [
-      "Ortalama Değer Teoremi",
-      "https://www.youtube.com/watch?v=5LkxLs8MiMs&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=39",
-      ""
-     ],
-     [
-      "Rolle Teoremi",
-      "https://www.youtube.com/watch?v=RwQAWifpimA&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=40",
-      ""
-     ]
-    ],
+    "links": [],
     "how": [],
     "lab_note": null,
     "clock": "19:30"
@@ -1457,22 +1163,22 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 39/65 — Fizik I, üni W4: 8 Ekim Perşembe dersi (1/2). Konu: Vectors: components, addition, scalar multiplication. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 27/72 — Matematik I, üni W3: 1 Ekim Perşembe dersi (1/2). Konu: Tangents and derivative, differentiation rules. BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem. Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 39/65 — Fizik I, üni W4: 8 Ekim Perşembe dersi (1/2).",
-     "Konu: Vectors: components, addition, scalar multiplication.",
-     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
+     "Telafi 27/72 — Matematik I, üni W3: 1 Ekim Perşembe dersi (1/2).",
+     "Konu: Tangents and derivative, differentiation rules.",
+     "BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem.",
+     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [
      [
-      "+PDF Vektörler – Vektörel İşlemler",
-      "https://www.youtube.com/watch?v=Rv9kWFGpMsw&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=6",
+      "Türevin Var Olma Şartları",
+      "https://www.youtube.com/watch?v=3fEn64MDM1c&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=28",
       ""
      ],
      [
-      "Vektörlerde Bileşenlere Ayırma",
-      "https://www.youtube.com/watch?v=et7SAe71UI0&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=9",
+      "Türevin Tanım Kuralları",
+      "https://www.youtube.com/watch?v=Qa8A0qjh27Y&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=29",
       ""
      ]
     ],
@@ -1487,22 +1193,22 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 40/65 — İngilizce, üni W4: 8 Ekim Perşembe dersi. Konu: Descriptive paragraph. Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap. Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 28/72 — Fizik I, üni W3: 1 Ekim Perşembe dersi (1/2). Konu: Motion in one dimension, kinematic equations, free fall. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 40/65 — İngilizce, üni W4: 8 Ekim Perşembe dersi.",
-     "Konu: Descriptive paragraph.",
-     "Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap.",
-     "Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al."
+     "Telafi 28/72 — Fizik I, üni W3: 1 Ekim Perşembe dersi (1/2).",
+     "Konu: Motion in one dimension, kinematic equations, free fall.",
+     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [
      [
-      "Essay Nasıl Yazılır – Adım Adım (34 dk)",
-      "https://www.youtube.com/watch?v=oCzjjcnjsWw&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=10",
+      "+PDF Bir Boyutta Hareket | Giriş",
+      "https://www.youtube.com/watch?v=klZvjMmDAkw&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=14",
       ""
      ],
      [
-      "Essay Çeşitleri",
-      "https://www.youtube.com/watch?v=9xl_xH2Hb08&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=21",
+      "Konum, Yer Değiştirme, Hız",
+      "https://www.youtube.com/watch?v=xu-idcRWfWE&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=15",
       ""
      ]
     ],
@@ -1558,14 +1264,25 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 41/65 — CS 1001, üni W4: 8 Ekim Perşembe dersi (2/3). Konu: Chapter 4: Loops (while, for, range). aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 29/72 — İngilizce, üni W3: 1 Ekim Perşembe dersi. Konu: Evolution of engineering; instructional writing; past tense. Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap. Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 41/65 — CS 1001, üni W4: 8 Ekim Perşembe dersi (2/3).",
-     "Konu: Chapter 4: Loops (while, for, range).",
-     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
-     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
+     "Telafi 29/72 — İngilizce, üni W3: 1 Ekim Perşembe dersi.",
+     "Konu: Evolution of engineering; instructional writing; past tense.",
+     "Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap.",
+     "Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "İngilizce Cümle Nasıl Kurulur?",
+      "https://www.youtube.com/watch?v=HDnRwdaZSnI&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=2",
+      ""
+     ],
+     [
+      "Cümle Kurma Becerisi",
+      "https://www.youtube.com/watch?v=NJ14qDlQRZc&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=3",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "14:30"
@@ -1577,12 +1294,12 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 42/65 — Matematik I, üni W4: 9 Ekim Cuma dersi (2/2). Konu: Applications of differentiation: max/min, mean value theorem. aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora). Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 30/72 — CS 1001, üni W3: 1 Ekim Perşembe dersi (2/3). Konu: Operators & conditionals (decision making). aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 42/65 — Matematik I, üni W4: 9 Ekim Cuma dersi (2/2).",
-     "Konu: Applications of differentiation: max/min, mean value theorem.",
-     "aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora).",
-     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
+     "Telafi 30/72 — CS 1001, üni W3: 1 Ekim Perşembe dersi (2/3).",
+     "Konu: Operators & conditionals (decision making).",
+     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [],
     "how": [],
@@ -1596,12 +1313,12 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 43/65 — Fizik I, üni W4: 9 Ekim Cuma dersi (2/2). Konu: Vectors: components, addition, scalar multiplication. aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 31/72 — Matematik I, üni W3: 2 Ekim Cuma dersi (2/2). Konu: Tangents and derivative, differentiation rules. aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora). Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 43/65 — Fizik I, üni W4: 9 Ekim Cuma dersi (2/2).",
-     "Konu: Vectors: components, addition, scalar multiplication.",
-     "aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
+     "Telafi 31/72 — Matematik I, üni W3: 2 Ekim Cuma dersi (2/2).",
+     "Konu: Tangents and derivative, differentiation rules.",
+     "aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora).",
+     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [],
     "how": [],
@@ -1615,12 +1332,12 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 44/65 — CS 1001, üni W4: 9 Ekim Cuma dersi (3/3). Konu: Chapter 4: Loops (while, for, range). aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 32/72 — Fizik I, üni W3: 2 Ekim Cuma dersi (2/2). Konu: Motion in one dimension, kinematic equations, free fall. aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 44/65 — CS 1001, üni W4: 9 Ekim Cuma dersi (3/3).",
-     "Konu: Chapter 4: Loops (while, for, range).",
-     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
-     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
+     "Telafi 32/72 — Fizik I, üni W3: 2 Ekim Cuma dersi (2/2).",
+     "Konu: Motion in one dimension, kinematic equations, free fall.",
+     "aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [],
     "how": [],
@@ -1634,25 +1351,14 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 45/65 — CS 1011 (Etik), üni W5: 12 Ekim Pazartesi dersi. Konu: Binary representation: 2's complement, ASCII, strings. Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz. Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 33/72 — CS 1001, üni W3: 2 Ekim Cuma dersi (3/3). Konu: Operators & conditionals (decision making). aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 45/65 — CS 1011 (Etik), üni W5: 12 Ekim Pazartesi dersi.",
-     "Konu: Binary representation: 2's complement, ASCII, strings.",
-     "Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz.",
-     "Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al."
+     "Telafi 33/72 — CS 1001, üni W3: 2 Ekim Cuma dersi (3/3).",
+     "Konu: Operators & conditionals (decision making).",
+     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [
-     [
-      "01 Veri Depolama #3 (2'ye tümleyen, ASCII)",
-      "https://www.youtube.com/watch?v=RAB6I8wzDkI&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=3",
-      ""
-     ],
-     [
-      "01 Veri Depolama #4",
-      "https://www.youtube.com/watch?v=JULi0Io9-30&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=4",
-      ""
-     ]
-    ],
+    "links": [],
     "how": [],
     "lab_note": null,
     "clock": "20:30"
@@ -1702,14 +1408,25 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 46/65 — CS 1001, üni W5: 12 Ekim Pazartesi dersi (1/3). Konu: Loops (devam) + functions'a giriş (tahmini). LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 34/72 — CS 1011 (Etik), üni W4: 5 Ekim Pazartesi dersi. Konu: Basic gates, Boolean logic, truth tables. Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz. Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 46/65 — CS 1001, üni W5: 12 Ekim Pazartesi dersi (1/3).",
-     "Konu: Loops (devam) + functions'a giriş (tahmini).",
-     "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır.",
-     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
+     "Telafi 34/72 — CS 1011 (Etik), üni W4: 5 Ekim Pazartesi dersi.",
+     "Konu: Basic gates, Boolean logic, truth tables.",
+     "Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz.",
+     "Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "01 Veri Depolama #2 (bellek, ikili sayılar)",
+      "https://www.youtube.com/watch?v=j09FgdymP48&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=2",
+      ""
+     ],
+     [
+      "01 Veri Depolama #3 (2'ye tümleyen, ASCII)",
+      "https://www.youtube.com/watch?v=RAB6I8wzDkI&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=3",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "13:30"
@@ -1721,25 +1438,14 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 47/65 — Fizik II, üni W5: 13 Ekim Salı dersi (1/2). Konu: Electric potential. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 35/72 — CS 1001, üni W4: 5 Ekim Pazartesi dersi (1/3). Konu: Chapter 4: Loops (while, for, range). LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 47/65 — Fizik II, üni W5: 13 Ekim Salı dersi (1/2).",
-     "Konu: Electric potential.",
-     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
+     "Telafi 35/72 — CS 1001, üni W4: 5 Ekim Pazartesi dersi (1/3).",
+     "Konu: Chapter 4: Loops (while, for, range).",
+     "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [
-     [
-      "Elektrik Potansiyel Fark/Enerji",
-      "https://www.youtube.com/watch?v=6-9DjW33Ed4&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=15",
-      ""
-     ],
-     [
-      "Noktasal Yükün Potansiyeli",
-      "https://www.youtube.com/watch?v=DWQDY0DIYo8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=16",
-      ""
-     ]
-    ],
+    "links": [],
     "how": [],
     "lab_note": null,
     "clock": "14:45"
@@ -1767,14 +1473,25 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 48/65 — Fizik II, üni W5: 14 Ekim Çarşamba dersi (2/2). Konu: Electric potential. aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 36/72 — Fizik II, üni W4: 6 Ekim Salı dersi (1/2). Konu: Gauss's law. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 48/65 — Fizik II, üni W5: 14 Ekim Çarşamba dersi (2/2).",
-     "Konu: Electric potential.",
-     "aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine.",
+     "Telafi 36/72 — Fizik II, üni W4: 6 Ekim Salı dersi (1/2).",
+     "Konu: Gauss's law.",
+     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem.",
      "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "Elektrik Akı & Gauss Yasası",
+      "https://www.youtube.com/watch?v=vQoGOzPN16w&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=13",
+      ""
+     ],
+     [
+      "Gauss Yasası Uygulamaları",
+      "https://www.youtube.com/watch?v=M_y2dH_sDt8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=14",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "16:45"
@@ -1786,25 +1503,14 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 49/65 — Matematik I, üni W5: 15 Ekim Perşembe dersi (1/2). Konu: Curve sketching, L'Hospital, optimization. BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem. Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 37/72 — Fizik II, üni W4: 7 Ekim Çarşamba dersi (2/2). Konu: Gauss's law. aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 49/65 — Matematik I, üni W5: 15 Ekim Perşembe dersi (1/2).",
-     "Konu: Curve sketching, L'Hospital, optimization.",
-     "BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem.",
-     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
+     "Telafi 37/72 — Fizik II, üni W4: 7 Ekim Çarşamba dersi (2/2).",
+     "Konu: Gauss's law.",
+     "aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [
-     [
-      "L'Hospital Kuralı",
-      "https://www.youtube.com/watch?v=h1iQlw0OOjc&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=43",
-      ""
-     ],
-     [
-      "0/0 L'Hospital",
-      "https://www.youtube.com/watch?v=0sQ8fnYR2UY&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=44",
-      ""
-     ]
-    ],
+    "links": [],
     "how": [],
     "lab_note": null,
     "clock": "19:15"
@@ -1816,22 +1522,22 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 50/65 — Fizik I, üni W5: 15 Ekim Perşembe dersi (1/2). Konu: Motion in two dimensions, projectile. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 38/72 — Matematik I, üni W4: 8 Ekim Perşembe dersi (1/2). Konu: Applications of differentiation: max/min, mean value theorem. BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem. Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 50/65 — Fizik I, üni W5: 15 Ekim Perşembe dersi (1/2).",
-     "Konu: Motion in two dimensions, projectile.",
-     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
+     "Telafi 38/72 — Matematik I, üni W4: 8 Ekim Perşembe dersi (1/2).",
+     "Konu: Applications of differentiation: max/min, mean value theorem.",
+     "BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem.",
+     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [
      [
-      "İki Boyutta Sabit İvmeli Hareket",
-      "https://www.youtube.com/watch?v=_iez44u2M2Y&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=33",
+      "Ortalama Değer Teoremi",
+      "https://www.youtube.com/watch?v=5LkxLs8MiMs&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=39",
       ""
      ],
      [
-      "Eğik Atış ve Çeşitleri (67 dk)",
-      "https://www.youtube.com/watch?v=kS8ujPz-P4Q&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=34",
+      "Rolle Teoremi",
+      "https://www.youtube.com/watch?v=RwQAWifpimA&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=40",
       ""
      ]
     ],
@@ -1908,22 +1614,22 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 51/65 — İngilizce, üni W5: 15 Ekim Perşembe dersi. Konu: Process writing; passive voice. Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap. Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 39/72 — Fizik I, üni W4: 8 Ekim Perşembe dersi (1/2). Konu: Vectors: components, addition, scalar multiplication. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 51/65 — İngilizce, üni W5: 15 Ekim Perşembe dersi.",
-     "Konu: Process writing; passive voice.",
-     "Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap.",
-     "Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al."
+     "Telafi 39/72 — Fizik I, üni W4: 8 Ekim Perşembe dersi (1/2).",
+     "Konu: Vectors: components, addition, scalar multiplication.",
+     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [
      [
-      "Process Essay Nedir",
-      "https://www.youtube.com/watch?v=ji7OIPBMsYk&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=13",
+      "+PDF Vektörler – Vektörel İşlemler",
+      "https://www.youtube.com/watch?v=Rv9kWFGpMsw&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=6",
       ""
      ],
      [
-      "Essay Kontrol #2 – Process Essay",
-      "https://www.youtube.com/watch?v=6xc0pJiemtw&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=42",
+      "Vektörlerde Bileşenlere Ayırma",
+      "https://www.youtube.com/watch?v=et7SAe71UI0&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=9",
       ""
      ]
     ],
@@ -1938,14 +1644,25 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 52/65 — CS 1001, üni W5: 15 Ekim Perşembe dersi (2/3). Konu: Loops (devam) + functions'a giriş (tahmini). aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 40/72 — İngilizce, üni W4: 8 Ekim Perşembe dersi. Konu: Descriptive paragraph. Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap. Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 52/65 — CS 1001, üni W5: 15 Ekim Perşembe dersi (2/3).",
-     "Konu: Loops (devam) + functions'a giriş (tahmini).",
-     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
-     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
+     "Telafi 40/72 — İngilizce, üni W4: 8 Ekim Perşembe dersi.",
+     "Konu: Descriptive paragraph.",
+     "Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap.",
+     "Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "Essay Nasıl Yazılır – Adım Adım (34 dk)",
+      "https://www.youtube.com/watch?v=oCzjjcnjsWw&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=10",
+      ""
+     ],
+     [
+      "Essay Çeşitleri",
+      "https://www.youtube.com/watch?v=9xl_xH2Hb08&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=21",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "19:15"
@@ -1976,12 +1693,12 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 53/65 — Matematik I, üni W5: 16 Ekim Cuma dersi (2/2). Konu: Curve sketching, L'Hospital, optimization. aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora). Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 41/72 — CS 1001, üni W4: 8 Ekim Perşembe dersi (2/3). Konu: Chapter 4: Loops (while, for, range). aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 53/65 — Matematik I, üni W5: 16 Ekim Cuma dersi (2/2).",
-     "Konu: Curve sketching, L'Hospital, optimization.",
-     "aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora).",
-     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
+     "Telafi 41/72 — CS 1001, üni W4: 8 Ekim Perşembe dersi (2/3).",
+     "Konu: Chapter 4: Loops (while, for, range).",
+     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [],
     "how": [],
@@ -1995,12 +1712,12 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 54/65 — Fizik I, üni W5: 16 Ekim Cuma dersi (2/2). Konu: Motion in two dimensions, projectile. aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 42/72 — Matematik I, üni W4: 9 Ekim Cuma dersi (2/2). Konu: Applications of differentiation: max/min, mean value theorem. aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora). Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 54/65 — Fizik I, üni W5: 16 Ekim Cuma dersi (2/2).",
-     "Konu: Motion in two dimensions, projectile.",
-     "aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
+     "Telafi 42/72 — Matematik I, üni W4: 9 Ekim Cuma dersi (2/2).",
+     "Konu: Applications of differentiation: max/min, mean value theorem.",
+     "aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora).",
+     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [],
     "how": [],
@@ -2014,12 +1731,12 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 55/65 — CS 1001, üni W5: 16 Ekim Cuma dersi (3/3). Konu: Loops (devam) + functions'a giriş (tahmini). aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 43/72 — Fizik I, üni W4: 9 Ekim Cuma dersi (2/2). Konu: Vectors: components, addition, scalar multiplication. aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 55/65 — CS 1001, üni W5: 16 Ekim Cuma dersi (3/3).",
-     "Konu: Loops (devam) + functions'a giriş (tahmini).",
-     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
-     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
+     "Telafi 43/72 — Fizik I, üni W4: 9 Ekim Cuma dersi (2/2).",
+     "Konu: Vectors: components, addition, scalar multiplication.",
+     "aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [],
     "how": [],
@@ -2033,25 +1750,14 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 56/65 — CS 1011 (Etik), üni W6: 19 Ekim Pazartesi dersi. Konu: Von Neumann architecture: machine instructions, fetch–decode–execute. Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz. Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 44/72 — CS 1001, üni W4: 9 Ekim Cuma dersi (3/3). Konu: Chapter 4: Loops (while, for, range). aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 56/65 — CS 1011 (Etik), üni W6: 19 Ekim Pazartesi dersi.",
-     "Konu: Von Neumann architecture: machine instructions, fetch–decode–execute.",
-     "Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz.",
-     "Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al."
+     "Telafi 44/72 — CS 1001, üni W4: 9 Ekim Cuma dersi (3/3).",
+     "Konu: Chapter 4: Loops (while, for, range).",
+     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [
-     [
-      "02 Veri İşleme #1 (CPU, makine dili)",
-      "https://www.youtube.com/watch?v=ToWKCcA-Y4Q&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=6",
-      ""
-     ],
-     [
-      "02 Veri İşleme #2 (fetch–decode–execute)",
-      "https://www.youtube.com/watch?v=_PLmTK6Jk_8&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=7",
-      ""
-     ]
-    ],
+    "links": [],
     "how": [],
     "lab_note": null,
     "clock": "12:30"
@@ -2063,14 +1769,25 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 57/65 — CS 1001, üni W6: 19 Ekim Pazartesi dersi. Konu: Functions (tahmini). LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 45/72 — CS 1011 (Etik), üni W5: 12 Ekim Pazartesi dersi. Konu: Binary representation: 2's complement, ASCII, strings. Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz. Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 57/65 — CS 1001, üni W6: 19 Ekim Pazartesi dersi.",
-     "Konu: Functions (tahmini).",
-     "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır.",
-     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
+     "Telafi 45/72 — CS 1011 (Etik), üni W5: 12 Ekim Pazartesi dersi.",
+     "Konu: Binary representation: 2's complement, ASCII, strings.",
+     "Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz.",
+     "Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "01 Veri Depolama #3 (2'ye tümleyen, ASCII)",
+      "https://www.youtube.com/watch?v=RAB6I8wzDkI&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=3",
+      ""
+     ],
+     [
+      "01 Veri Depolama #4",
+      "https://www.youtube.com/watch?v=JULi0Io9-30&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=4",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "16:00"
@@ -2099,25 +1816,14 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 58/65 — Fizik II, üni W6: 20 Ekim Salı dersi (1/2). Konu: Capacitance, dielectrics. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "text": "Telafi 46/72 — CS 1001, üni W5: 12 Ekim Pazartesi dersi (1/3). Konu: Loops (devam) + functions'a giriş (tahmini). LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 58/65 — Fizik II, üni W6: 20 Ekim Salı dersi (1/2).",
-     "Konu: Capacitance, dielectrics.",
-     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
+     "Telafi 46/72 — CS 1001, üni W5: 12 Ekim Pazartesi dersi (1/3).",
+     "Konu: Loops (devam) + functions'a giriş (tahmini).",
+     "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [
-     [
-      "Kondansatör",
-      "https://www.youtube.com/watch?v=PYsoArhn1uU&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=20",
-      ""
-     ],
-     [
-      "Silindirik ve Küresel Kondansatör",
-      "https://www.youtube.com/watch?v=hUj0U8bSjLM&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=21",
-      ""
-     ]
-    ],
+    "links": [],
     "how": [],
     "lab_note": null,
     "clock": "19:15"
@@ -2129,13 +1835,25 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 59/65 — kapalı kitap kontrolü: Matematik I. W1–W6: kapalı kitap 6 karışık problem (limit, süreklilik, türev kuralları, uygulamalar). Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
+    "text": "Telafi 47/72 — Fizik II, üni W5: 13 Ekim Salı dersi (1/2). Konu: Electric potential. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 59/65 — kapalı kitap kontrolü: Matematik I.",
-     "W1–W6: kapalı kitap 6 karışık problem (limit, süreklilik, türev kuralları, uygulamalar).",
-     "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
+     "Telafi 47/72 — Fizik II, üni W5: 13 Ekim Salı dersi (1/2).",
+     "Konu: Electric potential.",
+     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "Elektrik Potansiyel Fark/Enerji",
+      "https://www.youtube.com/watch?v=6-9DjW33Ed4&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=15",
+      ""
+     ],
+     [
+      "Noktasal Yükün Potansiyeli",
+      "https://www.youtube.com/watch?v=DWQDY0DIYo8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=16",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "20:30"
@@ -2147,11 +1865,12 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 60/65 — kapalı kitap kontrolü: Fizik I. W1–W6: kapalı kitap 5 problem (birim/boyut analizi, vektör, hareket). Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
+    "text": "Telafi 48/72 — Fizik II, üni W5: 14 Ekim Çarşamba dersi (2/2). Konu: Electric potential. aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 60/65 — kapalı kitap kontrolü: Fizik I.",
-     "W1–W6: kapalı kitap 5 problem (birim/boyut analizi, vektör, hareket).",
-     "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
+     "Telafi 48/72 — Fizik II, üni W5: 14 Ekim Çarşamba dersi (2/2).",
+     "Konu: Electric potential.",
+     "aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [],
     "how": [],
@@ -2165,13 +1884,25 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 61/65 — kapalı kitap kontrolü: Fizik II. W1–W6: kapalı kitap 4 problem (Coulomb, elektrik alan, Gauss). Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
+    "text": "Telafi 49/72 — Matematik I, üni W5: 15 Ekim Perşembe dersi (1/2). Konu: Curve sketching, L'Hospital, optimization. BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem. Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 61/65 — kapalı kitap kontrolü: Fizik II.",
-     "W1–W6: kapalı kitap 4 problem (Coulomb, elektrik alan, Gauss).",
-     "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
+     "Telafi 49/72 — Matematik I, üni W5: 15 Ekim Perşembe dersi (1/2).",
+     "Konu: Curve sketching, L'Hospital, optimization.",
+     "BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem.",
+     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "L'Hospital Kuralı",
+      "https://www.youtube.com/watch?v=h1iQlw0OOjc&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=43",
+      ""
+     ],
+     [
+      "0/0 L'Hospital",
+      "https://www.youtube.com/watch?v=0sQ8fnYR2UY&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=44",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "09:00"
@@ -2183,13 +1914,25 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 62/65 — kapalı kitap kontrolü: CS 1001. W1–W6: bakmadan 3 küçük program yaz ve çalıştır (tipler, koşullar, döngüler). Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
+    "text": "Telafi 50/72 — Fizik I, üni W5: 15 Ekim Perşembe dersi (1/2). Konu: Motion in two dimensions, projectile. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 62/65 — kapalı kitap kontrolü: CS 1001.",
-     "W1–W6: bakmadan 3 küçük program yaz ve çalıştır (tipler, koşullar, döngüler).",
-     "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
+     "Telafi 50/72 — Fizik I, üni W5: 15 Ekim Perşembe dersi (1/2).",
+     "Konu: Motion in two dimensions, projectile.",
+     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "İki Boyutta Sabit İvmeli Hareket",
+      "https://www.youtube.com/watch?v=_iez44u2M2Y&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=33",
+      ""
+     ],
+     [
+      "Eğik Atış ve Çeşitleri (67 dk)",
+      "https://www.youtube.com/watch?v=kS8ujPz-P4Q&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=34",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "12:45"
@@ -2201,13 +1944,25 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 63/65 — kapalı kitap kontrolü: CS 1011 (Etik). W1–W6: kavramları bakmadan 10 madde yaz, slaytlarla karşılaştır. Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
+    "text": "Telafi 51/72 — İngilizce, üni W5: 15 Ekim Perşembe dersi. Konu: Process writing; passive voice. Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap. Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 63/65 — kapalı kitap kontrolü: CS 1011 (Etik).",
-     "W1–W6: kavramları bakmadan 10 madde yaz, slaytlarla karşılaştır.",
-     "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
+     "Telafi 51/72 — İngilizce, üni W5: 15 Ekim Perşembe dersi.",
+     "Konu: Process writing; passive voice.",
+     "Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap.",
+     "Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [],
+    "links": [
+     [
+      "Process Essay Nedir",
+      "https://www.youtube.com/watch?v=ji7OIPBMsYk&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=13",
+      ""
+     ],
+     [
+      "Essay Kontrol #2 – Process Essay",
+      "https://www.youtube.com/watch?v=6xc0pJiemtw&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=42",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "14:00"
@@ -2219,11 +1974,12 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 64/65 — kapalı kitap kontrolü: İngilizce. W1–W6: kalıplarla 1 paragraf yaz, kitapçıktaki örnekle karşılaştır. Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
+    "text": "Telafi 52/72 — CS 1001, üni W5: 15 Ekim Perşembe dersi (2/3). Konu: Loops (devam) + functions'a giriş (tahmini). aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 64/65 — kapalı kitap kontrolü: İngilizce.",
-     "W1–W6: kalıplarla 1 paragraf yaz, kitapçıktaki örnekle karşılaştır.",
-     "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
+     "Telafi 52/72 — CS 1001, üni W5: 15 Ekim Perşembe dersi (2/3).",
+     "Konu: Loops (devam) + functions'a giriş (tahmini).",
+     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [],
     "how": [],
@@ -2254,12 +2010,12 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "catchup",
-    "text": "Telafi 65/65 — Fizik II, üni W6: 21 Ekim Çarşamba dersi (2/2). Konu: Capacitance, dielectrics. aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al. Telafi bununla kapanır; yarından itibaren günlük tekrar/hazırlık başlar.",
+    "text": "Telafi 53/72 — Matematik I, üni W5: 16 Ekim Cuma dersi (2/2). Konu: Curve sketching, L'Hospital, optimization. aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora). Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Telafi 65/65 — Fizik II, üni W6: 21 Ekim Çarşamba dersi (2/2).",
-     "Konu: Capacitance, dielectrics.",
-     "aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine.",
-     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al. Telafi bununla kapanır; yarından itibaren günlük tekrar/hazırlık başlar."
+     "Telafi 53/72 — Matematik I, üni W5: 16 Ekim Cuma dersi (2/2).",
+     "Konu: Curve sketching, L'Hospital, optimization.",
+     "aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora).",
+     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [],
     "how": [],
@@ -2267,30 +2023,66 @@
     "clock": "17:30"
    },
    {
+    "date": "2026-10-21",
+    "day": 2,
+    "time": "07",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 54/72 — Fizik I, üni W5: 16 Ekim Cuma dersi (2/2). Konu: Motion in two dimensions, projectile. aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "steps": [
+     "Telafi 54/72 — Fizik I, üni W5: 16 Ekim Cuma dersi (2/2).",
+     "Konu: Motion in two dimensions, projectile.",
+     "aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "19:15"
+   },
+   {
+    "date": "2026-10-21",
+    "day": 2,
+    "time": "08",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 55/72 — CS 1001, üni W5: 16 Ekim Cuma dersi (3/3). Konu: Loops (devam) + functions'a giriş (tahmini). aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "steps": [
+     "Telafi 55/72 — CS 1001, üni W5: 16 Ekim Cuma dersi (3/3).",
+     "Konu: Loops (devam) + functions'a giriş (tahmini).",
+     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "20:30"
+   },
+   {
     "date": "2026-10-22",
     "day": 3,
     "time": "01",
     "kind": "uni_study",
-    "minutes": 120,
-    "role": "",
-    "text": "Matematik I — vize kampı, Konu özeti (W8: Area between curves, volume (devam)). her konu için 1 sayfa özet + formül/kavram kartı; videoyu 1.25x izle, örnekte durdur, kendin çöz; sonra ders notundaki çözümlü örnekleri kapatıp yeniden çöz. Çıktı: 1 sayfa özet + kartlar.",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 56/72 — CS 1011 (Etik), üni W6: 19 Ekim Pazartesi dersi. Konu: Von Neumann architecture: machine instructions, fetch–decode–execute. Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz. Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Matematik I — vize kampı, Konu özeti (W8: Area between curves, volume (devam)). her konu için 1 sayfa özet + formül/kavram kartı; videoyu 1.25x izle, örnekte durdur, kendin çöz; sonra ders notundaki çözümlü örnekleri kapatıp yeniden çöz. Çıktı: 1 sayfa özet + kartlar."
+     "Telafi 56/72 — CS 1011 (Etik), üni W6: 19 Ekim Pazartesi dersi.",
+     "Konu: Von Neumann architecture: machine instructions, fetch–decode–execute.",
+     "Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz.",
+     "Bitti sayılır: özet slaytlarla karşılaştırıldı. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [
      [
-      "Hacim Hesaplama Çeşitleri",
-      "https://www.youtube.com/watch?v=BTr8DYO0Kz0&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=107",
+      "02 Veri İşleme #1 (CPU, makine dili)",
+      "https://www.youtube.com/watch?v=ToWKCcA-Y4Q&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=6",
       ""
      ],
      [
-      "Disk/Washer (x-ekseni)",
-      "https://www.youtube.com/watch?v=Zter8dFE3hY&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=108",
-      ""
-     ],
-     [
-      "Disk/Washer (y-ekseni)",
-      "https://www.youtube.com/watch?v=p_39zZkbOHw&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=109",
+      "02 Veri İşleme #2 (fetch–decode–execute)",
+      "https://www.youtube.com/watch?v=_PLmTK6Jk_8&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=7",
       ""
      ]
     ],
@@ -2303,42 +2095,19 @@
     "day": 3,
     "time": "02",
     "kind": "uni_study",
-    "minutes": 90,
-    "role": "",
-    "text": "Fizik II — vize kampı, Konu özeti (W5: Electric potential; W6: Capacitance, dielectrics; W7: Current, resistance, power). her konu için 1 sayfa özet + formül/kavram kartı; videoyu 1.25x izle, örnekte durdur, kendin çöz; sonra ders notundaki çözümlü örnekleri kapatıp yeniden çöz. Çıktı: 1 sayfa özet + kartlar.",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 57/72 — CS 1001, üni W6: 19 Ekim Pazartesi dersi (1/3). Konu: Functions (tahmini). LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Fizik II — vize kampı, Konu özeti (W5: Electric potential; W6: Capacitance, dielectrics; W7: Current, resistance, power). her konu için 1 sayfa özet + formül/kavram kartı; videoyu 1.25x izle, örnekte durdur, kendin çöz; sonra ders notundaki çözümlü örnekleri kapatıp yeniden çöz. Çıktı: 1 sayfa özet + kartlar."
+     "Telafi 57/72 — CS 1001, üni W6: 19 Ekim Pazartesi dersi (1/3).",
+     "Konu: Functions (tahmini).",
+     "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
     ],
-    "links": [
-     [
-      "Elektrik Potansiyel Fark/Enerji",
-      "https://www.youtube.com/watch?v=6-9DjW33Ed4&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=15",
-      ""
-     ],
-     [
-      "Noktasal Yükün Potansiyeli",
-      "https://www.youtube.com/watch?v=DWQDY0DIYo8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=16",
-      ""
-     ],
-     [
-      "Potansiyel Farkla Alan Bulma",
-      "https://www.youtube.com/watch?v=AC_tn8wQ6P8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=17",
-      ""
-     ],
-     [
-      "Kondansatör",
-      "https://www.youtube.com/watch?v=PYsoArhn1uU&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=20",
-      ""
-     ],
-     [
-      "Silindirik ve Küresel Kondansatör",
-      "https://www.youtube.com/watch?v=hUj0U8bSjLM&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=21",
-      ""
-     ]
-    ],
+    "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "17:30"
+    "clock": "17:00"
    },
    {
     "date": "2026-10-22",
@@ -2358,32 +2127,99 @@
     "clock": "19:10"
    },
    {
+    "date": "2026-10-22",
+    "day": 3,
+    "time": "04",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 58/72 — Fizik II, üni W6: 20 Ekim Salı dersi (1/2). Konu: Capacitance, dielectrics. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "steps": [
+     "Telafi 58/72 — Fizik II, üni W6: 20 Ekim Salı dersi (1/2).",
+     "Konu: Capacitance, dielectrics.",
+     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
+    ],
+    "links": [
+     [
+      "Kondansatör",
+      "https://www.youtube.com/watch?v=PYsoArhn1uU&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=20",
+      ""
+     ],
+     [
+      "Silindirik ve Küresel Kondansatör",
+      "https://www.youtube.com/watch?v=hUj0U8bSjLM&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=21",
+      ""
+     ]
+    ],
+    "how": [],
+    "lab_note": null,
+    "clock": "20:15"
+   },
+   {
+    "date": "2026-10-22",
+    "day": 3,
+    "time": "05",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 59/72 — Fizik II, üni W6: 21 Ekim Çarşamba dersi (2/2). Konu: Capacitance, dielectrics. aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "steps": [
+     "Telafi 59/72 — Fizik II, üni W6: 21 Ekim Çarşamba dersi (2/2).",
+     "Konu: Capacitance, dielectrics.",
+     "aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "21:30"
+   },
+   {
     "date": "2026-10-23",
     "day": 4,
     "time": "01",
     "kind": "uni_study",
-    "minutes": 75,
-    "role": "",
-    "text": "Fizik I — vize kampı, Konu özeti (W5: Motion in two dimensions, projectile; W6: Uniform circular motion, centripetal/tangential acceleration). her konu için 1 sayfa özet + formül/kavram kartı; videoyu 1.25x izle, örnekte durdur, kendin çöz; sonra ders notundaki çözümlü örnekleri kapatıp yeniden çöz. Çıktı: 1 sayfa özet + kartlar.",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 60/72 — Matematik I, üni W6: 22 Ekim Perşembe dersi (1/2). Konu: Area/distance, definite integrals, Fundamental Theorem of Calculus. BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem. Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Fizik I — vize kampı, Konu özeti (W5: Motion in two dimensions, projectile; W6: Uniform circular motion, centripetal/tangential acceleration). her konu için 1 sayfa özet + formül/kavram kartı; videoyu 1.25x izle, örnekte durdur, kendin çöz; sonra ders notundaki çözümlü örnekleri kapatıp yeniden çöz. Çıktı: 1 sayfa özet + kartlar."
+     "Telafi 60/72 — Matematik I, üni W6: 22 Ekim Perşembe dersi (1/2).",
+     "Konu: Area/distance, definite integrals, Fundamental Theorem of Calculus.",
+     "BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem.",
+     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [
      [
-      "İki Boyutta Sabit İvmeli Hareket",
-      "https://www.youtube.com/watch?v=_iez44u2M2Y&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=33",
+      "İntegral Temel Bilgiler",
+      "https://www.youtube.com/watch?v=IiFc9w127Kw&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=67",
       ""
      ],
      [
-      "Eğik Atış ve Çeşitleri (67 dk)",
-      "https://www.youtube.com/watch?v=kS8ujPz-P4Q&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=34",
+      "İntegral Alma Kuralları (49 dk)",
+      "https://www.youtube.com/watch?v=y-vBcb6k_vk&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=68",
       ""
-     ],
-     [
-      "Eğik Atış Soru Çözümü",
-      "https://www.youtube.com/watch?v=CbIyrAODRdQ&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=37",
-      ""
-     ],
+     ]
+    ],
+    "how": [],
+    "lab_note": null,
+    "clock": "12:45"
+   },
+   {
+    "date": "2026-10-23",
+    "day": 4,
+    "time": "02",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 61/72 — Fizik I, üni W6: 22 Ekim Perşembe dersi (1/2). Konu: Uniform circular motion, centripetal/tangential acceleration. Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "steps": [
+     "Telafi 61/72 — Fizik I, üni W6: 22 Ekim Perşembe dersi (1/2).",
+     "Konu: Uniform circular motion, centripetal/tangential acceleration.",
+     "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
+    ],
+    "links": [
      [
       "Düzgün Dairesel Hareket, Teğetsel/Radyal İvme",
       "https://www.youtube.com/watch?v=1e1c4MHYNDs&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=35",
@@ -2397,49 +2233,7 @@
     ],
     "how": [],
     "lab_note": null,
-    "clock": "12:30"
-   },
-   {
-    "date": "2026-10-23",
-    "day": 4,
-    "time": "02",
-    "kind": "uni_study",
-    "minutes": 90,
-    "role": "",
-    "text": "CS 1011 (Etik) — vize kampı, Konu özeti (W6: Von Neumann architecture: machine instructions, fetch–decode–execute; W7: Registers (MAR/MDR/IR/PC); assemblers, higher-level languages; W8: Vize dönemi). her konu için 1 sayfa özet + formül/kavram kartı; videoyu 1.25x izle, örnekte durdur, kendin çöz; sonra ders notundaki çözümlü örnekleri kapatıp yeniden çöz. Çıktı: 1 sayfa özet + kartlar.",
-    "steps": [
-     "CS 1011 (Etik) — vize kampı, Konu özeti (W6: Von Neumann architecture: machine instructions, fetch–decode–execute; W7: Registers (MAR/MDR/IR/PC); assemblers, higher-level languages; W8: Vize dönemi). her konu için 1 sayfa özet + formül/kavram kartı; videoyu 1.25x izle, örnekte durdur, kendin çöz; sonra ders notundaki çözümlü örnekleri kapatıp yeniden çöz. Çıktı: 1 sayfa özet + kartlar."
-    ],
-    "links": [
-     [
-      "02 Veri İşleme #1 (CPU, makine dili)",
-      "https://www.youtube.com/watch?v=ToWKCcA-Y4Q&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=6",
-      ""
-     ],
-     [
-      "02 Veri İşleme #2 (fetch–decode–execute)",
-      "https://www.youtube.com/watch?v=_PLmTK6Jk_8&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=7",
-      ""
-     ],
-     [
-      "01 Veri Depolama #5",
-      "https://www.youtube.com/watch?v=o85E6gejm80&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=5",
-      ""
-     ],
-     [
-      "01 Veri Depolama #1 (bit, kapılar, Boolean)",
-      "https://www.youtube.com/watch?v=0ZXIx0A_eSY&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=1",
-      ""
-     ],
-     [
-      "01 Veri Depolama #2 (bellek, ikili sayılar)",
-      "https://www.youtube.com/watch?v=j09FgdymP48&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=2",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "16:15"
+    "clock": "16:00"
    },
    {
     "date": "2026-10-23",
@@ -2459,99 +2253,18 @@
     "clock": "18:00"
    },
    {
-    "date": "2026-10-24",
-    "day": 5,
-    "time": "01",
+    "date": "2026-10-23",
+    "day": 4,
+    "time": "04",
     "kind": "uni_study",
-    "minutes": 90,
-    "role": "",
-    "text": "Matematik I — vize kampı, Konu özeti (W7: Area between curves, volume; W8: Area between curves, volume (devam)). her konu için 1 sayfa özet + formül/kavram kartı; videoyu 1.25x izle, örnekte durdur, kendin çöz; sonra ders notundaki çözümlü örnekleri kapatıp yeniden çöz. Çıktı: 1 sayfa özet + kartlar.",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 62/72 — İngilizce, üni W6: 22 Ekim Perşembe dersi. Konu: Space exploration; plagiarism; reflection paragraph. Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap. Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al.",
     "steps": [
-     "Matematik I — vize kampı, Konu özeti (W7: Area between curves, volume; W8: Area between curves, volume (devam)). her konu için 1 sayfa özet + formül/kavram kartı; videoyu 1.25x izle, örnekte durdur, kendin çöz; sonra ders notundaki çözümlü örnekleri kapatıp yeniden çöz. Çıktı: 1 sayfa özet + kartlar."
-    ],
-    "links": [
-     [
-      "İntegralde Alan Çeşitleri",
-      "https://www.youtube.com/watch?v=TPj9armytgI&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=97",
-      ""
-     ],
-     [
-      "x-ekseni ile Alan",
-      "https://www.youtube.com/watch?v=bDa3ELie0LE&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=99",
-      ""
-     ],
-     [
-      "y-ekseni ile Alan",
-      "https://www.youtube.com/watch?v=nf3FL2j-tRs&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=100",
-      ""
-     ],
-     [
-      "Hacim Hesaplama Çeşitleri",
-      "https://www.youtube.com/watch?v=BTr8DYO0Kz0&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=107",
-      ""
-     ],
-     [
-      "Disk/Washer (x-ekseni)",
-      "https://www.youtube.com/watch?v=Zter8dFE3hY&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=108",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "09:30"
-   },
-   {
-    "date": "2026-10-24",
-    "day": 5,
-    "time": "02",
-    "kind": "uni_study",
-    "minutes": 90,
-    "role": "",
-    "text": "Fizik I — vize kampı, Konu özeti (W7: Laws of motion: Newton 1–2, force, mass; W8: Newton 3, friction — MIDTERM dönemi). her konu için 1 sayfa özet + formül/kavram kartı; videoyu 1.25x izle, örnekte durdur, kendin çöz; sonra ders notundaki çözümlü örnekleri kapatıp yeniden çöz. Çıktı: 1 sayfa özet + kartlar.",
-    "steps": [
-     "Fizik I — vize kampı, Konu özeti (W7: Laws of motion: Newton 1–2, force, mass; W8: Newton 3, friction — MIDTERM dönemi). her konu için 1 sayfa özet + formül/kavram kartı; videoyu 1.25x izle, örnekte durdur, kendin çöz; sonra ders notundaki çözümlü örnekleri kapatıp yeniden çöz. Çıktı: 1 sayfa özet + kartlar."
-    ],
-    "links": [
-     [
-      "Dinamik: Kuvvet ve Hareket Kanunları Giriş",
-      "https://www.youtube.com/watch?v=XSpAKhJ8URo&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=48",
-      ""
-     ],
-     [
-      "Newton'un Hareket Yasaları",
-      "https://www.youtube.com/watch?v=K7CVC5eALpA&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=49",
-      ""
-     ],
-     [
-      "Newton Yasaları Örnek Soru",
-      "https://www.youtube.com/watch?v=CwefPp3PzA8&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=50",
-      ""
-     ],
-     [
-      "Sürtünme Kuvveti ve FBD Çizimi",
-      "https://www.youtube.com/watch?v=egsr8IDW-kY&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=54",
-      ""
-     ],
-     [
-      "Dinamik Örnek Soru-2",
-      "https://www.youtube.com/watch?v=E-ZWUNnrOkU&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=56",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "11:20"
-   },
-   {
-    "date": "2026-10-24",
-    "day": 5,
-    "time": "03",
-    "kind": "uni_study",
-    "minutes": 90,
-    "role": "",
-    "text": "İngilizce — vize kampı, Konu özeti (W6: Space exploration; plagiarism; reflection paragraph; W7: Midterm practice (29 Ekim tatil); W8: Midterm week (ders yok)). her konu için 1 sayfa özet + formül/kavram kartı; videoyu 1.25x izle, örnekte durdur, kendin çöz; sonra ders notundaki çözümlü örnekleri kapatıp yeniden çöz. Çıktı: 1 sayfa özet + kartlar.",
-    "steps": [
-     "İngilizce — vize kampı, Konu özeti (W6: Space exploration; plagiarism; reflection paragraph; W7: Midterm practice (29 Ekim tatil); W8: Midterm week (ders yok)). her konu için 1 sayfa özet + formül/kavram kartı; videoyu 1.25x izle, örnekte durdur, kendin çöz; sonra ders notundaki çözümlü örnekleri kapatıp yeniden çöz. Çıktı: 1 sayfa özet + kartlar."
+     "Telafi 62/72 — İngilizce, üni W6: 22 Ekim Perşembe dersi.",
+     "Konu: Space exploration; plagiarism; reflection paragraph.",
+     "Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap.",
+     "Bitti sayılır: alıştırmalar/paragraf bitti. Anlamadığın yeri derste sormak için not al."
     ],
     "links": [
      [
@@ -2563,26 +2276,128 @@
       "Essay Kalıpları Nasıl Kullanılır",
       "https://www.youtube.com/watch?v=nnC2kbqsr-c&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=28",
       ""
-     ],
-     [
-      "Writing Sınavları için Tavsiyeler",
-      "https://www.youtube.com/watch?v=-5Qhgv-el1Q&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=38",
-      ""
-     ],
-     [
-      "Gerçek Hayattan Writing Hataları",
-      "https://www.youtube.com/watch?v=g3ic7_QJlus&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=39",
-      ""
      ]
     ],
     "how": [],
     "lab_note": null,
-    "clock": "14:00"
+    "clock": "19:15"
+   },
+   {
+    "date": "2026-10-23",
+    "day": 4,
+    "time": "05",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 63/72 — CS 1001, üni W6: 22 Ekim Perşembe dersi (2/3). Konu: Functions (tahmini). aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "steps": [
+     "Telafi 63/72 — CS 1001, üni W6: 22 Ekim Perşembe dersi (2/3).",
+     "Konu: Functions (tahmini).",
+     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "20:30"
+   },
+   {
+    "date": "2026-10-23",
+    "day": 4,
+    "time": "06",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 64/72 — Matematik I, üni W6: 23 Ekim Cuma dersi (2/2). Konu: Area/distance, definite integrals, Fundamental Theorem of Calculus. aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora). Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al.",
+    "steps": [
+     "Telafi 64/72 — Matematik I, üni W6: 23 Ekim Cuma dersi (2/2).",
+     "Konu: Area/distance, definite integrals, Fundamental Theorem of Calculus.",
+     "aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora).",
+     "Bitti sayılır: problemler çözüldü, takıldığın soru işaretlendi. Anlamadığın yeri derste sormak için not al."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "21:45"
+   },
+   {
+    "date": "2026-10-24",
+    "day": 5,
+    "time": "01",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 65/72 — Fizik I, üni W6: 23 Ekim Cuma dersi (2/2). Konu: Uniform circular motion, centripetal/tangential acceleration. aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine. Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al.",
+    "steps": [
+     "Telafi 65/72 — Fizik I, üni W6: 23 Ekim Cuma dersi (2/2).",
+     "Konu: Uniform circular motion, centripetal/tangential acceleration.",
+     "aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine.",
+     "Bitti sayılır: formül kartı + problemler bitti. Anlamadığın yeri derste sormak için not al."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "09:30"
+   },
+   {
+    "date": "2026-10-24",
+    "day": 5,
+    "time": "02",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 66/72 — CS 1001, üni W6: 23 Ekim Cuma dersi (3/3). Konu: Functions (tahmini). aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap. Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al.",
+    "steps": [
+     "Telafi 66/72 — CS 1001, üni W6: 23 Ekim Cuma dersi (3/3).",
+     "Konu: Functions (tahmini).",
+     "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap.",
+     "Bitti sayılır: kodlar bakmadan çalışıyor. Anlamadığın yeri derste sormak için not al."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "10:45"
+   },
+   {
+    "date": "2026-10-24",
+    "day": 5,
+    "time": "03",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 67/72 — kapalı kitap kontrolü: Matematik I. W1–W6: kapalı kitap 6 karışık problem (limit, süreklilik, türev kuralları, uygulamalar). Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
+    "steps": [
+     "Telafi 67/72 — kapalı kitap kontrolü: Matematik I.",
+     "W1–W6: kapalı kitap 6 karışık problem (limit, süreklilik, türev kuralları, uygulamalar).",
+     "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "12:30"
    },
    {
     "date": "2026-10-24",
     "day": 5,
     "time": "04",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 68/72 — kapalı kitap kontrolü: Fizik I. W1–W6: kapalı kitap 5 problem (birim/boyut analizi, vektör, hareket). Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
+    "steps": [
+     "Telafi 68/72 — kapalı kitap kontrolü: Fizik I.",
+     "W1–W6: kapalı kitap 5 problem (birim/boyut analizi, vektör, hareket).",
+     "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "13:45"
+   },
+   {
+    "date": "2026-10-24",
+    "day": 5,
+    "time": "05",
     "kind": "bootcamp",
     "minutes": 20,
     "role": "maint",
@@ -2595,6 +2410,78 @@
     "how": [],
     "lab_note": null,
     "clock": "15:40"
+   },
+   {
+    "date": "2026-10-24",
+    "day": 5,
+    "time": "06",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 69/72 — kapalı kitap kontrolü: Fizik II. W1–W6: kapalı kitap 4 problem (Coulomb, elektrik alan, Gauss). Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
+    "steps": [
+     "Telafi 69/72 — kapalı kitap kontrolü: Fizik II.",
+     "W1–W6: kapalı kitap 4 problem (Coulomb, elektrik alan, Gauss).",
+     "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "16:00"
+   },
+   {
+    "date": "2026-10-24",
+    "day": 5,
+    "time": "07",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 70/72 — kapalı kitap kontrolü: CS 1001. W1–W6: bakmadan 3 küçük program yaz ve çalıştır (tipler, koşullar, döngüler). Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
+    "steps": [
+     "Telafi 70/72 — kapalı kitap kontrolü: CS 1001.",
+     "W1–W6: bakmadan 3 küçük program yaz ve çalıştır (tipler, koşullar, döngüler).",
+     "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "17:15"
+   },
+   {
+    "date": "2026-10-24",
+    "day": 5,
+    "time": "08",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 71/72 — kapalı kitap kontrolü: CS 1011 (Etik). W1–W6: kavramları bakmadan 10 madde yaz, slaytlarla karşılaştır. Doğru çıkmayan konu → hata defteri + videosunu tekrar izle.",
+    "steps": [
+     "Telafi 71/72 — kapalı kitap kontrolü: CS 1011 (Etik).",
+     "W1–W6: kavramları bakmadan 10 madde yaz, slaytlarla karşılaştır.",
+     "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "19:15"
+   },
+   {
+    "date": "2026-10-24",
+    "day": 5,
+    "time": "09",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "catchup",
+    "text": "Telafi 72/72 — kapalı kitap kontrolü: İngilizce. W1–W6: kalıplarla 1 paragraf yaz, kitapçıktaki örnekle karşılaştır. Doğru çıkmayan konu → hata defteri + videosunu tekrar izle. Telafi bununla kapanır; yarından itibaren günlük tekrar/hazırlık başlar.",
+    "steps": [
+     "Telafi 72/72 — kapalı kitap kontrolü: İngilizce.",
+     "W1–W6: kalıplarla 1 paragraf yaz, kitapçıktaki örnekle karşılaştır.",
+     "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle. Telafi bununla kapanır; yarından itibaren günlük tekrar/hazırlık başlar."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "20:30"
    },
    {
     "date": "2026-10-25",
