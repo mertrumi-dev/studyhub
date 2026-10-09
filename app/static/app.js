@@ -32,7 +32,10 @@
 
   async function api(path, body) {
     const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
-    if (!r.ok) throw new Error(`${path} → ${r.status}`);
+    if (!r.ok) {                                  // sunucunun Türkçe hata mesajı varsa onu göster
+      let msg = ''; try { msg = (await r.json()).error || ''; } catch (_) {}
+      throw new Error(msg || `${path} → ${r.status}`);
+    }
     return r.json();
   }
   let toastTimer;
@@ -551,7 +554,7 @@
     main.innerHTML = `<div class="page">
       <h1>Sorular</h1>
       <p class="muted">Bir PDF'i ya da bootcamp haftasını bitirince buradan kendini test et. Önce bakmadan cevapla, sonra kontrol et. Yanlışların, tekrar etmen gereken yerler.</p>
-      ${d.ai ? '' : '<p class="note-lab">Model anahtarı (ANTHROPIC_API_KEY) yok: ders PDF\'leri için soru üretilemez. Bootcamp soruları çalışır.</p>'}
+      ${d.ai ? '' : '<p class="note-lab">Model anahtarı (GEMINI_API_KEY) yok: ders PDF\'leri için soru üretilemez. Bootcamp soruları çalışır.</p>'}
       <h2>Ders PDF'leri</h2>
       ${d.courses.map(c => `<details class="sec"><summary>${esc(c.code)} · ${esc(c.name)} <span class="muted">(${c.items.length} dosya)</span></summary><div class="inner qlist">
         ${c.items.map(i => `<a class="qrow" href="#/questions/item/${i.id}"><span>${esc(i.name)}</span>${st(i)}</a>`).join('')}</div></details>`).join('') || '<div class="empty">LMS\'ten henüz dosya gelmedi.</div>'}

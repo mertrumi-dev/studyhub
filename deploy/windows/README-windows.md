@@ -47,7 +47,7 @@ cd studyhub
 powershell -ExecutionPolicy Bypass -File deploy\windows\install.ps1   # ilk çalıştırma .env oluşturur
 notepad .env
 ```
-`.env` içinde doldur: `APP_PASSWORD`, `DATABASE_URL=postgresql+psycopg://studyhub:guclu-bir-sifre@127.0.0.1:5432/studyhub`, `MOODLE_USER/MOODLE_PASS` (ya da `MOODLE_SESSION`), `ANTHROPIC_API_KEY`, `MS_CLIENT_ID`, en alttaki Windows satırlarının başındaki `#`'yi kaldır (`MSAL_CACHE`, `EXPLAINER_DIR` → `C:\studyhub\studyhub\data\...`).
+`.env` içinde doldur: `APP_PASSWORD`, `DATABASE_URL=postgresql+psycopg://studyhub:guclu-bir-sifre@127.0.0.1:5432/studyhub`, `MOODLE_USER/MOODLE_PASS` (ya da `MOODLE_SESSION`), `GEMINI_API_KEY` (ücretsiz, aistudio.google.com; Claude istenirse `ANTHROPIC_API_KEY`), `MS_CLIENT_ID`, en alttaki Windows satırlarının başındaki `#`'yi kaldır (`MSAL_CACHE`, `EXPLAINER_DIR` → `C:\studyhub\studyhub\data\...`).
 ```powershell
 powershell -ExecutionPolicy Bypass -File deploy\windows\install.ps1   # ikinci çalıştırma: seed
 .\.venv\Scripts\python.exe serve.py                                   # test: tarayıcıda http://127.0.0.1:8000

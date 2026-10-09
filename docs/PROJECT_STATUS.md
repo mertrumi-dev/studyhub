@@ -51,8 +51,9 @@ MATH1001 → BUders Calculus-1 · PHYS1001 → Rehber Mühendis Genel Fizik I (+
 - Flask + SQLAlchemy 2 + vanilla JS; 4 sekme: Haftalık program / Ödevler / Önemli notlar / Reviewler. Ders kartı: sınıf, o haftanın syllabus konusu, LMS'teki son materyal + özeti, katılım tiki. Bootcamp bloğu: adımlar, linkler, konu özeti, bitti kutusu.
 - **Konu anlatımı v2 (8 Ekim 2026):** Kaan'ın isteğiyle anlatım komutu değişti: konu eksiksiz ve sıfırdan anlatılır (her sembol açıklanır, benzetme, "neden", ara adımları yazılı örnekler, sık karışanlar, sınavda nasıl sorulur, cevaplı "Sıra sende"). `explain.VERSION` değişince worker bütün anlatımları bir kez yeniden üretir (en yeni dosyadan başlayarak tur başına 4; eski PDF yenisi gelene kadar açılır, yenilenen için yeni not düşülmez).
 - **Sorular sekmesi (8 Ekim 2026):** her hoca dosyası (PDF/slayt) için model 15 pekiştirme sorusu üretir (5 hatırla, 6 çoktan seçmeli, 4 uygula; cevap + kısa açıklama). Kaynak: dosya metni → yoksa konu anlatımı → yoksa slayt görselleri. Worker her turda en yeni 3 dosyayı işler (`quiz_pending`, konu anlatımından sonra); panelden "15 soruyu şimdi üret" ile beklemeden üretilir. Ödev/quiz/sınav adlı dosyalardan soru üretilmez (notlu iş). Çoktan seçmeli sunucuda puanlanır; diğerlerinde cevabı göster → Bildim/Bilemedim. "Baştan çöz" cevapları siler. Bootcamp haftalarının soruları **modelsiz**, plandan (konular + Mastery Gate); cevap haftanın resmi kaynağında. Tablo `questions`, `LmsItem.quiz_status`.
+- **Model sağlayıcı Gemini (9 Ekim 2026):** Claude API kredi uyarısı verdi; Kaan ücretsiz Gemini katmanını seçti (gönderilen materyal/mail Google'ın ürün geliştirmesinde kullanılabilir, dakika/gün sınırı var; Kaan kabul etti). Bütün model çağrıları `worker/llm.py`'den geçer: `LLM_PROVIDER` (boşsa hangi anahtar varsa, ikisi de varsa gemini), güçlü model (anlatım, sorular) `GEMINI_MODEL`, hızlı model (özet, mail, ödev) `GEMINI_MODEL_SMALL`, istekler arası en az `GEMINI_MIN_INTERVAL_S` (7) sn. 429 gelince o model bekletilir (sunucunun önerdiği süre, en az 60 sn; günlük kota bitince 1 saat), işler sonraki turda kaldığı yerden devam eder. Sınır yüzünden sınıflandırılamayan mailler yine kaydedilir (`category` boş), `classify_pending` sonra sınıflandırır. Bağlantı testi: `.venv\Scripts\python.exe -m worker.llm`.
 - Kamp haftaları (`Week.kind = camp`), Türkçe video linkleri, takvim sırasıyla ileri/geri gezinme.
-- Worker (15 dk): LMS tarama (HTML scraping), dosya metni çıkarma, Anthropic özetleri, Outlook (Graph, device code), **hoca dosyalarından Türkçe konu anlatımı PDF'i** (metin yoksa slayt görselleri → vision).
+- Worker (15 dk): LMS tarama (HTML scraping), dosya metni çıkarma, model özetleri (Gemini; `worker/llm.py`), Outlook (Graph, device code), **hoca dosyalarından Türkçe konu anlatımı PDF'i** (metin yoksa slayt görselleri → vision).
 - Windows desteği: waitress (`serve.py`), python-dotenv, `install.ps1`, `services.ps1` (NSSM), `update.ps1` (güvenli güncelleme, hata olursa servisleri eski kodla açar), `doctor.ps1` (maskeli teşhis raporu), `/healthz`.
 - Test edilenler (bulutta, SQLite ile): seed (54 hafta / 1159 blok), API uçları, auth, waitress, healthz, doctor, şifre maskeleme, PDF üretimi, 4 PowerShell scriptinin sözdizimi.
 
@@ -65,7 +66,8 @@ MATH1001 → BUders Calculus-1 · PHYS1001 → Rehber Mühendis Genel Fizik I (+
 
 **Açık işler:**
 - [ ] Mail: okul tenant'ı Graph'a "admin approval" istedi (3 Ekim 2026). Plan B: Outlook kuralı → ayrı Gmail → IMAP (`worker/imapmail.py`); yönlendirme denendi ve çalışıyor, `.env`'e `IMAP_USER`/`IMAP_PASS` girilince canlıya geçer.
-- [x] `ANTHROPIC_API_KEY` canlı (3 Ekim 2026, workspace'e bağlı anahtar). Özetler ucuz modelle, konu anlatımı güncel modelle; ilk PDF'lerin kalitesine bakılacak.
+- [x] `ANTHROPIC_API_KEY` canlı (3 Ekim 2026, workspace'e bağlı anahtar). 9 Ekim'de kredi uyarısı → Gemini'ye geçiş.
+- [ ] `GEMINI_API_KEY` VDS `.env`'ine girilecek (dosyadan, konsola yapıştırmadan); `python -m worker.llm` ile doğrulanacak, ilk Gemini anlatımlarının kalitesine bakılacak.
 - [ ] Tailscale'de VDS (`studyhub`) için key expiry kapatılmalı.
 - [ ] Program tam çalışınca planlanan büyük düzenleme turu.
 

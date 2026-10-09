@@ -3,7 +3,7 @@ import os, sys, time, logging, re
 from datetime import datetime, date, timedelta
 from app.db import SessionLocal, init_db
 from app.models import Course, LmsItem, Assignment, Mail, Note, SyncLog, Block, Week, Setting, utcnow
-from . import moodle, extract, summarize, outlook, imapmail, explain, quiz
+from . import moodle, extract, summarize, outlook, imapmail, explain, quiz, llm
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 log = logging.getLogger("worker")
@@ -32,7 +32,7 @@ def _note(s, course, title, body, ref_type=None, ref_id=None, pinned=False):
 
 # ---------------- LMS ----------------
 def _ai_enabled():
-    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+    return llm.enabled()                    # Gemini ya da Claude anahtarı var mı (worker/llm.py)
 
 
 def sync_lms(s):
@@ -268,28 +268,57 @@ def sync_outlook(s):
         log.warning("IMAP okunamadı: %s", e)
         if not mails:
             raise                                      # tek kaynak buysa hata sync_log'a düşsün
-    n = 0
+    n = 0; limited = False
     for m in mails:
         if s.query(Mail).filter_by(graph_id=m["graph_id"]).one_or_none():
             continue
-        row = Mail(graph_id=m["graph_id"], received=m["received"], sender=m["sender"], subject=m["subject"], preview=m["preview"], body_text=(m["body"] or "")[:20000])
-        if SYSTEM_SENDERS.search(m["sender"] or ""):
-            cls = {"importance": "low", "category": "admin"}      # Google/Microsoft hesap bildirimleri: modele sorma, öne çıkarma
-        else:
-            try:
-                cls = summarize.classify_mail(m["sender"], m["subject"], m["body"]) or {}
-            except Exception as e:
-                log.warning("mail sınıflandırma: %s", e); cls = {}
-        row.importance = cls.get("importance", "normal"); row.category = cls.get("category", "other"); row.summary = cls.get("summary"); row.action = cls.get("action") or None
-        if cls.get("action_due"):
-            row.action_due = _parse_due(cls["action_due"])
+        row = Mail(graph_id=m["graph_id"], received=m["received"], sender=m["sender"], subject=m["subject"], preview=m["preview"], body_text=(m["body"] or "")[:20000], importance="normal")
         s.add(row); s.flush(); n += 1
-        if row.importance == "high":
-            _note(s, _match_course(s, m["subject"] + " " + (m["body"] or "")[:500]), f"Önemli mail: {m['subject']}", f"{m['sender']} · {m['received']:%d.%m %H:%M}\n{row.summary or m['preview']}\n{('Yapılacak: ' + row.action) if row.action else ''}", ref_type="mail", ref_id=row.id, pinned=True)
-            if row.action and row.category in MAIL_TASK_CATEGORIES:
-                key = f"mail:{m['graph_id']}"
-                if not s.query(Assignment).filter_by(source_key=key).one_or_none():
-                    s.add(Assignment(course_code=_match_course(s, m["subject"]), source="mail", source_key=key, title=row.action[:300], due=row.action_due, description=m["subject"]))
+        if not limited:
+            limited = not _classify(s, row)          # model sınırı dolduysa kalan mailler kaydedilir, sınıflandırma sonraki tura kalır
+    s.commit()
+    return n
+
+
+def _classify(s, row):
+    """Maili sınıflandırır, önemliyse not ve (ödev/sınavsa) ödev kaydı açar. False: model sınırı doldu, mail
+    sınıflandırılmadan kaldı (category boş) ve classify_pending sonra yeniden dener."""
+    if SYSTEM_SENDERS.search(row.sender or ""):
+        cls = {"importance": "low", "category": "admin"}      # Google/Microsoft hesap bildirimleri: modele sorma, öne çıkarma
+    else:
+        try:
+            cls = summarize.classify_mail(row.sender, row.subject, row.body_text)
+        except llm.RateLimited as e:
+            log.warning("mail sınıflandırma ertelendi: %s", e); return False
+        except Exception as e:
+            log.warning("mail sınıflandırma: %s", e); cls = {}
+        if cls is None and _ai_enabled():
+            cls = {}                                          # model cevabı okunamadı: bir daha deneme
+        elif cls is None:
+            return True                                       # anahtar yok: anahtar gelince classify_pending sınıflandırır
+    row.importance = cls.get("importance", "normal"); row.category = cls.get("category", "other"); row.summary = cls.get("summary"); row.action = cls.get("action") or None
+    if cls.get("action_due"):
+        row.action_due = _parse_due(cls["action_due"])
+    body = row.body_text or ""
+    if row.importance == "high":
+        _note(s, _match_course(s, (row.subject or "") + " " + body[:500]), f"Önemli mail: {row.subject}", f"{row.sender} · {row.received:%d.%m %H:%M}\n{row.summary or row.preview}\n{('Yapılacak: ' + row.action) if row.action else ''}", ref_type="mail", ref_id=row.id, pinned=True)
+        if row.action and row.category in MAIL_TASK_CATEGORIES:
+            key = f"mail:{row.graph_id}"
+            if not s.query(Assignment).filter_by(source_key=key).one_or_none():
+                s.add(Assignment(course_code=_match_course(s, row.subject or ""), source="mail", source_key=key, title=row.action[:300], due=row.action_due, description=row.subject))
+    s.flush()
+    return True
+
+
+def classify_pending(s, limit=10):
+    """Sınır dolduğu için (ya da anahtar yokken) sınıflandırılmadan kaydedilmiş mailler (category boş), en yeni önce."""
+    if not _ai_enabled():
+        return 0
+    n = 0
+    for row in s.query(Mail).filter(Mail.category == None).order_by(Mail.received.desc()).limit(limit).all():
+        if not _classify(s, row):
+            break
+        s.commit(); n += 1
     s.commit()
     return n
 
@@ -366,7 +395,7 @@ def once(lms=True):
     init_db(); s = SessionLocal()
     _reset_ai_markers(s)
     _explain_version_reset(s)
-    steps = [("outlook", sync_outlook), ("assignments", tidy_assignments), ("describe", describe_pending), ("summarize", summarize_pending), ("explain", explain_pending), ("quiz", quiz_pending)]
+    steps = [("outlook", sync_outlook), ("classify", classify_pending), ("assignments", tidy_assignments), ("describe", describe_pending), ("summarize", summarize_pending), ("explain", explain_pending), ("quiz", quiz_pending)]
     if lms:
         steps.insert(0, ("lms", sync_lms))
     for name, fn in steps:

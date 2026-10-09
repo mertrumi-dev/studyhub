@@ -5,7 +5,7 @@ from importlib import metadata
 warnings.filterwarnings("ignore")
 from datetime import datetime
 
-KEYS = ["APP_PASSWORD", "DATABASE_URL", "MOODLE_BASE", "MOODLE_USER", "MOODLE_PASS", "MOODLE_SESSION", "ANTHROPIC_API_KEY",
+KEYS = ["APP_PASSWORD", "DATABASE_URL", "MOODLE_BASE", "MOODLE_USER", "MOODLE_PASS", "MOODLE_SESSION", "GEMINI_API_KEY", "LLM_PROVIDER", "ANTHROPIC_API_KEY",
         "MS_CLIENT_ID", "MS_TENANT", "MSAL_CACHE", "EXPLAINER_DIR", "HOST", "PORT", "SYNC_INTERVAL_MIN"]
 
 
@@ -21,6 +21,13 @@ def main():
     print(".env dosyası:", "VAR" if os.path.exists(os.path.join(os.getcwd(), ".env")) else "YOK")
     for k in KEYS:
         print(f"  {k:20} {'VAR' if os.environ.get(k) else 'BOŞ'}")
+    try:
+        from worker import llm
+        p = llm.provider()
+        print("  model sağlayıcı:", p or "YOK", "| anahtar:", "VAR" if llm.enabled() else "YOK",
+              "| modeller:", f"{llm._gemini_model('big')} / {llm._gemini_model('small')}" if p == "gemini" else "(Claude: worker/llm.py)" if p else "-")
+    except Exception as e:
+        print("  llm modülü:", type(e).__name__, str(e)[:200])
     url = appdb.DATABASE_URL
     print("  DB türü:", url.split(":", 1)[0], "| host:", url.split("@")[-1].split("/")[0] if "@" in url else "(yerel dosya)")
 

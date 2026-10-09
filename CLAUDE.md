@@ -2,7 +2,7 @@
 
 Önce `docs/PROJECT_STATUS.md`'yi oku (iki reponun genel durumu). Plan verisinin kaynağı kardeş repo `../bootcamp-planner` (`python3 export.py` → `data/*.json`).
 
-Kaan'ın kişisel canlı çalışma paneli: bootcamp planı (54 takvim haftası: 40 içerik + 14 vize/final kampı) + ABÜ ders programı + LMS (Moodle HTML scraping) + Outlook (Microsoft Graph, device code) + Anthropic API özetleri + hoca dosyalarından Türkçe konu anlatımı PDF'leri.
+Kaan'ın kişisel canlı çalışma paneli: bootcamp planı (54 takvim haftası: 40 içerik + 14 vize/final kampı) + ABÜ ders programı + LMS (Moodle HTML scraping) + Outlook (Microsoft Graph, device code) + model özetleri (Gemini ücretsiz katman; `worker/llm.py`, Claude'a da geçilebilir) + hoca dosyalarından Türkçe konu anlatımı PDF'leri.
 
 ## Çalışma ortamı — ÖNEMLİ
 - **Claude Code Mac'te, bulutta ve VDS'te (Remote Control) çalışabilir**; bulut oturumunun VDS'e doğrudan erişimi yok. Uygulama **Windows Server VDS**'te çalışır (Docker'sız): PostgreSQL 16 servisi + `StudyhubWeb` (waitress, `serve.py`) + `StudyhubWorker` (`python -m worker.run`), NSSM servisleri.
@@ -21,7 +21,7 @@ Kaan'ın kişisel canlı çalışma paneli: bootcamp planı (54 takvim haftası:
 - `app/models.py` — tablolar (Week.kind = content|camp; kamp haftası n = 100 + takvim haftası). `app/seed.py` — `data/*.json`'dan idempotent yükleme (kullanıcı verisi korunur).
 - `app/__init__.py` — REST API (/api/day, /api/week, /api/lms/<id>/explainer ...), HTTP Basic auth (APP_PASSWORD).
 - `app/static/` — vanilla JS SPA, 5 sekme (Bugün = ana ekran / Hafta / Ödevler / Sorular / Notlar); yönlendirme `#/today/<tarih>`, `#/week/<n>`. Renk standardı: Okul mavi, Bootcamp turuncu.
-- `worker/run.py` — tur: sync_lms → sync_outlook → … → summarize_pending → explain_pending → quiz_pending. `worker/quiz.py` — PDF başına 15 soru (bootcamp soruları modelsiz, plandan). `worker/explain.py` — konu anlatımı (metin yoksa slayt görselleri → vision) + fpdf2 PDF.
+- `worker/llm.py` — bütün model çağrıları (Gemini/Claude seçimi, sınır dolunca bekleme). `worker/run.py` — tur: sync_lms → sync_outlook → classify_pending → … → summarize_pending → explain_pending → quiz_pending. `worker/quiz.py` — PDF başına 15 soru (bootcamp soruları modelsiz, plandan). `worker/explain.py` — konu anlatımı (metin yoksa slayt görselleri → vision) + fpdf2 PDF.
 - `data/weeks.json`, `data/university.json` — plan verisi; ÜRETİLMİŞ dosyalar (kaynak: bootcamp planlama reposu `export.py`). Elle düzenleme yerine orada değiştir.
 
 ## Kurallar (değişmez)
@@ -32,6 +32,6 @@ Kaan'ın kişisel canlı çalışma paneli: bootcamp planı (54 takvim haftası:
 
 ## Açık işler
 1. VDS kurulumu tamam (2 Ekim 2026); güncel durum `docs/PROJECT_STATUS.md` §2'de.
-2. `ANTHROPIC_API_KEY` ile özet/konu anlatımı PDF'lerini gerçek dosyalarla dene.
+2. `GEMINI_API_KEY` ile özet/konu anlatımı PDF'lerini gerçek dosyalarla dene (`python -m worker.llm` bağlantı testi).
 3. Outlook device-code login; okul tenant'ı izin vermezse plan B: Outlook kuralı → Gmail → IMAP.
 4. Bahar dönemi (Şubat 2027): OBS programı gelince `data/university.json` (bootcamp-planner'dan üret).

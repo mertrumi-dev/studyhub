@@ -1,28 +1,12 @@
-"""Model çağrıları (Anthropic API). ANTHROPIC_API_KEY yoksa hepsi sessizce atlanır.
+"""Kısa model çağrıları (özet, mail sınıflandırma, ödev açıklaması); sağlayıcı worker/llm.py'de seçilir. Anahtar yoksa hepsi sessizce atlanır.
 Not: Bu uygulama bootcamp'in dışında bir araçtır; model yalnızca okul materyalini ve mailleri özetler, bootcamp problemlerini çözmez."""
-import os, json, logging
+import json, logging
+from . import llm
 log = logging.getLogger("summarize")
-# Özet kısa ve sık: en ucuz model yeter. .env'de boş bırakılırsa bu varsayılan kullanılır.
-MODEL = os.environ.get("SUMMARY_MODEL") or "claude-haiku-4-5"
-
-
-def _client():
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    if not key:
-        return None
-    try:
-        import anthropic
-        return anthropic.Anthropic(api_key=key)
-    except ImportError:
-        log.warning("anthropic paketi yok"); return None
 
 
 def _ask(system, user, max_tokens=900):
-    c = _client()
-    if not c:
-        return None
-    r = c.messages.create(model=MODEL, max_tokens=max_tokens, system=system, messages=[{"role": "user", "content": user}])
-    return "".join(b.text for b in r.content if getattr(b, "type", "") == "text").strip()
+    return llm.ask(system, user, max_tokens=max_tokens, tier="small")      # özet kısa ve sık: ucuz/hızlı model yeter
 
 
 def summarize_material(course_name, item_name, text):
@@ -64,11 +48,9 @@ def describe_assignment(course_name, title, text, images=None):
            "Madde sayısı en çok 12; soru çoksa grupla (ör. 'Soru 5–8: yüklü küre için alan').")
     content = [{"type": "text", "text": f"Ders: {course_name}\nÖdev: {title}\n\nÖDEV METNİ:\n{(text or '')[:15000]}"}]
     content += images or []
-    c = _client()
-    if not c:
+    out = llm.ask(sys, content, max_tokens=900, tier="small")
+    if out is None:
         return None
-    r = c.messages.create(model=MODEL, max_tokens=900, system=sys, messages=[{"role": "user", "content": content}])
-    out = "".join(b.text for b in r.content if getattr(b, "type", "") == "text").strip()
     try:
         return json.loads(out[out.find("{"):out.rfind("}") + 1])
     except Exception:

@@ -10,6 +10,12 @@ DAYNAMES = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"
 AYLAR = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 
 
+def _ai():
+    """Model anahtarı var mı (Gemini ya da Claude; seçim worker/llm.py'de)."""
+    from worker import llm
+    return llm.enabled()
+
+
 def create_app():
     app = Flask(__name__, static_folder="static", static_url_path="/static")
     init_db()
@@ -415,7 +421,7 @@ def create_app():
                                                                             **q_stats(res.get(("i", i.id), []))) for i in items]))
         weeks = [dict(n=w.n, title=w.title, dates=w.dates, **q_stats(res.get(("w", w.n), [])))
                  for w in s.query(Week).filter(Week.start <= date.today(), Week.kind == "content").order_by(Week.start).all()]
-        return jsonify(courses=courses, weeks=weeks, ai=bool(os.environ.get("ANTHROPIC_API_KEY")))
+        return jsonify(courses=courses, weeks=weeks, ai=_ai())
 
     @app.get("/api/questions/item/<int:iid>")
     @auth_required
@@ -424,23 +430,25 @@ def create_app():
         if not i:
             return jsonify(error="dosya yok"), 404
         qs = s.query(Question).filter_by(lms_item_id=iid).order_by(Question.idx).all()
-        return jsonify(item=ser_item(i), questions=[ser_q(q) for q in qs], ai=bool(os.environ.get("ANTHROPIC_API_KEY")))
+        return jsonify(item=ser_item(i), questions=[ser_q(q) for q in qs], ai=_ai())
 
     @app.post("/api/questions/item/<int:iid>/generate")
     @auth_required
     def api_questions_generate(iid):
         """Soruları hemen üret (worker'ı beklemeden; model ~1 dk sürer). Zaten varsa olduğu gibi döner."""
-        from worker import quiz, moodle
+        from worker import quiz, moodle, llm
         s = SessionLocal(); i = s.get(LmsItem, iid)
         if not i:
             return jsonify(error="dosya yok"), 404
-        if not os.environ.get("ANTHROPIC_API_KEY"):
-            return jsonify(error="ANTHROPIC_API_KEY yok; soru üretilemez"), 503
+        if not _ai():
+            return jsonify(error="model anahtarı yok (GEMINI_API_KEY); soru üretilemez"), 503
         if not quiz.eligible(i):
             return jsonify(error="Bu bir ödev/sınav dosyası; notlu iş olduğu için soru-cevap üretilmez"), 400
         i.quiz_status = None                                # "üretilemedi" daha önce yazıldıysa yeniden dene
         try:
             quiz.generate_for_item(s, i, lambda url: moodle.shared().download(url, int(os.environ.get("MAX_FILE_MB", "40")) * 1_000_000))
+        except llm.RateLimited:
+            s.rollback(); return jsonify(error="modelin dakikalık/günlük ücretsiz sınırı doldu; biraz sonra yeniden dene"), 429
         except Exception as e:
             s.rollback(); return jsonify(error=f"model hatası: {type(e).__name__}"), 502
         return api_questions_item(iid)
