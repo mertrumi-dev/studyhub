@@ -1,12 +1,11 @@
 """LMS'e yüklenen hoca materyalinden (slayt/pdf/docx) Türkçe 'konu anlatımı' üretir ve PDF'e çevirir.
 
-Akış: extract.extract() metni → (metin yoksa) slayt görselleri → model (Anthropic) → Markdown → fpdf2 ile PDF.
+Akış: extract.extract() metni → (metin yoksa) slayt görselleri → model (worker/llm.py: Gemini ya da Claude) → Markdown → fpdf2 ile PDF.
 Model yalnızca ÜNİVERSİTE materyalini anlatır; bootcamp problemleriyle ilgisi yoktur (AI-free kuralı bootcamp'e aittir).
 Görsel slaytlar (CS 1001 gibi resim-tabanlı pptx) için: pptx/pdf içindeki resimler modele görsel olarak verilir (en çok MAX_IMAGES)."""
 import os, io, re, json, base64, zipfile, logging
+from . import llm
 log = logging.getLogger("explain")
-# Konu anlatımı uzun ve görsel (vision) okuyor: daha güçlü model. SUMMARY_MODEL'e düşmez (o ucuz model).
-MODEL = os.environ.get("EXPLAIN_MODEL") or "claude-sonnet-5-5"
 MAX_IMAGES = int(os.environ.get("EXPLAIN_MAX_IMAGES", "24"))
 OUT_DIR = os.environ.get("EXPLAINER_DIR", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "explainers"))
 
@@ -52,17 +51,6 @@ Anlatım kuralları (en önemlisi bunlar):
 """
 
 
-def _client():
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    if not key:
-        return None
-    try:
-        import anthropic
-        return anthropic.Anthropic(api_key=key)
-    except ImportError:
-        log.warning("anthropic paketi yok"); return None
-
-
 # ---------------- görsel çıkarma (resim-tabanlı slaytlar) ----------------
 def images_from_pptx(data: bytes):
     out = []
@@ -104,8 +92,7 @@ def _image_blocks(images):
 # ---------------- model ----------------
 def explain(course_name, item_name, text, data=None, file_name=""):
     """Markdown konu anlatımı döner (None: model yok / materyal yetersiz)."""
-    c = _client()
-    if not c:
+    if not llm.enabled():
         return None
     content = [{"type": "text", "text": f"Ders: {course_name}\nMateryal: {item_name}\n"}]
     if text and len(text.strip()) >= 200:
@@ -119,10 +106,8 @@ def explain(course_name, item_name, text, data=None, file_name=""):
         content += _image_blocks(imgs)
     else:
         return None
-    r = c.messages.create(model=MODEL, max_tokens=12000, system=SYSTEM, messages=[{"role": "user", "content": content}])
-    if getattr(r, "stop_reason", None) == "max_tokens":
-        log.warning("konu anlatımı uzunluk sınırında kesildi: %s", item_name)
-    return "".join(b.text for b in r.content if getattr(b, "type", "") == "text").strip()
+    # uzun ve görsel (vision) okuyan iş: güçlü model ("big")
+    return llm.ask(SYSTEM, content, max_tokens=12000, tier="big")
 
 
 # ---------------- PDF ----------------

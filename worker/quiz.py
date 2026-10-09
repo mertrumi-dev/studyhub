@@ -5,12 +5,11 @@
    Adı ödev olan dosyalardan soru ÜRETİLMEZ: notlu ödevin cevabını vermiş oluruz.
 2) Bootcamp: model YOK (bootcamp AI-free). Soru, haftanın planından (konular + Mastery Gate) türetilir; cevap resmi kaynakta,
    Kaan bakmadan cevaplar, sonra kaynaktan kontrol edip kendini puanlar (retrieval practice)."""
-import os, re, json, logging
+import re, json, logging
 from app.models import Question, LmsItem, Course, Week, utcnow
-from . import explain
+from . import explain, llm
 
 log = logging.getLogger("quiz")
-MODEL = os.environ.get("QUIZ_MODEL") or explain.MODEL                  # soru kalitesi önemli: konu anlatımıyla aynı (güçlü) model
 N = 15
 # Notlu iş dosyaları (ödev, quiz, sınav): bunlardan soru-cevap üretmek ödevi çözmek olur. "Assignment" tek başına değil
 # (CS1001'de "Variables and Assignment" bir ders konusu), yalnızca "Assignment 2" gibi numaralıysa ödev sayılır.
@@ -66,8 +65,7 @@ def _clean(raw):
 
 def make_questions(course_name, item_name, text=None, images=None):
     """Materyalden soru listesi (dict). None: model yok; []: üretilemedi."""
-    c = explain._client()
-    if not c:
+    if not llm.enabled():
         return None
     content = [{"type": "text", "text": f"Ders: {course_name}\nMateryal: {item_name}\n"}]
     if text:
@@ -77,8 +75,7 @@ def make_questions(course_name, item_name, text=None, images=None):
         content += images
     else:
         return []
-    r = c.messages.create(model=MODEL, max_tokens=7000, system=SYSTEM, messages=[{"role": "user", "content": content}])
-    out = "".join(b.text for b in r.content if getattr(b, "type", "") == "text").strip()
+    out = llm.ask(SYSTEM, content, max_tokens=7000, tier="big") or ""        # soru kalitesi önemli: konu anlatımıyla aynı (güçlü) model
     try:
         data = json.loads(out[out.find("{"):out.rfind("}") + 1])
     except ValueError:
