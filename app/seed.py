@@ -73,9 +73,11 @@ def seed(today=None):
         # Plan baştan kurulunca (reset) görevlerin sırası/numarası değişebilir. Bitti/notlu/saati değişmiş bir blok, aynı göreve
         # (numarası hariç aynı metin) taşınır; başka bir görevin üzerine asla yazılmaz (yoksa "bitti" işareti yanlış göreve geçer).
         # Yeni planda karşılığı olmayan böyle bloklar silinmez; anahtarı "k<id>" yapılır ki sonraki seed'lerde plan bloğuyla çakışmasın.
-        # carry False (21 Ekim 2026, Kaan: "sistemi tamamen sıfırla", "bootcamp'i sıfırla"): plan sıfırdan başlar; eski planın
-        # bitti/notlu blokları yeni göreve taşınmaz ve silinir (yoksa Hafta 1'de eski "bitti" görünürdü).
-        user = {_norm(r.text): r for r in rows if _has_user_data(r)} if reset and carry else {}
+        # carry False (21 Ekim 2026, Kaan: "sistemi tamamen sıfırla", "bootcamp'i sıfırla"): plan sıfırdan başlar; plan
+        # başlangıcından önceki bitti/notlu bloklar yeni göreve taşınmaz ve silinir (yoksa Hafta 1'de eski "bitti" görünürdü).
+        # Kamp başladıktan sonra işaretlenen kamp görevleri korunur; eski plandan gelen bootcamp/telafi ilerlemesi sıfırlanır.
+        keep = lambda r: carry or (r.week_n > 100 and r.on_date >= plan_start)     # yalnızca kamp haftalarında, plan başladıktan sonra
+        user = {_norm(r.text): r for r in rows if _has_user_data(r) and keep(r)} if reset else {}
         existing = {(r.on_date.isoformat(), r.time, r.kind): r for r in rows if not (reset and _has_user_data(r))}
         used = set()
         for b in w["blocks"]:
@@ -95,7 +97,7 @@ def seed(today=None):
         for old in rows:
             if id(old) in used or (not reset and plan_start <= old.on_date < today):
                 continue
-            if _has_user_data(old) and carry:
+            if _has_user_data(old) and keep(old):
                 kept += 1                                      # kullanıcı verisi var (bitti/not/saat): silme, anahtarını ayır
                 if reset and not str(old.time).startswith("k"):
                     old.time = f"k{old.id}"

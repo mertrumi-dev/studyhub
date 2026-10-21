@@ -1712,7 +1712,7 @@
  },
  "program_end": "2027-10-31",
  "plan_start": "2026-10-21",
- "plan_version": "2026-10-21-vize-kampi",
+ "plan_version": "2026-10-21-vize-kampi-sifir",
  "vize_order": [
   "MATH1001",
   "PHYS1001",
@@ -1721,5 +1721,5 @@
   "CS1001",
   "ENEN1001"
  ],
- "reset_progress": "2026-10-21-vize-kampi"
+ "reset_progress": "2026-10-21-vize-kampi-sifir"
 }
