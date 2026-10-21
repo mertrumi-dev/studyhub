@@ -140,38 +140,6 @@ class Moodle:
         finally:
             r.close()
 
-    def assignment_due(self, cmid):
-        """mod/assign sayfasından teslim tarihi (varsa)."""
-        r = self._page(f"{BASE}/mod/assign/view.php?id={cmid}", timeout=60)
-        soup = BeautifulSoup(r.text, "html.parser")
-        txt = soup.get_text(" ", strip=True)
-        m = re.search(r"(Due date|Teslim tarihi|Son teslim tarihi)\s*:?\s*([^\n]{6,60}?)(?:\s{2,}|Time remaining|Kalan süre|$)", txt)
-        return m.group(2).strip() if m else None
-
-    def assignment_intro(self, cmid):
-        """mod/assign sayfasındaki ödev açıklaması (hocanın yazdığı metin) ve ekli dosya adları. Tek istek."""
-        r = self._page(f"{BASE}/mod/assign/view.php?id={cmid}", timeout=60)
-        soup = BeautifulSoup(r.text, "html.parser")
-        box = soup.select_one(".activity-description, #intro, [data-region='activity-information'] + div, .box.generalbox")
-        txt = box.get_text("\n", strip=True) if box else ""
-        files = [a.get_text(" ", strip=True) for a in soup.select("a[href*='introattachment'], a[href*='pluginfile.php']")]
-        return (txt + ("\nEkli dosyalar: " + ", ".join(files) if files else "")).strip()
-
-    def calendar_upcoming(self):
-        """Yaklaşan takvim olayları (ödev/quiz teslimleri) — /calendar/view.php?view=upcoming."""
-        r = self._page(f"{BASE}/calendar/view.php?view=upcoming", timeout=60)
-        soup = BeautifulSoup(r.text, "html.parser")
-        events = []
-        for ev in soup.select("[data-region='event-item'], .event"):
-            title_el = ev.select_one("h3, .name, [data-region='event-name']")
-            when_el = ev.select_one(".date, [data-region='event-date'], .row .col-11")
-            link = ev.select_one("a[href*='view.php']")
-            course_el = ev.select_one(".course, [data-region='event-course']")
-            if title_el:
-                events.append(dict(title=title_el.get_text(" ", strip=True), when=when_el.get_text(" ", strip=True) if when_el else "",
-                                   url=link["href"] if link else "", course=course_el.get_text(" ", strip=True) if course_el else ""))
-        return events
-
 
 # Worker süreci boyunca tek LMS oturumu: her turda yeniden giriş yapılmaz (giriş = 3 istek).
 _shared = None

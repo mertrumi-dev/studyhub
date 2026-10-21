@@ -2,7 +2,7 @@
 import os, sys, time, logging, re, json
 from datetime import datetime, date, timedelta
 from app.db import SessionLocal, init_db
-from app.models import Course, LmsItem, Assignment, Mail, Note, SyncLog, Block, Week, Setting, utcnow
+from app.models import Course, LmsItem, Mail, Note, SyncLog, Block, Week, Setting, utcnow
 from . import moodle, extract, summarize, outlook, imapmail, explain, quiz, llm
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
@@ -12,13 +12,9 @@ LMS_INTERVAL = int(os.environ.get("LMS_INTERVAL_MIN", "60")) * 60      # LMS tar
 LMS_QUIET = (0, 7)                                                     # bu saatler arasında (İstanbul) LMS taranmaz
 MAX_FILE = int(os.environ.get("MAX_FILE_MB", "40")) * 1_000_000
 
-# Ödev tanıma (6 Ekim 2026). Bazı hocalar ödevi Moodle "assign" modülü yerine dosya olarak koyuyor
-# (ör. PHYS1002 "Chapter 23 ... | Homework" bir resource). Adı ödev gibi olan dosya/linkler de ödevdir.
-HOMEWORK = re.compile(r"homework|ödev|odev|problem\s*set|\bhw\s*\d*\b|assignment", re.I)
-NOT_HOMEWORK = re.compile(r"attendance|yoklama", re.I)        # yoklama "assign" modülü olarak açılıyor; ödev değil
-HW_MODTYPES = ("resource", "url", "page", "folder")
-# Mailden yalnızca gerçek ödev/sınav işi ödeve dönüşür; hesap güvenliği vb. sistem mailleri hiç sınıflandırılmaz.
-MAIL_TASK_CATEGORIES = ("assignment", "exam")
+# Ödev takibi kaldırıldı (Kaan, 21 Ekim 2026: "ödev olayını tamamen kaldırıyoruz, ödevleri buradan takip etmeyeceğim"):
+# LMS/takvim/mailden ödev kaydı açılmaz, ödev açıklaması üretilmez. Eski kayıtlar tabloda durur, arayüzde gösterilmez.
+# Hesap güvenliği vb. sistem mailleri hiç sınıflandırılmaz.
 SYSTEM_SENDERS = re.compile(r"@(accounts\.)?google\.com$|@googlemail\.com$|@youtube\.com$|@microsoft(online)?\.com$|@accountprotection\.microsoft\.com$", re.I)
 
 
@@ -60,29 +56,10 @@ def sync_lms(s):
                         row.text = extract.extract(f["data"], f["mime"], f["file_name"])[:60000]
                 except Exception as e:
                     log.warning("dosya alınamadı %s: %s", it["name"], e)
-            elif it["modtype"] in ("assign", "quiz") and not NOT_HOMEWORK.search(it["name"]):
-                due = None
-                try:
-                    due = m.assignment_due(it["cmid"]) if it["modtype"] == "assign" else None
-                except Exception:
-                    pass
-                key = f"lms_assign:{it['cmid']}"
-                if not s.query(Assignment).filter_by(source_key=key).one_or_none():
-                    s.add(Assignment(course_code=course.code, source="lms_assign", source_key=key, title=f"{it['modtype'].upper()}: {it['name']}", url=it["url"], description=(f"Teslim: {due}" if due else None), due=_parse_due(due)))
             title = f"LMS'e yeni: {course.code} — {it['name']}"
             _note(s, course.code, title, f"{it['modtype']} · bölüm: {it['section']}\n{it['url']}", ref_type="lms_item", ref_id=row.id)
             row.lecture_date = _guess_lecture_date(course, s)
         s.commit()
-    # takvim (yaklaşan olaylar)
-    try:
-        for ev in m.calendar_upcoming():
-            key = f"lms_calendar:{ev['title']}|{ev['when']}"
-            if not s.query(Assignment).filter_by(source_key=key).one_or_none():
-                cc = _match_course(s, ev.get("course", ""))
-                s.add(Assignment(course_code=cc, source="lms_calendar", source_key=key, title=ev["title"], url=ev.get("url"), description=ev.get("when"), due=_parse_due(ev.get("when"))))
-        s.commit()
-    except Exception as e:
-        log.warning("takvim alınamadı: %s", e)
     log.info("LMS: %d istek bu turda", m.requests - before)
     return new_items
 
@@ -159,51 +136,6 @@ def summarize_pending(s, limit=6):
     return n
 
 
-def describe_pending(s, limit=4):
-    """Açık ödevler için "ne isteniyor" açıklaması (Assignment.details, JSON). Kaynak: ödev dosyası (LMS), LMS ödev sayfası
-    ya da mail. Her ödev bir kez işlenir; LMS'e en çok ödev başına 1 istek. Model çözüm vermez, yalnızca ne istendiğini anlatır."""
-    if not _ai_enabled():
-        return 0
-    import json
-    n = 0; m = None
-    for a in s.query(Assignment).filter(Assignment.details == None, Assignment.status == "open").order_by(Assignment.id.desc()).limit(limit).all():
-        text, images = "", None
-        try:
-            if a.source == "lms_homework":
-                it = s.query(LmsItem).filter_by(cmid=int(a.source_key.split(":")[1])).one_or_none()
-                text = (it.text or "") if it else ""
-                fn = (it.file_name or "").lower() if it else ""
-                if len(text.strip()) < 200 and it and it.file_url and fn.endswith((".pdf", ".pptx")):   # taranmış PDF: sayfa görselleri
-                    m = m or moodle.shared()
-                    data = m.download(it.file_url, MAX_FILE)
-                    imgs = (explain.images_from_pptx(data) if fn.endswith(".pptx") else explain.images_from_pdf(data)) if data else []
-                    images = explain._image_blocks(imgs) or None
-            elif a.source == "lms_assign":
-                m = m or moodle.shared()
-                text = m.assignment_intro(int(a.source_key.split(":")[1]))
-            elif a.source == "mail":
-                mail = s.query(Mail).filter_by(graph_id=a.source_key[len("mail:"):]).one_or_none()
-                text = f"Konu: {mail.subject}\nGönderen: {mail.sender}\n\n{mail.body_text or ''}" if mail else ""
-        except Exception as e:
-            log.warning("ödev kaynağı alınamadı %s: %s", a.title, e)
-            a.details = ""; s.commit(); continue                # LMS'i her turda yeniden yoklamamak için bir daha denenmez
-        if len(text.strip()) < 40 and not images:
-            a.details = ""; s.commit(); continue
-        c = s.query(Course).filter_by(code=a.course_code).one_or_none() if a.course_code else None
-        try:
-            d = summarize.describe_assignment(c.name if c else (a.course_code or ""), a.title, text, images)
-        except Exception as e:
-            log.warning("ödev açıklaması hatası: %s", e); break
-        if not d or not d.get("what"):
-            a.details = ""; s.commit(); continue
-        if not a.due and d.get("due"):
-            a.due = _parse_due(d["due"])
-        a.details = json.dumps({k: d.get(k) or ("" if k not in ("parts", "topics") else []) for k in ("what", "parts", "topics", "deliver", "prep")}, ensure_ascii=False)
-        s.commit(); n += 1
-    return n
-
-
-# ---------------- Konu anlatımı PDF'leri ----------------
 def explain_pending(s, limit=4):
     """LMS'e yeni düşen her hoca dosyası için Türkçe konu anlatımı (Markdown + PDF). Metin yoksa slayt görselleri modele verilir."""
     if not _ai_enabled():
@@ -302,10 +234,6 @@ def _classify(s, row):
     body = row.body_text or ""
     if row.importance == "high":
         _note(s, _match_course(s, (row.subject or "") + " " + body[:500]), f"Önemli mail: {row.subject}", f"{row.sender} · {row.received:%d.%m %H:%M}\n{row.summary or row.preview}\n{('Yapılacak: ' + row.action) if row.action else ''}", ref_type="mail", ref_id=row.id, pinned=True)
-        if row.action and row.category in MAIL_TASK_CATEGORIES:
-            key = f"mail:{row.graph_id}"
-            if not s.query(Assignment).filter_by(source_key=key).one_or_none():
-                s.add(Assignment(course_code=_match_course(s, row.subject or ""), source="mail", source_key=key, title=row.action[:300], due=row.action_due, description=row.subject))
     s.flush()
     return True
 
@@ -367,40 +295,6 @@ def exam_scope_pending(s, limit=6):
     return n
 
 
-def tidy_assignments(s):
-    """Ağ isteği yok, yalnızca veritabanı. (1) Adı ödev olan LMS dosya/linklerinden ödev kaydı açar (eski kayıtlar dahil).
-    (2) Yanlışlıkla ödev sanılmış açık kayıtları kaldırır: yoklama modülleri, sistem mailleri, ödev/sınav olmayan mailler.
-    Kullanıcının dokunduğu (yapıldı / yok sayıldı) kayıtlara dokunmaz."""
-    added = 0
-    for it in s.query(LmsItem).filter(LmsItem.modtype.in_(HW_MODTYPES)).all():
-        if not HOMEWORK.search(it.name or ""):
-            continue
-        key = f"lms_hw:{it.cmid}"
-        if s.query(Assignment.id).filter_by(source_key=key).first():
-            continue
-        title = it.name if len(it.name or "") > 12 else f"{it.name} — {it.section}"   # "Homework" tek başına bir şey anlatmıyor
-        s.add(Assignment(course_code=it.course_code, source="lms_homework", source_key=key, title=title[:300], url=it.url,
-                         description="LMS'te teslim tarihi yok; hocanın verdiği tarihi buraya gir."))
-        added += 1
-    removed = 0
-    for a in s.query(Assignment).filter(Assignment.status == "open", Assignment.source.in_(("lms_assign", "mail"))).all():
-        bad = False
-        if a.source == "lms_assign":
-            bad = bool(NOT_HOMEWORK.search(a.title or ""))
-        else:
-            m = s.query(Mail).filter_by(graph_id=a.source_key[len("mail:"):]).one_or_none()
-            bad = m is None or bool(SYSTEM_SENDERS.search(m.sender or "")) or m.category not in MAIL_TASK_CATEGORIES
-            if m is not None and SYSTEM_SENDERS.search(m.sender or ""):
-                m.importance = "low"
-                s.query(Note).filter_by(ref_type="mail", ref_id=m.id).update({"pinned": False})
-        if bad:
-            s.delete(a); removed += 1
-    s.commit()
-    if removed:
-        log.info("ödev listesinden %d yanlış kayıt kaldırıldı", removed)
-    return added
-
-
 def _reset_ai_markers(s):
     """Eski sürüm anahtar yokken boş özet ("") yazıyordu; anahtar ilk kez görülünce bunları bir kez yeniden kuyruğa al."""
     if not _ai_enabled() or s.get(Setting, "ai_reset_done"):
@@ -439,7 +333,7 @@ def once(lms=True):
     init_db(); s = SessionLocal()
     _reset_ai_markers(s)
     _explain_version_reset(s)
-    steps = [("outlook", sync_outlook), ("classify", classify_pending), ("exam_scope", exam_scope_pending), ("assignments", tidy_assignments), ("describe", describe_pending), ("summarize", summarize_pending), ("explain", explain_pending), ("quiz", quiz_pending)]
+    steps = [("outlook", sync_outlook), ("classify", classify_pending), ("exam_scope", exam_scope_pending), ("summarize", summarize_pending), ("explain", explain_pending), ("quiz", quiz_pending)]
     if lms:
         steps.insert(0, ("lms", sync_lms))
     for name, fn in steps:
