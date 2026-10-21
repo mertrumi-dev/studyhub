@@ -36,6 +36,24 @@ def classify_mail(sender, subject, body):
         log.warning("mail JSON parse edilemedi: %s", out[:200]); return None
 
 
+def exam_scope(sender, subject, body, courses):
+    """Mail bir sınavın (vize/quiz/final) tarihini ya da konularını duyuruyor mu? courses: [(kod, ad)]. dict ya da None (model yok/okunamadı).
+    {"is_exam":bool,"course":"KOD|","kind":"vize|quiz|final|other","date":"YYYY-MM-DD HH:MM|","topics":[...],"note":""}"""
+    lst = "; ".join(f"{c} = {n}" for c, n in courses)
+    sys = ("Bir üniversite öğrencisinin mailini okuyorsun. Bu mail bir dersin sınavını (vize/midterm, quiz, final) duyuruyor mu, tarihini ya da konularını "
+           "(kapsamını) söylüyor mu? Uydurma: mailde yazmayan konu/tarih ekleme. Dersi şu listeden seç (emin değilsen boş): " + lst + ". "
+           "Yalnızca JSON döndür: "
+           '{"is_exam":true|false,"course":"ders kodu ya da boş","kind":"vize|quiz|final|other","date":"YYYY-MM-DD HH:MM ya da boş",'
+           '"topics":["mailde sayılan konu/bölüm başlıkları, kısa, maildeki dille"],"note":"yer, süre, izin verilenler gibi önemli ayrıntı (1 cümle) ya da boş"}.')
+    out = _ask(sys, f"Gönderen: {sender}\nKonu: {subject}\n\n{(body or '')[:8000]}", max_tokens=500)
+    if not out:
+        return None
+    try:
+        return json.loads(out[out.find("{"):out.rfind("}") + 1])
+    except Exception:
+        log.warning("sınav JSON parse edilemedi: %s", out[:200]); return None
+
+
 def describe_assignment(course_name, title, text, images=None):
     """Ödevin ne istediğini öğrenciye net anlatır. ÇÖZÜM VERMEZ (notlu ödev). dict döner:
     {what, parts[], topics[], due, deliver, prep} — boş alanlar "" / []."""

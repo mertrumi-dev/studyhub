@@ -1710,7 +1710,15 @@
    ]
   }
  },
- "program_end": "2027-10-24",
- "plan_start": "2026-10-15",
- "plan_version": "2026-10-15-persembe"
+ "program_end": "2027-10-31",
+ "plan_start": "2026-10-21",
+ "plan_version": "2026-10-21-vize-kampi",
+ "vize_order": [
+  "MATH1001",
+  "PHYS1001",
+  "PHYS1002",
+  "CS1011",
+  "CS1001",
+  "ENEN1001"
+ ]
 }

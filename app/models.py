@@ -196,6 +196,14 @@ class Mail(Base):
     action = Column(Text)                                      # "yapılacak" varsa
     action_due = Column(DateTime)
     read = Column(Boolean, default=False)
+    # Vize kampı (21 Ekim 2026, Kaan: "Outlook'a baksın, ders midterm konularını söyleyen varsa ona göre"): sınav duyurusu olan
+    # mailden çıkarılan ders / sınav türü / tarih / konular. scope_checked: mail bu açıdan incelendi (bir daha modele sorulmaz).
+    scope_checked = Column(Boolean)
+    exam_course = Column(String(16))
+    exam_kind = Column(String(16))                             # vize | quiz | final | other
+    exam_at = Column(DateTime)
+    exam_topics = Column(Text)                                 # JSON liste: ["Limits", "Derivative rules", ...]
+    exam_note = Column(Text)                                   # yer, süre, izin verilenler (hesap makinesi vb.)
 
 
 class Note(Base):
