@@ -1,5 +1,5 @@
 """Worker: LMS + Outlook senkronu ve özetler. `python -m worker.run once` tek tur, `python -m worker.run` döngü."""
-import os, sys, time, logging, re
+import os, sys, time, logging, re, json
 from datetime import datetime, date, timedelta
 from app.db import SessionLocal, init_db
 from app.models import Course, LmsItem, Assignment, Mail, Note, SyncLog, Block, Week, Setting, utcnow
@@ -323,6 +323,50 @@ def classify_pending(s, limit=10):
     return n
 
 
+# Vize kampı (Kaan, 21 Ekim 2026): "Outlook'a baksın, ders midterm konularını söyleyen varsa ona göre". Sınav kelimesi geçen
+# mailler modele bir kez sorulur; ders + tarih + konular maile yazılır, sabit not açılır. Bugün ekranı kamp görevinde gösterir.
+EXAM_WORDS = re.compile(r"vize|midterm|mid-term|ara\s*s[ıi]nav|s[ıi]nav|exam|quiz|kapsam|konular[ıi]?\b|topics", re.I)
+EXAM_MAX_AGE = timedelta(days=75)
+
+
+def exam_scope_pending(s, limit=6):
+    """Sınıflandırılmış ama sınav açısından bakılmamış mailler (en yeni önce). Sınav kelimesi geçmeyen ya da eski mail modele gitmez."""
+    if not _ai_enabled():
+        return 0
+    courses = [(c.code, c.name) for c in s.query(Course).order_by(Course.code).all() if not c.code.startswith("PHYL")]
+    codes = {c for c, _ in courses}
+    n = asked = 0
+    rows = s.query(Mail).filter(Mail.scope_checked == None, Mail.category != None).order_by(Mail.received.desc()).limit(80).all()
+    for row in rows:
+        text = f"{row.subject or ''}\n{(row.body_text or '')[:6000]}"
+        old = row.received and row.received < utcnow() - EXAM_MAX_AGE
+        if old or SYSTEM_SENDERS.search(row.sender or "") or not EXAM_WORDS.search(text):
+            row.scope_checked = True; continue
+        if asked >= limit:
+            break
+        try:
+            res = summarize.exam_scope(row.sender, row.subject, row.body_text, courses); asked += 1
+        except llm.RateLimited as e:
+            log.warning("sınav kapsamı ertelendi: %s", e); break
+        except Exception as e:
+            log.warning("sınav kapsamı: %s", e); res = {}
+        row.scope_checked = True
+        res = res or {}
+        topics = [str(t).strip()[:200] for t in (res.get("topics") or []) if str(t).strip()][:25]
+        course = res.get("course") if res.get("course") in codes else _match_course(s, row.subject or "")
+        when = _parse_due(res["date"]) if res.get("date") else None
+        if res.get("is_exam") and course in codes and (topics or when):
+            row.exam_course = course; row.exam_kind = (res.get("kind") or "other")[:16]; row.exam_at = when
+            row.exam_topics = json.dumps(topics, ensure_ascii=False); row.exam_note = (res.get("note") or None)
+            kind = {"vize": "Vize", "quiz": "Quiz", "final": "Final"}.get(row.exam_kind, "Sınav")
+            body = (f"{row.sender} · {row.received:%d.%m %H:%M} · {row.subject}\n" + (f"Tarih: {when:%d.%m.%Y %H:%M}\n" if when else "")
+                    + (("Konular: " + "; ".join(topics) + "\n") if topics else "") + (row.exam_note or ""))
+            _note(s, course, f"{kind} duyurusu — {course}", body, ref_type="mail", ref_id=row.id, pinned=True); n += 1
+        s.commit()
+    s.commit()
+    return n
+
+
 def tidy_assignments(s):
     """Ağ isteği yok, yalnızca veritabanı. (1) Adı ödev olan LMS dosya/linklerinden ödev kaydı açar (eski kayıtlar dahil).
     (2) Yanlışlıkla ödev sanılmış açık kayıtları kaldırır: yoklama modülleri, sistem mailleri, ödev/sınav olmayan mailler.
@@ -395,7 +439,7 @@ def once(lms=True):
     init_db(); s = SessionLocal()
     _reset_ai_markers(s)
     _explain_version_reset(s)
-    steps = [("outlook", sync_outlook), ("classify", classify_pending), ("assignments", tidy_assignments), ("describe", describe_pending), ("summarize", summarize_pending), ("explain", explain_pending), ("quiz", quiz_pending)]
+    steps = [("outlook", sync_outlook), ("classify", classify_pending), ("exam_scope", exam_scope_pending), ("assignments", tidy_assignments), ("describe", describe_pending), ("summarize", summarize_pending), ("explain", explain_pending), ("quiz", quiz_pending)]
     if lms:
         steps.insert(0, ("lms", sync_lms))
     for name, fn in steps:

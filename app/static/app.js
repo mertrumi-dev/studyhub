@@ -65,7 +65,7 @@
   const className = c => (String(c.name || '').replace(/\s/g, '').startsWith(c.code) ? c.name : `${c.code} · ${c.name}`);
   const LANE = { bootcamp: 'boot', review: 'boot', uni_study: 'okul', holiday: 'ders' };
   const TAG = { bootcamp: 'Bootcamp', review: 'Değerlendirme', uni_study: 'Ders çalışması', holiday: 'Tatil' };
-  const ROLE = { review: 'tekrar', check: 'mini test', maint: 'koruma', wr: 'haftalık değerlendirme', catchup: 'telafi' };
+  const ROLE = { review: 'tekrar', check: 'mini test', maint: 'koruma', wr: 'haftalık değerlendirme', catchup: 'telafi', camp: 'vize kampı' };
 
   // Saat düzeni (8 Ekim 2026 akşamı geri geldi): her görevin önerilen başlangıcı b.clock, Kaan değiştirdiyse b.clock_user;
   // sunucu geçerli olanı b.start olarak verir, süre b.minutes. b.time yalnızca gün içi sıra numarasıdır (sunucu anahtarı).
@@ -146,7 +146,7 @@
       <section class="flow" aria-labelledby="todoh"><h2 id="todoh">Günün akışı</h2>
         ${hw.length ? `<div class="hw"><p class="k2">Ödevler — teslime 7 günden az kalan ya da tarihi girilmemiş</p>${hw.map(hwItem).join('')}</div>` : ''}
         ${tasks.some(it => isTask(it.b)) ? '<p class="hint">Saatler öneri: işin çıkarsa görevi aç, saatini değiştir. Liste yeni saate göre dizilir.</p>' : ''}
-        ${tasks.some(it => it.b.overdue) ? `<p class="hint late">Önce telafi: önceki günlerden kalan ${tasks.filter(it => it.b.overdue).length} telafi en üstte.${day.held ? ' Günlük tekrar/hazırlık telafi bitince açılır.' : ''}</p>` : ''}
+        ${tasks.some(it => it.b.overdue) ? `<p class="hint late">Önce kalanlar: önceki günlerden kalan ${tasks.filter(it => it.b.overdue).length} görev en üstte (ders sırası bozulmasın).${day.held ? ' Günlük tekrar/hazırlık telafi bitince açılır.' : ''}</p>` : ''}
         ${flow.length ? flow.map(it => `<div class="tl"><div class="time">${it.type === 'class' ? `${esc(it.c.start)}<br>${esc(it.c.end)}`
             : it.s >= 0 ? `${hhmm(it.s)}<br>${hhmm(it.e)}` : it.b.done ? '—' : '<span class="nt">saat<br>ver</span>'}</div>${it.type === 'class' ? classItem(day, it) : blockItem(day, it)}</div>`).join('')
           : (beforeStart
@@ -194,6 +194,18 @@
       ${m.summary ? `<details><summary>Özeti oku</summary><div class="summ">${esc(m.summary)}</div></details>` : ''}</div>`;
   }
 
+  // Vize kampı (21 Ekim 2026): hocanın mailde duyurduğu sınav tarihi/konuları (worker exam_scope_pending). Kapsam plandan farklıysa duyuru geçerli.
+  function examBox(b) {
+    if (b.role !== 'camp' || !b.course) return '';
+    const sc = b.exam_scope || [];
+    if (!sc.length) return `<p class="hint">Bu ders için mailde sınav konusu duyurusu bulunamadı; kapsam syllabus'a göre. LMS duyurularına da bak.</p>`;
+    const kind = { vize: 'Vize', quiz: 'Quiz', final: 'Final' };
+    return `<div class="exam"><p class="k2">Hocanın sınav duyurusu (mail)</p>${sc.map(x => `<div class="mat">
+      <div class="mh"><b>${esc(kind[x.kind] || 'Sınav')}</b>${x.at ? `<span>${esc(fmtLong(x.at.slice(0, 10)))} ${esc(x.at.slice(11, 16))}</span>` : ''}<span class="muted">${esc(x.subject || '')}</span></div>
+      ${x.topics && x.topics.length ? `<ul>${x.topics.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+      ${x.note ? `<p>${esc(x.note)}</p>` : ''}</div>`).join('')}<p class="hint">Duyurudaki konu plandakinden farklıysa duyuru geçerli.</p></div>`;
+  }
+
   function blockItem(day, it) {
     const b = it.b, lane = LANE[b.kind] || 'ders', open = state.open.has(it.key);
     const steps = (b.steps && b.steps.length ? b.steps : [b.text]);
@@ -211,6 +223,7 @@
         ${(day.lab_today || []).length && b.lab_note ? `<p class="note-lab"><b>Bugün lab var:</b> ${esc(b.lab_note)}</p>` : ''}
         ${isWR && day.week_n ? `<a class="btn" href="#/week/${day.week_n}/review">Haftalık değerlendirme formunu aç</a>` : ''}
         ${b.summary ? `<details><summary>Konu özeti</summary><div class="summ">${esc(b.summary)}</div></details>` : ''}
+        ${examBox(b)}
         ${mats ? `<div><p class="k2">Hocanın dosyaları (LMS)</p><div class="links">${mats}</div></div>` : ''}
         ${links ? `<div><p class="k2">${b.kind === 'uni_study' ? 'Videolar' : 'Kaynaklar'}</p><div class="links">${links}</div></div>` : ''}
         ${b.how && b.how.length ? `<div class="how"><p class="k2">Nasıl çalışılır</p>${b.how.map(h => `<p>${esc(h)}</p>`).join('')}</div>` : ''}

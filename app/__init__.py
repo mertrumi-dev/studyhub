@@ -117,6 +117,26 @@ def create_app():
         q = s.query(LmsItem).filter_by(course_code=code).order_by(LmsItem.first_seen.desc()).limit(40).all()
         return sorted(q, key=lambda i: 0 if rx.search(f"{i.name or ''} {i.section or ''}") else 1)[:n]   # sorted kararlı: eşitlerde yenilik sırası korunur
 
+    def exam_scopes(s):
+        """{ders kodu: [duyuru, ...]}: mailden çıkarılan sınav tarihi/konuları (worker exam_scope_pending), en yeni önce, ders başına en çok 3."""
+        out = {}
+        for m in s.query(Mail).filter(Mail.exam_course != None).order_by(Mail.received.desc()).limit(60).all():
+            lst = out.setdefault(m.exam_course, [])
+            if len(lst) >= 3:
+                continue
+            try:
+                topics = json.loads(m.exam_topics or "[]")
+            except ValueError:
+                topics = []
+            lst.append(dict(kind=m.exam_kind, at=m.exam_at.isoformat() if m.exam_at else None, topics=topics, note=m.exam_note,
+                            subject=m.subject, sender=m.sender, received=m.received.isoformat() if m.received else None))
+        return out
+
+    def camp_course(text):
+        """Kamp görevinin dersi: metin ders adıyla başlar ("Fizik I — konu 2/6 (üni W3): ...")."""
+        head = (text or "")[:40]
+        return next((code for code, pat in COURSE_PATTERNS if re.match(pat, head)), None)
+
     # Kaan (8 Ekim): "katılmadığım dersleri otomatik olarak telafiye alsın, katıldıklarıma karışmasın".
     # Ders kartında "Katılmadım" → o ders saati için bir Telafi görevi (role=catchup, anahtarı "a<yoklama id>"); dersin
     # gününe yazılır, bitmezse ertesi günlerde "önceki günden kalan telafi" olarak Bugün'ün başına gelir. "Katıldım"a ya da
@@ -134,7 +154,7 @@ def create_app():
         sl = s.get(ClassSlot, att.slot_id)
         if not sl or sl.biweekly:
             return None
-        last = s.query(func.max(Block.on_date)).filter(Block.role == "catchup", ~Block.time.like("a%")).scalar()
+        last = s.query(func.max(Block.on_date)).filter(Block.role.in_(("catchup", "camp")), ~Block.time.like("a%")).scalar()
         if last and att.on_date <= last:
             return "planned"
         w = week_of(s, att.on_date)
@@ -179,7 +199,12 @@ def create_app():
         # bitmeden günlük tekrar/hazırlık (rolü boş okul çalışması) gösterilmez. Yalnızca bugün için; geçmiş günler olduğu gibi.
         held = 0
         if d == date.today():
-            late = [ser_block(b) for b in s.query(Block).filter(Block.role == "catchup", Block.on_date < d, Block.done.isnot(True))
+            try:
+                first_day = date.fromisoformat(setting(s, "plan_start", "") or "")     # plan sıfırlandıysa eski kalanlar gelmez
+            except ValueError:
+                first_day = None
+            # Vize kampı (21 Ekim): kamp görevleri de (role "camp") aynı şekilde; ders sırası bozulmasın diye kalan görev önce gelir.
+            late = [ser_block(b) for b in s.query(Block).filter(Block.role.in_(("catchup", "camp")), Block.on_date >= (first_day or d), Block.on_date < d, Block.done.isnot(True))
                     .order_by(Block.on_date, Block.time).all()]
             for b in late:
                 b["overdue"] = True; b["start"] = b["clock_user"] or ""      # başka günün saati bugün geçerli değil: Kaan saat verir
@@ -188,9 +213,20 @@ def create_app():
                 held = len(blocks) - len(keep)
                 blocks = late + keep
         blocks.sort(key=lambda b: (b["start"] or "", b["time"] or ""))      # saate göre; saatsizler (kalan telafiler) en üstte
-        cache = {}
+        cache = {}; scopes = None; overrides = topic_overrides(s)
         for b in blocks:
-            if b["kind"] == "uni_study":
+            code = camp_course(b["text"]) if b["role"] == "camp" else None
+            if code:
+                # Kamp görevi: o dersin o haftasına ait LMS dosyaları (konu anlatımı PDF'i, özet, sorular) + mailde duyurulan sınav kapsamı
+                m = re.search(r"üni W(\d+)", b["text"])
+                c = s.query(Course).filter_by(code=code).one_or_none()
+                uwk = int(m.group(1)) if m else None
+                topic = overrides.get(code, {}).get(str(uwk)) or ((c.syllabus or {}).get(str(uwk)) if c and uwk else None)
+                b["course"] = code
+                b["materials"] = [ser_item(i) for i in pick_items(s, code, uwk, topic)] if uwk else materials_for(s, b["text"], cache)
+                scopes = exam_scopes(s) if scopes is None else scopes
+                b["exam_scope"] = scopes.get(code, [])
+            elif b["kind"] == "uni_study":
                 b["materials"] = materials_for(s, b["text"], cache)
         w = wk
         lab_today = [c["code"] for c in classes if c["biweekly"]]

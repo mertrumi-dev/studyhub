@@ -253,3 +253,4 @@ table.tbl{border-collapse:collapse;font-size:14px;min-width:640px;width:100%}
 .why{color:var(--muted);margin:0}
 .q .btn[aria-pressed="true"].yes{background:var(--ok);border-color:var(--ok);color:var(--surface)}
 .q .btn[aria-pressed="true"].no{background:var(--crit);border-color:var(--crit);color:var(--surface)}
+.exam{display:grid;gap:6px}
