@@ -9,7 +9,7 @@
   "month": 0,
   "semester": "fall",
   "badge": "KAMP — vize öncesi 1. hafta (bootcamp durdu, yalnızca üniversite)",
-  "plain": "Vize kampı (Kaan, 21 Ekim 2026: sıfırdan, ders ders). Sıra: Matematik I → Fizik I → Fizik II → CS 1011 (Etik) → CS 1001 → İngilizce. Bir dersin bütün vize konuları ve kapalı kitap denemesi bitmeden sonraki derse geçilmez; bitmeyen görev ertesi günün başına gelir. Her görev 60 dk, 15 dk mola. Hocanın mail/LMS'te duyurduğu vize konuları görevin içinde görünür (studyhub); kapsam farklıysa duyuru geçerlidir. Dersler ve lablar devam ediyor: derse gir, derste anlatılanı not al. OBS vize programı gelince ders sırası sınav tarihine göre yeniden kurulur (sınavı önce olan önce).",
+  "plain": "Vize kampı (Kaan, 21 Ekim 2026: sıfırdan, ders ders; 23 Ekim Cuma 21:47 yeniden başladı, Matematik I Ders 1 ve Ders 2 8.2'ye kadar bitti). Sıra: Matematik I → Fizik I → Fizik II → CS 1011 (Etik) → CS 1001 → İngilizce. Bir dersin bütün vize konuları ve kapalı kitap denemesi bitmeden sonraki derse geçilmez; bitmeyen görev ertesi günün başına gelir. Her görev 60 dk, 15 dk mola. Hocanın mail/LMS'te duyurduğu vize konuları görevin içinde görünür (studyhub); kapsam farklıysa duyuru geçerlidir. Dersler ve lablar devam ediyor: derse gir, derste anlatılanı not al. OBS vize programı gelince ders sırası sınav tarihine göre yeniden kurulur (sınavı önce olan önce).",
   "goal": "Sıfırdan, ders ders: bir dersin bütün vize konuları (video + LMS → çözümlü örnek → soru) ve kapalı kitap denemesi bitmeden sonraki derse geçilmez.",
   "why": "3.70 hedefi: sınavdan 2 hafta önce bootcamp durur; içerik haftaları ertelenir, kaybolmaz.",
   "topics": [],
@@ -49,7 +49,7 @@
   },
   "assignment": "Yok (kamp)",
   "project": "Yok (kamp)",
-  "uni": "Vize kampı (Kaan, 21 Ekim 2026: sıfırdan, ders ders). Sıra: Matematik I → Fizik I → Fizik II → CS 1011 (Etik) → CS 1001 → İngilizce. Bir dersin bütün vize konuları ve kapalı kitap denemesi bitmeden sonraki derse geçilmez; bitmeyen görev ertesi günün başına gelir. Her görev 60 dk, 15 dk mola. Hocanın mail/LMS'te duyurduğu vize konuları görevin içinde görünür (studyhub); kapsam farklıysa duyuru geçerlidir. Dersler ve lablar devam ediyor: derse gir, derste anlatılanı not al. OBS vize programı gelince ders sırası sınav tarihine göre yeniden kurulur (sınavı önce olan önce).",
+  "uni": "Vize kampı (Kaan, 21 Ekim 2026: sıfırdan, ders ders; 23 Ekim Cuma 21:47 yeniden başladı, Matematik I Ders 1 ve Ders 2 8.2'ye kadar bitti). Sıra: Matematik I → Fizik I → Fizik II → CS 1011 (Etik) → CS 1001 → İngilizce. Bir dersin bütün vize konuları ve kapalı kitap denemesi bitmeden sonraki derse geçilmez; bitmeyen görev ertesi günün başına gelir. Her görev 60 dk, 15 dk mola. Hocanın mail/LMS'te duyurduğu vize konuları görevin içinde görünür (studyhub); kapsam farklıysa duyuru geçerlidir. Dersler ve lablar devam ediyor: derse gir, derste anlatılanı not al. OBS vize programı gelince ders sırası sınav tarihine göre yeniden kurulur (sınavı önce olan önce).",
   "gate": [
    "Günün kamp görevleri bitti (bitmeyen ertesi günün başına gelir)",
    "Biten dersin kapalı kitap denemesi %70+",
@@ -60,16 +60,52 @@
   "catchup": null,
   "blocks": [
    {
-    "date": "2026-10-21",
-    "day": 2,
+    "date": "2026-10-23",
+    "day": 4,
     "time": "01",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "Matematik I 1/6 · Öğren 1/2: Limits, continuity (üni W2). BUders videosunu izle (1.25x; her örnekte durdur, önce sen çöz), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
+    "text": "Matematik I 1/7 · Öğren: Ders 2 PDF, Bölüm 8.3–9: özel üçgenler, periyot, çift/tek trig fonksiyonları, sin²+cos²=1, toplam formülleri (üni W1). Konu anlatımı PDF'inin bu kısmını oku, her 'Sıra sende' sorusunu cevaba bakmadan kağıtta çöz; takıldığın yerde BUders videosunu izle (1.25x, örnekte durdur, önce sen çöz). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
     "steps": [
-     "Matematik I 1/6 · Öğren 1/2: Limits, continuity (üni W2).",
-     "BUders videosunu izle (1.25x; her örnekte durdur, önce sen çöz), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
+     "Matematik I 1/7 · Öğren: Ders 2 PDF, Bölüm 8.3–9: özel üçgenler, periyot, çift/tek trig fonksiyonları, sin²+cos²=1, toplam formülleri (üni W1).",
+     "Konu anlatımı PDF'inin bu kısmını oku, her 'Sıra sende' sorusunu cevaba bakmadan kağıtta çöz; takıldığın yerde BUders videosunu izle (1.25x, örnekte durdur, önce sen çöz). Her yeni tanımı/formülü karta yaz.",
+     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "22:00"
+   },
+   {
+    "date": "2026-10-24",
+    "day": 5,
+    "time": "01",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Matematik I 1/7 · Soru çözümü: Ders 2 PDF, Bölüm 8.3–9: özel üçgenler, periyot, çift/tek trig fonksiyonları, sin²+cos²=1, toplam formülleri (üni W1). En az 8 problem (kolaydan zora): PDF'teki 'Vizede nasıl soruluyor?' bölümü, örnek vizenin (MIDTERM_2) bu konudaki sorusu, Thomas bölüm sonu (tek numaralılar, cevap kitabın sonunda). Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
+    "steps": [
+     "Matematik I 1/7 · Soru çözümü: Ders 2 PDF, Bölüm 8.3–9: özel üçgenler, periyot, çift/tek trig fonksiyonları, sin²+cos²=1, toplam formülleri (üni W1).",
+     "En az 8 problem (kolaydan zora): PDF'teki 'Vizede nasıl soruluyor?' bölümü, örnek vizenin (MIDTERM_2) bu konudaki sorusu, Thomas bölüm sonu (tek numaralılar, cevap kitabın sonunda).",
+     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "09:30"
+   },
+   {
+    "date": "2026-10-24",
+    "day": 5,
+    "time": "02",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Matematik I 2/7 · Öğren 1/2: Ders 3 PDF: değişim hızı, kesen ve teğet doğru, limitin fikri, limit kuralları, eşlenik ile limit (üni W2). Konu anlatımı PDF'inin bu kısmını oku, her 'Sıra sende' sorusunu cevaba bakmadan kağıtta çöz; takıldığın yerde BUders videosunu izle (1.25x, örnekte durdur, önce sen çöz). Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
+    "steps": [
+     "Matematik I 2/7 · Öğren 1/2: Ders 3 PDF: değişim hızı, kesen ve teğet doğru, limitin fikri, limit kuralları, eşlenik ile limit (üni W2).",
+     "Konu anlatımı PDF'inin bu kısmını oku, her 'Sıra sende' sorusunu cevaba bakmadan kağıtta çöz; takıldığın yerde BUders videosunu izle (1.25x, örnekte durdur, önce sen çöz). Bu blok 1/2: kavram.",
      "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
     ],
     "links": [
@@ -86,55 +122,185 @@
     ],
     "how": [],
     "lab_note": null,
-    "clock": "18:30"
+    "clock": "10:45"
    },
    {
-    "date": "2026-10-21",
-    "day": 2,
-    "time": "02",
+    "date": "2026-10-24",
+    "day": 5,
+    "time": "03",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "Matematik I 1/6 · Örnekler 2/2: Limits, continuity (üni W2). Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
+    "text": "Matematik I 2/7 · Örnekler 2/2: Ders 3 PDF: değişim hızı, kesen ve teğet doğru, limitin fikri, limit kuralları, eşlenik ile limit (üni W2). Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
     "steps": [
-     "Matematik I 1/6 · Örnekler 2/2: Limits, continuity (üni W2).",
+     "Matematik I 2/7 · Örnekler 2/2: Ders 3 PDF: değişim hızı, kesen ve teğet doğru, limitin fikri, limit kuralları, eşlenik ile limit (üni W2).",
      "Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz.",
      "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
     ],
     "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "19:45"
+    "clock": "12:30"
    },
    {
-    "date": "2026-10-21",
-    "day": 2,
-    "time": "03",
+    "date": "2026-10-24",
+    "day": 5,
+    "time": "04",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "Matematik I 1/6 · Soru çözümü: Limits, continuity (üni W2). En az 8 problem (kolaydan zora): LMS örnekleri, kitabın bölüm sonu, Sorular sekmesindeki o haftanın soruları. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
+    "text": "Matematik I 2/7 · Soru çözümü: Ders 3 PDF: değişim hızı, kesen ve teğet doğru, limitin fikri, limit kuralları, eşlenik ile limit (üni W2). En az 8 problem (kolaydan zora): PDF'teki 'Vizede nasıl soruluyor?' bölümü, örnek vizenin (MIDTERM_2) bu konudaki sorusu, Thomas bölüm sonu (tek numaralılar, cevap kitabın sonunda). Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
     "steps": [
-     "Matematik I 1/6 · Soru çözümü: Limits, continuity (üni W2).",
-     "En az 8 problem (kolaydan zora): LMS örnekleri, kitabın bölüm sonu, Sorular sekmesindeki o haftanın soruları.",
+     "Matematik I 2/7 · Soru çözümü: Ders 3 PDF: değişim hızı, kesen ve teğet doğru, limitin fikri, limit kuralları, eşlenik ile limit (üni W2).",
+     "En az 8 problem (kolaydan zora): PDF'teki 'Vizede nasıl soruluyor?' bölümü, örnek vizenin (MIDTERM_2) bu konudaki sorusu, Thomas bölüm sonu (tek numaralılar, cevap kitabın sonunda).",
      "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
     ],
     "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "21:00"
+    "clock": "13:45"
    },
    {
-    "date": "2026-10-22",
-    "day": 3,
+    "date": "2026-10-24",
+    "day": 5,
+    "time": "05",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Matematik I 3/7 · Öğren 1/2: Ders 4 PDF: çarpanlara ayırarak limit, sıkıştırma teoremi, epsilon-delta (hocanın 3 adımlı δ yöntemi), tek taraflı limit, sinθ/θ (üni W2). Konu anlatımı PDF'inin bu kısmını oku, her 'Sıra sende' sorusunu cevaba bakmadan kağıtta çöz; takıldığın yerde BUders videosunu izle (1.25x, örnekte durdur, önce sen çöz). Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
+    "steps": [
+     "Matematik I 3/7 · Öğren 1/2: Ders 4 PDF: çarpanlara ayırarak limit, sıkıştırma teoremi, epsilon-delta (hocanın 3 adımlı δ yöntemi), tek taraflı limit, sinθ/θ (üni W2).",
+     "Konu anlatımı PDF'inin bu kısmını oku, her 'Sıra sende' sorusunu cevaba bakmadan kağıtta çöz; takıldığın yerde BUders videosunu izle (1.25x, örnekte durdur, önce sen çöz). Bu blok 1/2: kavram.",
+     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
+    ],
+    "links": [
+     [
+      "Limit Nedir?",
+      "https://www.youtube.com/watch?v=x5gre8Pf-ZY&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=7",
+      ""
+     ],
+     [
+      "Bir Noktada Limit Olma Şartı",
+      "https://www.youtube.com/watch?v=dsr-1Z268fA&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=8",
+      ""
+     ]
+    ],
+    "how": [],
+    "lab_note": null,
+    "clock": "15:00"
+   },
+   {
+    "date": "2026-10-24",
+    "day": 5,
+    "time": "06",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Matematik I 3/7 · Örnekler 2/2: Ders 4 PDF: çarpanlara ayırarak limit, sıkıştırma teoremi, epsilon-delta (hocanın 3 adımlı δ yöntemi), tek taraflı limit, sinθ/θ (üni W2). Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
+    "steps": [
+     "Matematik I 3/7 · Örnekler 2/2: Ders 4 PDF: çarpanlara ayırarak limit, sıkıştırma teoremi, epsilon-delta (hocanın 3 adımlı δ yöntemi), tek taraflı limit, sinθ/θ (üni W2).",
+     "Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz.",
+     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "16:15"
+   },
+   {
+    "date": "2026-10-24",
+    "day": 5,
+    "time": "07",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Matematik I 3/7 · Soru çözümü: Ders 4 PDF: çarpanlara ayırarak limit, sıkıştırma teoremi, epsilon-delta (hocanın 3 adımlı δ yöntemi), tek taraflı limit, sinθ/θ (üni W2). En az 8 problem (kolaydan zora): PDF'teki 'Vizede nasıl soruluyor?' bölümü, örnek vizenin (MIDTERM_2) bu konudaki sorusu, Thomas bölüm sonu (tek numaralılar, cevap kitabın sonunda). Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
+    "steps": [
+     "Matematik I 3/7 · Soru çözümü: Ders 4 PDF: çarpanlara ayırarak limit, sıkıştırma teoremi, epsilon-delta (hocanın 3 adımlı δ yöntemi), tek taraflı limit, sinθ/θ (üni W2).",
+     "En az 8 problem (kolaydan zora): PDF'teki 'Vizede nasıl soruluyor?' bölümü, örnek vizenin (MIDTERM_2) bu konudaki sorusu, Thomas bölüm sonu (tek numaralılar, cevap kitabın sonunda).",
+     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "17:30"
+   },
+   {
+    "date": "2026-10-24",
+    "day": 5,
+    "time": "08",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Matematik I 4/7 · Öğren 1/2: Ders 5 PDF: trigonometrik limitler, süreklilik testi, parçalı fonksiyonda a, b bulma, sonsuzda limit (üni W2). Konu anlatımı PDF'inin bu kısmını oku, her 'Sıra sende' sorusunu cevaba bakmadan kağıtta çöz; takıldığın yerde BUders videosunu izle (1.25x, örnekte durdur, önce sen çöz). Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
+    "steps": [
+     "Matematik I 4/7 · Öğren 1/2: Ders 5 PDF: trigonometrik limitler, süreklilik testi, parçalı fonksiyonda a, b bulma, sonsuzda limit (üni W2).",
+     "Konu anlatımı PDF'inin bu kısmını oku, her 'Sıra sende' sorusunu cevaba bakmadan kağıtta çöz; takıldığın yerde BUders videosunu izle (1.25x, örnekte durdur, önce sen çöz). Bu blok 1/2: kavram.",
+     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
+    ],
+    "links": [
+     [
+      "Limit Nedir?",
+      "https://www.youtube.com/watch?v=x5gre8Pf-ZY&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=7",
+      ""
+     ],
+     [
+      "Bir Noktada Limit Olma Şartı",
+      "https://www.youtube.com/watch?v=dsr-1Z268fA&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=8",
+      ""
+     ]
+    ],
+    "how": [],
+    "lab_note": null,
+    "clock": "19:15"
+   },
+   {
+    "date": "2026-10-25",
+    "day": 6,
     "time": "01",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "Matematik I 2/6 · Öğren 1/2: Tangents and derivative, differentiation rules (üni W3). BUders videosunu izle (1.25x; her örnekte durdur, önce sen çöz), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
+    "text": "Matematik I 4/7 · Örnekler 2/2: Ders 5 PDF: trigonometrik limitler, süreklilik testi, parçalı fonksiyonda a, b bulma, sonsuzda limit (üni W2). Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
     "steps": [
-     "Matematik I 2/6 · Öğren 1/2: Tangents and derivative, differentiation rules (üni W3).",
-     "BUders videosunu izle (1.25x; her örnekte durdur, önce sen çöz), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
+     "Matematik I 4/7 · Örnekler 2/2: Ders 5 PDF: trigonometrik limitler, süreklilik testi, parçalı fonksiyonda a, b bulma, sonsuzda limit (üni W2).",
+     "Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz.",
+     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "09:30"
+   },
+   {
+    "date": "2026-10-25",
+    "day": 6,
+    "time": "02",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Matematik I 4/7 · Soru çözümü: Ders 5 PDF: trigonometrik limitler, süreklilik testi, parçalı fonksiyonda a, b bulma, sonsuzda limit (üni W2). En az 8 problem (kolaydan zora): PDF'teki 'Vizede nasıl soruluyor?' bölümü, örnek vizenin (MIDTERM_2) bu konudaki sorusu, Thomas bölüm sonu (tek numaralılar, cevap kitabın sonunda). Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
+    "steps": [
+     "Matematik I 4/7 · Soru çözümü: Ders 5 PDF: trigonometrik limitler, süreklilik testi, parçalı fonksiyonda a, b bulma, sonsuzda limit (üni W2).",
+     "En az 8 problem (kolaydan zora): PDF'teki 'Vizede nasıl soruluyor?' bölümü, örnek vizenin (MIDTERM_2) bu konudaki sorusu, Thomas bölüm sonu (tek numaralılar, cevap kitabın sonunda).",
+     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "10:45"
+   },
+   {
+    "date": "2026-10-25",
+    "day": 6,
+    "time": "03",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Matematik I 5/7 · Öğren 1/2: Ders 6 PDF: asimptotlar, türevin tanımı, kuvvet/toplam/çarpım kuralları (üni W3). Konu anlatımı PDF'inin bu kısmını oku, her 'Sıra sende' sorusunu cevaba bakmadan kağıtta çöz; takıldığın yerde BUders videosunu izle (1.25x, örnekte durdur, önce sen çöz). Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
+    "steps": [
+     "Matematik I 5/7 · Öğren 1/2: Ders 6 PDF: asimptotlar, türevin tanımı, kuvvet/toplam/çarpım kuralları (üni W3).",
+     "Konu anlatımı PDF'inin bu kısmını oku, her 'Sıra sende' sorusunu cevaba bakmadan kağıtta çöz; takıldığın yerde BUders videosunu izle (1.25x, örnekte durdur, önce sen çöz). Bu blok 1/2: kavram.",
      "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
     ],
     "links": [
@@ -150,432 +316,6 @@
      ]
     ],
     "how": [],
-    "lab_note": "Lab haftası (Fizik II Lab 09:00–12:00, PHYL 1002): önce lab raporunu yaz.",
-    "clock": "17:00"
-   },
-   {
-    "date": "2026-10-22",
-    "day": 3,
-    "time": "02",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Matematik I 2/6 · Örnekler 2/2: Tangents and derivative, differentiation rules (üni W3). Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
-    "steps": [
-     "Matematik I 2/6 · Örnekler 2/2: Tangents and derivative, differentiation rules (üni W3).",
-     "Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz.",
-     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "19:15"
-   },
-   {
-    "date": "2026-10-22",
-    "day": 3,
-    "time": "03",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Matematik I 2/6 · Soru çözümü: Tangents and derivative, differentiation rules (üni W3). En az 8 problem (kolaydan zora): LMS örnekleri, kitabın bölüm sonu, Sorular sekmesindeki o haftanın soruları. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
-    "steps": [
-     "Matematik I 2/6 · Soru çözümü: Tangents and derivative, differentiation rules (üni W3).",
-     "En az 8 problem (kolaydan zora): LMS örnekleri, kitabın bölüm sonu, Sorular sekmesindeki o haftanın soruları.",
-     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "20:30"
-   },
-   {
-    "date": "2026-10-22",
-    "day": 3,
-    "time": "04",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Matematik I 3/6 · Öğren 1/2: Applications of differentiation: max/min, mean value theorem (üni W4). BUders videosunu izle (1.25x; her örnekte durdur, önce sen çöz), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
-    "steps": [
-     "Matematik I 3/6 · Öğren 1/2: Applications of differentiation: max/min, mean value theorem (üni W4).",
-     "BUders videosunu izle (1.25x; her örnekte durdur, önce sen çöz), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
-     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
-    ],
-    "links": [
-     [
-      "Ortalama Değer Teoremi",
-      "https://www.youtube.com/watch?v=5LkxLs8MiMs&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=39",
-      ""
-     ],
-     [
-      "Rolle Teoremi",
-      "https://www.youtube.com/watch?v=RwQAWifpimA&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=40",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "21:45"
-   },
-   {
-    "date": "2026-10-23",
-    "day": 4,
-    "time": "01",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Matematik I 3/6 · Örnekler 2/2: Applications of differentiation: max/min, mean value theorem (üni W4). Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
-    "steps": [
-     "Matematik I 3/6 · Örnekler 2/2: Applications of differentiation: max/min, mean value theorem (üni W4).",
-     "Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz.",
-     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "12:45"
-   },
-   {
-    "date": "2026-10-23",
-    "day": 4,
-    "time": "02",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Matematik I 3/6 · Soru çözümü: Applications of differentiation: max/min, mean value theorem (üni W4). En az 8 problem (kolaydan zora): LMS örnekleri, kitabın bölüm sonu, Sorular sekmesindeki o haftanın soruları. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
-    "steps": [
-     "Matematik I 3/6 · Soru çözümü: Applications of differentiation: max/min, mean value theorem (üni W4).",
-     "En az 8 problem (kolaydan zora): LMS örnekleri, kitabın bölüm sonu, Sorular sekmesindeki o haftanın soruları.",
-     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "16:00"
-   },
-   {
-    "date": "2026-10-23",
-    "day": 4,
-    "time": "03",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Matematik I 4/6 · Öğren 1/2: Curve sketching, L'Hospital, optimization (üni W5). BUders videosunu izle (1.25x; her örnekte durdur, önce sen çöz), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
-    "steps": [
-     "Matematik I 4/6 · Öğren 1/2: Curve sketching, L'Hospital, optimization (üni W5).",
-     "BUders videosunu izle (1.25x; her örnekte durdur, önce sen çöz), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
-     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
-    ],
-    "links": [
-     [
-      "L'Hospital Kuralı",
-      "https://www.youtube.com/watch?v=h1iQlw0OOjc&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=43",
-      ""
-     ],
-     [
-      "0/0 L'Hospital",
-      "https://www.youtube.com/watch?v=0sQ8fnYR2UY&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=44",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "17:15"
-   },
-   {
-    "date": "2026-10-23",
-    "day": 4,
-    "time": "04",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Matematik I 4/6 · Örnekler 2/2: Curve sketching, L'Hospital, optimization (üni W5). Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
-    "steps": [
-     "Matematik I 4/6 · Örnekler 2/2: Curve sketching, L'Hospital, optimization (üni W5).",
-     "Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz.",
-     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "19:15"
-   },
-   {
-    "date": "2026-10-23",
-    "day": 4,
-    "time": "05",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Matematik I 4/6 · Soru çözümü: Curve sketching, L'Hospital, optimization (üni W5). En az 8 problem (kolaydan zora): LMS örnekleri, kitabın bölüm sonu, Sorular sekmesindeki o haftanın soruları. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
-    "steps": [
-     "Matematik I 4/6 · Soru çözümü: Curve sketching, L'Hospital, optimization (üni W5).",
-     "En az 8 problem (kolaydan zora): LMS örnekleri, kitabın bölüm sonu, Sorular sekmesindeki o haftanın soruları.",
-     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "20:30"
-   },
-   {
-    "date": "2026-10-23",
-    "day": 4,
-    "time": "06",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Matematik I 5/6 · Öğren 1/2: Area/distance, definite integrals, Fundamental Theorem of Calculus (üni W6). BUders videosunu izle (1.25x; her örnekte durdur, önce sen çöz), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
-    "steps": [
-     "Matematik I 5/6 · Öğren 1/2: Area/distance, definite integrals, Fundamental Theorem of Calculus (üni W6).",
-     "BUders videosunu izle (1.25x; her örnekte durdur, önce sen çöz), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
-     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
-    ],
-    "links": [
-     [
-      "İntegral Temel Bilgiler",
-      "https://www.youtube.com/watch?v=IiFc9w127Kw&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=67",
-      ""
-     ],
-     [
-      "İntegral Alma Kuralları (49 dk)",
-      "https://www.youtube.com/watch?v=y-vBcb6k_vk&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=68",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "21:45"
-   },
-   {
-    "date": "2026-10-24",
-    "day": 5,
-    "time": "01",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Matematik I 5/6 · Örnekler 2/2: Area/distance, definite integrals, Fundamental Theorem of Calculus (üni W6). Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
-    "steps": [
-     "Matematik I 5/6 · Örnekler 2/2: Area/distance, definite integrals, Fundamental Theorem of Calculus (üni W6).",
-     "Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz.",
-     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "09:30"
-   },
-   {
-    "date": "2026-10-24",
-    "day": 5,
-    "time": "02",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Matematik I 5/6 · Soru çözümü: Area/distance, definite integrals, Fundamental Theorem of Calculus (üni W6). En az 8 problem (kolaydan zora): LMS örnekleri, kitabın bölüm sonu, Sorular sekmesindeki o haftanın soruları. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
-    "steps": [
-     "Matematik I 5/6 · Soru çözümü: Area/distance, definite integrals, Fundamental Theorem of Calculus (üni W6).",
-     "En az 8 problem (kolaydan zora): LMS örnekleri, kitabın bölüm sonu, Sorular sekmesindeki o haftanın soruları.",
-     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "10:45"
-   },
-   {
-    "date": "2026-10-24",
-    "day": 5,
-    "time": "03",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Matematik I 6/6 · Öğren 1/2: Area between curves, volume (üni W7). BUders videosunu izle (1.25x; her örnekte durdur, önce sen çöz), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
-    "steps": [
-     "Matematik I 6/6 · Öğren 1/2: Area between curves, volume (üni W7).",
-     "BUders videosunu izle (1.25x; her örnekte durdur, önce sen çöz), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
-     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
-    ],
-    "links": [
-     [
-      "İntegralde Alan Çeşitleri",
-      "https://www.youtube.com/watch?v=TPj9armytgI&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=97",
-      ""
-     ],
-     [
-      "x-ekseni ile Alan",
-      "https://www.youtube.com/watch?v=bDa3ELie0LE&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=99",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "12:30"
-   },
-   {
-    "date": "2026-10-24",
-    "day": 5,
-    "time": "04",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Matematik I 6/6 · Örnekler 2/2: Area between curves, volume (üni W7). Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
-    "steps": [
-     "Matematik I 6/6 · Örnekler 2/2: Area between curves, volume (üni W7).",
-     "Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz.",
-     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "13:45"
-   },
-   {
-    "date": "2026-10-24",
-    "day": 5,
-    "time": "05",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Matematik I 6/6 · Soru çözümü: Area between curves, volume (üni W7). En az 8 problem (kolaydan zora): LMS örnekleri, kitabın bölüm sonu, Sorular sekmesindeki o haftanın soruları. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
-    "steps": [
-     "Matematik I 6/6 · Soru çözümü: Area between curves, volume (üni W7).",
-     "En az 8 problem (kolaydan zora): LMS örnekleri, kitabın bölüm sonu, Sorular sekmesindeki o haftanın soruları.",
-     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "15:00"
-   },
-   {
-    "date": "2026-10-24",
-    "day": 5,
-    "time": "06",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Matematik I · DERS SONU DENEME (W2–W7). kapalı kitap 8 karışık problem (limit, türev, uygulamalar, integral); 45 dk süre tut, 15 dk yanlış analizi. Bitti sayılır: %70 ve üstü. Altındaysa en zayıf konunun soru bloğunu tekrar et; sonraki derse ancak bundan sonra geç.",
-    "steps": [
-     "Matematik I · DERS SONU DENEME (W2–W7).",
-     "kapalı kitap 8 karışık problem (limit, türev, uygulamalar, integral); 45 dk süre tut, 15 dk yanlış analizi.",
-     "Bitti sayılır: %70 ve üstü. Altındaysa en zayıf konunun soru bloğunu tekrar et; sonraki derse ancak bundan sonra geç."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "16:15"
-   },
-   {
-    "date": "2026-10-24",
-    "day": 5,
-    "time": "07",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik I 1/6 · Öğren: Physics and measurement; units, significant figures, vectors intro (üni W2). Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
-    "steps": [
-     "Fizik I 1/6 · Öğren: Physics and measurement; units, significant figures, vectors intro (üni W2).",
-     "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Her yeni tanımı/formülü karta yaz.",
-     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
-    ],
-    "links": [
-     [
-      "Fizik ve Ölçme | Giriş",
-      "https://www.youtube.com/watch?v=g9PUcmKRMnY&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=3",
-      ""
-     ],
-     [
-      "Fiziksel Büyüklükler & Birim Dönüşümleri",
-      "https://www.youtube.com/watch?v=Zsm-souyRb8&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=4",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "17:30"
-   },
-   {
-    "date": "2026-10-24",
-    "day": 5,
-    "time": "08",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik I 1/6 · Soru çözümü: Physics and measurement; units, significant figures, vectors intro (üni W2). En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce verilenleri ve birimleri yaz, şekil çiz. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
-    "steps": [
-     "Fizik I 1/6 · Soru çözümü: Physics and measurement; units, significant figures, vectors intro (üni W2).",
-     "En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce verilenleri ve birimleri yaz, şekil çiz.",
-     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "19:15"
-   },
-   {
-    "date": "2026-10-25",
-    "day": 6,
-    "time": "01",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik I 2/6 · Öğren 1/2: Motion in one dimension, kinematic equations, free fall (üni W3). Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
-    "steps": [
-     "Fizik I 2/6 · Öğren 1/2: Motion in one dimension, kinematic equations, free fall (üni W3).",
-     "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
-     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
-    ],
-    "links": [
-     [
-      "+PDF Bir Boyutta Hareket | Giriş",
-      "https://www.youtube.com/watch?v=klZvjMmDAkw&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=14",
-      ""
-     ],
-     [
-      "Konum, Yer Değiştirme, Hız",
-      "https://www.youtube.com/watch?v=xu-idcRWfWE&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=15",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "09:30"
-   },
-   {
-    "date": "2026-10-25",
-    "day": 6,
-    "time": "02",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik I 2/6 · Örnekler 2/2: Motion in one dimension, kinematic equations, free fall (üni W3). Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
-    "steps": [
-     "Fizik I 2/6 · Örnekler 2/2: Motion in one dimension, kinematic equations, free fall (üni W3).",
-     "Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et.",
-     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "10:45"
-   },
-   {
-    "date": "2026-10-25",
-    "day": 6,
-    "time": "03",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik I 2/6 · Soru çözümü: Motion in one dimension, kinematic equations, free fall (üni W3). En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce verilenleri ve birimleri yaz, şekil çiz. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
-    "steps": [
-     "Fizik I 2/6 · Soru çözümü: Motion in one dimension, kinematic equations, free fall (üni W3).",
-     "En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce verilenleri ve birimleri yaz, şekil çiz.",
-     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
-    ],
-    "links": [],
-    "how": [],
     "lab_note": null,
     "clock": "12:30"
    },
@@ -586,24 +326,13 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "Fizik I 3/6 · Öğren 1/2: Vectors: components, addition, scalar multiplication (üni W4). Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
+    "text": "Matematik I 5/7 · Örnekler 2/2: Ders 6 PDF: asimptotlar, türevin tanımı, kuvvet/toplam/çarpım kuralları (üni W3). Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
     "steps": [
-     "Fizik I 3/6 · Öğren 1/2: Vectors: components, addition, scalar multiplication (üni W4).",
-     "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
-     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
+     "Matematik I 5/7 · Örnekler 2/2: Ders 6 PDF: asimptotlar, türevin tanımı, kuvvet/toplam/çarpım kuralları (üni W3).",
+     "Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz.",
+     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
     ],
-    "links": [
-     [
-      "+PDF Vektörler – Vektörel İşlemler",
-      "https://www.youtube.com/watch?v=Rv9kWFGpMsw&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=6",
-      ""
-     ],
-     [
-      "Vektörlerde Bileşenlere Ayırma",
-      "https://www.youtube.com/watch?v=et7SAe71UI0&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=9",
-      ""
-     ]
-    ],
+    "links": [],
     "how": [],
     "lab_note": null,
     "clock": "13:45"
@@ -615,11 +344,11 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "Fizik I 3/6 · Örnekler 2/2: Vectors: components, addition, scalar multiplication (üni W4). Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
+    "text": "Matematik I 5/7 · Soru çözümü: Ders 6 PDF: asimptotlar, türevin tanımı, kuvvet/toplam/çarpım kuralları (üni W3). En az 8 problem (kolaydan zora): PDF'teki 'Vizede nasıl soruluyor?' bölümü, örnek vizenin (MIDTERM_2) bu konudaki sorusu, Thomas bölüm sonu (tek numaralılar, cevap kitabın sonunda). Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
     "steps": [
-     "Fizik I 3/6 · Örnekler 2/2: Vectors: components, addition, scalar multiplication (üni W4).",
-     "Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et.",
-     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
+     "Matematik I 5/7 · Soru çözümü: Ders 6 PDF: asimptotlar, türevin tanımı, kuvvet/toplam/çarpım kuralları (üni W3).",
+     "En az 8 problem (kolaydan zora): PDF'teki 'Vizede nasıl soruluyor?' bölümü, örnek vizenin (MIDTERM_2) bu konudaki sorusu, Thomas bölüm sonu (tek numaralılar, cevap kitabın sonunda).",
+     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
     ],
     "links": [],
     "how": [],
@@ -667,13 +396,24 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "Fizik I 3/6 · Soru çözümü: Vectors: components, addition, scalar multiplication (üni W4). En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce verilenleri ve birimleri yaz, şekil çiz. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
+    "text": "Matematik I 6/7 · Öğren 1/2: Ders 7 PDF: bölüm kuralı, yüksek mertebe türev, hız-ivme, trigonometrik türevler (üni W3). Konu anlatımı PDF'inin bu kısmını oku, her 'Sıra sende' sorusunu cevaba bakmadan kağıtta çöz; takıldığın yerde BUders videosunu izle (1.25x, örnekte durdur, önce sen çöz). Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
     "steps": [
-     "Fizik I 3/6 · Soru çözümü: Vectors: components, addition, scalar multiplication (üni W4).",
-     "En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce verilenleri ve birimleri yaz, şekil çiz.",
-     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
+     "Matematik I 6/7 · Öğren 1/2: Ders 7 PDF: bölüm kuralı, yüksek mertebe türev, hız-ivme, trigonometrik türevler (üni W3).",
+     "Konu anlatımı PDF'inin bu kısmını oku, her 'Sıra sende' sorusunu cevaba bakmadan kağıtta çöz; takıldığın yerde BUders videosunu izle (1.25x, örnekte durdur, önce sen çöz). Bu blok 1/2: kavram.",
+     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
     ],
-    "links": [],
+    "links": [
+     [
+      "Türevin Var Olma Şartları",
+      "https://www.youtube.com/watch?v=3fEn64MDM1c&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=28",
+      ""
+     ],
+     [
+      "Türevin Tanım Kuralları",
+      "https://www.youtube.com/watch?v=Qa8A0qjh27Y&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=29",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "17:15"
@@ -685,24 +425,13 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "Fizik I 4/6 · Öğren 1/2: Motion in two dimensions, projectile (üni W5). Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
+    "text": "Matematik I 6/7 · Örnekler 2/2: Ders 7 PDF: bölüm kuralı, yüksek mertebe türev, hız-ivme, trigonometrik türevler (üni W3). Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
     "steps": [
-     "Fizik I 4/6 · Öğren 1/2: Motion in two dimensions, projectile (üni W5).",
-     "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
-     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
+     "Matematik I 6/7 · Örnekler 2/2: Ders 7 PDF: bölüm kuralı, yüksek mertebe türev, hız-ivme, trigonometrik türevler (üni W3).",
+     "Çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz.",
+     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
     ],
-    "links": [
-     [
-      "İki Boyutta Sabit İvmeli Hareket",
-      "https://www.youtube.com/watch?v=_iez44u2M2Y&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=33",
-      ""
-     ],
-     [
-      "Eğik Atış ve Çeşitleri (67 dk)",
-      "https://www.youtube.com/watch?v=kS8ujPz-P4Q&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=34",
-      ""
-     ]
-    ],
+    "links": [],
     "how": [],
     "lab_note": null,
     "clock": "19:15"
@@ -714,11 +443,11 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "Fizik I 4/6 · Örnekler 2/2: Motion in two dimensions, projectile (üni W5). Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
+    "text": "Matematik I 6/7 · Soru çözümü: Ders 7 PDF: bölüm kuralı, yüksek mertebe türev, hız-ivme, trigonometrik türevler (üni W3). En az 8 problem (kolaydan zora): PDF'teki 'Vizede nasıl soruluyor?' bölümü, örnek vizenin (MIDTERM_2) bu konudaki sorusu, Thomas bölüm sonu (tek numaralılar, cevap kitabın sonunda). Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
     "steps": [
-     "Fizik I 4/6 · Örnekler 2/2: Motion in two dimensions, projectile (üni W5).",
-     "Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et.",
-     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
+     "Matematik I 6/7 · Soru çözümü: Ders 7 PDF: bölüm kuralı, yüksek mertebe türev, hız-ivme, trigonometrik türevler (üni W3).",
+     "En az 8 problem (kolaydan zora): PDF'teki 'Vizede nasıl soruluyor?' bölümü, örnek vizenin (MIDTERM_2) bu konudaki sorusu, Thomas bölüm sonu (tek numaralılar, cevap kitabın sonunda).",
+     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
     ],
     "links": [],
     "how": [],
@@ -737,7 +466,7 @@
   "month": 0,
   "semester": "fall",
   "badge": "KAMP — vize öncesi 2. hafta (bootcamp durdu, yalnızca üniversite)",
-  "plain": "Vize kampı (Kaan, 21 Ekim 2026: sıfırdan, ders ders). Sıra: Matematik I → Fizik I → Fizik II → CS 1011 (Etik) → CS 1001 → İngilizce. Bir dersin bütün vize konuları ve kapalı kitap denemesi bitmeden sonraki derse geçilmez; bitmeyen görev ertesi günün başına gelir. Her görev 60 dk, 15 dk mola. Hocanın mail/LMS'te duyurduğu vize konuları görevin içinde görünür (studyhub); kapsam farklıysa duyuru geçerlidir. Dersler ve lablar devam ediyor: derse gir, derste anlatılanı not al. OBS vize programı gelince ders sırası sınav tarihine göre yeniden kurulur (sınavı önce olan önce).",
+  "plain": "Vize kampı (Kaan, 21 Ekim 2026: sıfırdan, ders ders; 23 Ekim Cuma 21:47 yeniden başladı, Matematik I Ders 1 ve Ders 2 8.2'ye kadar bitti). Sıra: Matematik I → Fizik I → Fizik II → CS 1011 (Etik) → CS 1001 → İngilizce. Bir dersin bütün vize konuları ve kapalı kitap denemesi bitmeden sonraki derse geçilmez; bitmeyen görev ertesi günün başına gelir. Her görev 60 dk, 15 dk mola. Hocanın mail/LMS'te duyurduğu vize konuları görevin içinde görünür (studyhub); kapsam farklıysa duyuru geçerlidir. Dersler ve lablar devam ediyor: derse gir, derste anlatılanı not al. OBS vize programı gelince ders sırası sınav tarihine göre yeniden kurulur (sınavı önce olan önce).",
   "goal": "Sıfırdan, ders ders: bir dersin bütün vize konuları (video + LMS → çözümlü örnek → soru) ve kapalı kitap denemesi bitmeden sonraki derse geçilmez.",
   "why": "3.70 hedefi: sınavdan 2 hafta önce bootcamp durur; içerik haftaları ertelenir, kaybolmaz.",
   "topics": [],
@@ -777,7 +506,7 @@
   },
   "assignment": "Yok (kamp)",
   "project": "Yok (kamp)",
-  "uni": "Vize kampı (Kaan, 21 Ekim 2026: sıfırdan, ders ders). Sıra: Matematik I → Fizik I → Fizik II → CS 1011 (Etik) → CS 1001 → İngilizce. Bir dersin bütün vize konuları ve kapalı kitap denemesi bitmeden sonraki derse geçilmez; bitmeyen görev ertesi günün başına gelir. Her görev 60 dk, 15 dk mola. Hocanın mail/LMS'te duyurduğu vize konuları görevin içinde görünür (studyhub); kapsam farklıysa duyuru geçerlidir. Dersler ve lablar devam ediyor: derse gir, derste anlatılanı not al. OBS vize programı gelince ders sırası sınav tarihine göre yeniden kurulur (sınavı önce olan önce).",
+  "uni": "Vize kampı (Kaan, 21 Ekim 2026: sıfırdan, ders ders; 23 Ekim Cuma 21:47 yeniden başladı, Matematik I Ders 1 ve Ders 2 8.2'ye kadar bitti). Sıra: Matematik I → Fizik I → Fizik II → CS 1011 (Etik) → CS 1001 → İngilizce. Bir dersin bütün vize konuları ve kapalı kitap denemesi bitmeden sonraki derse geçilmez; bitmeyen görev ertesi günün başına gelir. Her görev 60 dk, 15 dk mola. Hocanın mail/LMS'te duyurduğu vize konuları görevin içinde görünür (studyhub); kapsam farklıysa duyuru geçerlidir. Dersler ve lablar devam ediyor: derse gir, derste anlatılanı not al. OBS vize programı gelince ders sırası sınav tarihine göre yeniden kurulur (sınavı önce olan önce).",
   "gate": [
    "Günün kamp görevleri bitti (bitmeyen ertesi günün başına gelir)",
    "Biten dersin kapalı kitap denemesi %70+",
@@ -794,6 +523,295 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
+    "text": "Matematik I 7/7 · Öğren: Zincir kuralı ve kapalı türev (örnek vize Q5, Q7; hocanın notu LMS'e gelince, gelmediyse BUders videoları) (üni W3). Konu anlatımı PDF'inin bu kısmını oku, her 'Sıra sende' sorusunu cevaba bakmadan kağıtta çöz; takıldığın yerde BUders videosunu izle (1.25x, örnekte durdur, önce sen çöz). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
+    "steps": [
+     "Matematik I 7/7 · Öğren: Zincir kuralı ve kapalı türev (örnek vize Q5, Q7; hocanın notu LMS'e gelince, gelmediyse BUders videoları) (üni W3).",
+     "Konu anlatımı PDF'inin bu kısmını oku, her 'Sıra sende' sorusunu cevaba bakmadan kağıtta çöz; takıldığın yerde BUders videosunu izle (1.25x, örnekte durdur, önce sen çöz). Her yeni tanımı/formülü karta yaz.",
+     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
+    ],
+    "links": [
+     [
+      "Türevin Var Olma Şartları",
+      "https://www.youtube.com/watch?v=3fEn64MDM1c&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=28",
+      ""
+     ],
+     [
+      "Türevin Tanım Kuralları",
+      "https://www.youtube.com/watch?v=Qa8A0qjh27Y&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=29",
+      ""
+     ]
+    ],
+    "how": [],
+    "lab_note": "Lab haftası (Fizik I Lab 09:00–12:00, PHYL 1001): önce lab raporunu yaz.",
+    "clock": "09:00"
+   },
+   {
+    "date": "2026-10-26",
+    "day": 0,
+    "time": "02",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Matematik I 7/7 · Soru çözümü: Zincir kuralı ve kapalı türev (örnek vize Q5, Q7; hocanın notu LMS'e gelince, gelmediyse BUders videoları) (üni W3). En az 8 problem (kolaydan zora): PDF'teki 'Vizede nasıl soruluyor?' bölümü, örnek vizenin (MIDTERM_2) bu konudaki sorusu, Thomas bölüm sonu (tek numaralılar, cevap kitabın sonunda). Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
+    "steps": [
+     "Matematik I 7/7 · Soru çözümü: Zincir kuralı ve kapalı türev (örnek vize Q5, Q7; hocanın notu LMS'e gelince, gelmediyse BUders videoları) (üni W3).",
+     "En az 8 problem (kolaydan zora): PDF'teki 'Vizede nasıl soruluyor?' bölümü, örnek vizenin (MIDTERM_2) bu konudaki sorusu, Thomas bölüm sonu (tek numaralılar, cevap kitabın sonunda).",
+     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "10:15"
+   },
+   {
+    "date": "2026-10-26",
+    "day": 0,
+    "time": "03",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Matematik I · DERS SONU DENEME (W1–W3). örnek vize MIDTERM_2'yi kapalı kitap çöz (fonksiyon/kaydırma, teğet, epsilon-delta, süreklilik, limit, türev); 45 dk süre tut, 15 dk yanlış analizi. Bitti sayılır: %70 ve üstü. Altındaysa en zayıf konunun soru bloğunu tekrar et; sonraki derse ancak bundan sonra geç.",
+    "steps": [
+     "Matematik I · DERS SONU DENEME (W1–W3).",
+     "örnek vize MIDTERM_2'yi kapalı kitap çöz (fonksiyon/kaydırma, teğet, epsilon-delta, süreklilik, limit, türev); 45 dk süre tut, 15 dk yanlış analizi.",
+     "Bitti sayılır: %70 ve üstü. Altındaysa en zayıf konunun soru bloğunu tekrar et; sonraki derse ancak bundan sonra geç."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "14:45"
+   },
+   {
+    "date": "2026-10-26",
+    "day": 0,
+    "time": "04",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik I 1/6 · Öğren: Physics and measurement; units, significant figures, vectors intro (üni W2). Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
+    "steps": [
+     "Fizik I 1/6 · Öğren: Physics and measurement; units, significant figures, vectors intro (üni W2).",
+     "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Her yeni tanımı/formülü karta yaz.",
+     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
+    ],
+    "links": [
+     [
+      "Fizik ve Ölçme | Giriş",
+      "https://www.youtube.com/watch?v=g9PUcmKRMnY&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=3",
+      ""
+     ],
+     [
+      "Fiziksel Büyüklükler & Birim Dönüşümleri",
+      "https://www.youtube.com/watch?v=Zsm-souyRb8&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=4",
+      ""
+     ]
+    ],
+    "how": [],
+    "lab_note": null,
+    "clock": "19:15"
+   },
+   {
+    "date": "2026-10-26",
+    "day": 0,
+    "time": "05",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik I 1/6 · Soru çözümü: Physics and measurement; units, significant figures, vectors intro (üni W2). En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce verilenleri ve birimleri yaz, şekil çiz. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
+    "steps": [
+     "Fizik I 1/6 · Soru çözümü: Physics and measurement; units, significant figures, vectors intro (üni W2).",
+     "En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce verilenleri ve birimleri yaz, şekil çiz.",
+     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "20:30"
+   },
+   {
+    "date": "2026-10-26",
+    "day": 0,
+    "time": "06",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik I 2/6 · Öğren 1/2: Motion in one dimension, kinematic equations, free fall (üni W3). Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
+    "steps": [
+     "Fizik I 2/6 · Öğren 1/2: Motion in one dimension, kinematic equations, free fall (üni W3).",
+     "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
+     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
+    ],
+    "links": [
+     [
+      "+PDF Bir Boyutta Hareket | Giriş",
+      "https://www.youtube.com/watch?v=klZvjMmDAkw&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=14",
+      ""
+     ],
+     [
+      "Konum, Yer Değiştirme, Hız",
+      "https://www.youtube.com/watch?v=xu-idcRWfWE&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=15",
+      ""
+     ]
+    ],
+    "how": [],
+    "lab_note": null,
+    "clock": "21:45"
+   },
+   {
+    "date": "2026-10-27",
+    "day": 1,
+    "time": "01",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik I 2/6 · Örnekler 2/2: Motion in one dimension, kinematic equations, free fall (üni W3). Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
+    "steps": [
+     "Fizik I 2/6 · Örnekler 2/2: Motion in one dimension, kinematic equations, free fall (üni W3).",
+     "Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et.",
+     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "09:00"
+   },
+   {
+    "date": "2026-10-27",
+    "day": 1,
+    "time": "02",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik I 2/6 · Soru çözümü: Motion in one dimension, kinematic equations, free fall (üni W3). En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce verilenleri ve birimleri yaz, şekil çiz. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
+    "steps": [
+     "Fizik I 2/6 · Soru çözümü: Motion in one dimension, kinematic equations, free fall (üni W3).",
+     "En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce verilenleri ve birimleri yaz, şekil çiz.",
+     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "10:15"
+   },
+   {
+    "date": "2026-10-27",
+    "day": 1,
+    "time": "03",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik I 3/6 · Öğren 1/2: Vectors: components, addition, scalar multiplication (üni W4). Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
+    "steps": [
+     "Fizik I 3/6 · Öğren 1/2: Vectors: components, addition, scalar multiplication (üni W4).",
+     "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
+     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
+    ],
+    "links": [
+     [
+      "+PDF Vektörler – Vektörel İşlemler",
+      "https://www.youtube.com/watch?v=Rv9kWFGpMsw&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=6",
+      ""
+     ],
+     [
+      "Vektörlerde Bileşenlere Ayırma",
+      "https://www.youtube.com/watch?v=et7SAe71UI0&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=9",
+      ""
+     ]
+    ],
+    "how": [],
+    "lab_note": null,
+    "clock": "12:30"
+   },
+   {
+    "date": "2026-10-27",
+    "day": 1,
+    "time": "04",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik I 3/6 · Örnekler 2/2: Vectors: components, addition, scalar multiplication (üni W4). Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
+    "steps": [
+     "Fizik I 3/6 · Örnekler 2/2: Vectors: components, addition, scalar multiplication (üni W4).",
+     "Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et.",
+     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "16:00"
+   },
+   {
+    "date": "2026-10-27",
+    "day": 1,
+    "time": "05",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik I 3/6 · Soru çözümü: Vectors: components, addition, scalar multiplication (üni W4). En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce verilenleri ve birimleri yaz, şekil çiz. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
+    "steps": [
+     "Fizik I 3/6 · Soru çözümü: Vectors: components, addition, scalar multiplication (üni W4).",
+     "En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce verilenleri ve birimleri yaz, şekil çiz.",
+     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "17:15"
+   },
+   {
+    "date": "2026-10-27",
+    "day": 1,
+    "time": "06",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik I 4/6 · Öğren 1/2: Motion in two dimensions, projectile (üni W5). Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
+    "steps": [
+     "Fizik I 4/6 · Öğren 1/2: Motion in two dimensions, projectile (üni W5).",
+     "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
+     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
+    ],
+    "links": [
+     [
+      "İki Boyutta Sabit İvmeli Hareket",
+      "https://www.youtube.com/watch?v=_iez44u2M2Y&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=33",
+      ""
+     ],
+     [
+      "Eğik Atış ve Çeşitleri (67 dk)",
+      "https://www.youtube.com/watch?v=kS8ujPz-P4Q&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=34",
+      ""
+     ]
+    ],
+    "how": [],
+    "lab_note": null,
+    "clock": "19:15"
+   },
+   {
+    "date": "2026-10-27",
+    "day": 1,
+    "time": "07",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik I 4/6 · Örnekler 2/2: Motion in two dimensions, projectile (üni W5). Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
+    "steps": [
+     "Fizik I 4/6 · Örnekler 2/2: Motion in two dimensions, projectile (üni W5).",
+     "Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et.",
+     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "20:30"
+   },
+   {
+    "date": "2026-10-28",
+    "day": 2,
+    "time": "01",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
     "text": "Fizik I 4/6 · Soru çözümü: Motion in two dimensions, projectile (üni W5). En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce verilenleri ve birimleri yaz, şekil çiz. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
     "steps": [
      "Fizik I 4/6 · Soru çözümü: Motion in two dimensions, projectile (üni W5).",
@@ -802,12 +820,12 @@
     ],
     "links": [],
     "how": [],
-    "lab_note": "Lab haftası (Fizik I Lab 09:00–12:00, PHYL 1001): önce lab raporunu yaz.",
+    "lab_note": null,
     "clock": "09:00"
    },
    {
-    "date": "2026-10-26",
-    "day": 0,
+    "date": "2026-10-28",
+    "day": 2,
     "time": "02",
     "kind": "uni_study",
     "minutes": 60,
@@ -832,11 +850,11 @@
     ],
     "how": [],
     "lab_note": null,
-    "clock": "10:15"
+    "clock": "12:45"
    },
    {
-    "date": "2026-10-26",
-    "day": 0,
+    "date": "2026-10-28",
+    "day": 2,
     "time": "03",
     "kind": "uni_study",
     "minutes": 60,
@@ -850,11 +868,11 @@
     "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "14:45"
+    "clock": "14:00"
    },
    {
-    "date": "2026-10-26",
-    "day": 0,
+    "date": "2026-10-28",
+    "day": 2,
     "time": "04",
     "kind": "uni_study",
     "minutes": 60,
@@ -868,11 +886,11 @@
     "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "19:15"
+    "clock": "15:15"
    },
    {
-    "date": "2026-10-26",
-    "day": 0,
+    "date": "2026-10-28",
+    "day": 2,
     "time": "05",
     "kind": "uni_study",
     "minutes": 60,
@@ -897,11 +915,11 @@
     ],
     "how": [],
     "lab_note": null,
-    "clock": "20:30"
+    "clock": "16:30"
    },
    {
-    "date": "2026-10-26",
-    "day": 0,
+    "date": "2026-10-28",
+    "day": 2,
     "time": "06",
     "kind": "uni_study",
     "minutes": 60,
@@ -915,12 +933,12 @@
     "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "21:45"
+    "clock": "19:15"
    },
    {
-    "date": "2026-10-27",
-    "day": 1,
-    "time": "01",
+    "date": "2026-10-28",
+    "day": 2,
+    "time": "07",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -933,12 +951,12 @@
     "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "09:00"
+    "clock": "20:30"
    },
    {
-    "date": "2026-10-27",
-    "day": 1,
-    "time": "02",
+    "date": "2026-10-29",
+    "day": 3,
+    "time": "01",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -951,12 +969,12 @@
     "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "10:15"
+    "clock": "09:00"
    },
    {
-    "date": "2026-10-27",
-    "day": 1,
-    "time": "03",
+    "date": "2026-10-29",
+    "day": 3,
+    "time": "02",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -980,12 +998,12 @@
     ],
     "how": [],
     "lab_note": null,
-    "clock": "12:30"
+    "clock": "10:15"
    },
    {
-    "date": "2026-10-27",
-    "day": 1,
-    "time": "04",
+    "date": "2026-10-29",
+    "day": 3,
+    "time": "03",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -998,12 +1016,12 @@
     "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "16:00"
+    "clock": "12:30"
    },
    {
-    "date": "2026-10-27",
-    "day": 1,
-    "time": "05",
+    "date": "2026-10-29",
+    "day": 3,
+    "time": "04",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -1016,12 +1034,12 @@
     "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "17:15"
+    "clock": "13:45"
    },
    {
-    "date": "2026-10-27",
-    "day": 1,
-    "time": "06",
+    "date": "2026-10-29",
+    "day": 3,
+    "time": "05",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -1045,284 +1063,6 @@
     ],
     "how": [],
     "lab_note": null,
-    "clock": "19:15"
-   },
-   {
-    "date": "2026-10-27",
-    "day": 1,
-    "time": "07",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik II 2/6 · Örnekler 2/2: Electric field (point/continuous charges), field lines (üni W3). Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
-    "steps": [
-     "Fizik II 2/6 · Örnekler 2/2: Electric field (point/continuous charges), field lines (üni W3).",
-     "Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et.",
-     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "20:30"
-   },
-   {
-    "date": "2026-10-28",
-    "day": 2,
-    "time": "01",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik II 2/6 · Soru çözümü: Electric field (point/continuous charges), field lines (üni W3). En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
-    "steps": [
-     "Fizik II 2/6 · Soru çözümü: Electric field (point/continuous charges), field lines (üni W3).",
-     "En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler.",
-     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "09:00"
-   },
-   {
-    "date": "2026-10-28",
-    "day": 2,
-    "time": "02",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik II 3/6 · Öğren 1/2: Gauss's law (üni W4). Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
-    "steps": [
-     "Fizik II 3/6 · Öğren 1/2: Gauss's law (üni W4).",
-     "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
-     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
-    ],
-    "links": [
-     [
-      "Elektrik Akı & Gauss Yasası",
-      "https://www.youtube.com/watch?v=vQoGOzPN16w&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=13",
-      ""
-     ],
-     [
-      "Gauss Yasası Uygulamaları",
-      "https://www.youtube.com/watch?v=M_y2dH_sDt8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=14",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "12:45"
-   },
-   {
-    "date": "2026-10-28",
-    "day": 2,
-    "time": "03",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik II 3/6 · Örnekler 2/2: Gauss's law (üni W4). Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
-    "steps": [
-     "Fizik II 3/6 · Örnekler 2/2: Gauss's law (üni W4).",
-     "Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et.",
-     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "14:00"
-   },
-   {
-    "date": "2026-10-28",
-    "day": 2,
-    "time": "04",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik II 3/6 · Soru çözümü: Gauss's law (üni W4). En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
-    "steps": [
-     "Fizik II 3/6 · Soru çözümü: Gauss's law (üni W4).",
-     "En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler.",
-     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "15:15"
-   },
-   {
-    "date": "2026-10-28",
-    "day": 2,
-    "time": "05",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik II 4/6 · Öğren 1/2: Electric potential (üni W5). Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
-    "steps": [
-     "Fizik II 4/6 · Öğren 1/2: Electric potential (üni W5).",
-     "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
-     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
-    ],
-    "links": [
-     [
-      "Elektrik Potansiyel Fark/Enerji",
-      "https://www.youtube.com/watch?v=6-9DjW33Ed4&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=15",
-      ""
-     ],
-     [
-      "Noktasal Yükün Potansiyeli",
-      "https://www.youtube.com/watch?v=DWQDY0DIYo8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=16",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "16:30"
-   },
-   {
-    "date": "2026-10-28",
-    "day": 2,
-    "time": "06",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik II 4/6 · Örnekler 2/2: Electric potential (üni W5). Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
-    "steps": [
-     "Fizik II 4/6 · Örnekler 2/2: Electric potential (üni W5).",
-     "Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et.",
-     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "19:15"
-   },
-   {
-    "date": "2026-10-28",
-    "day": 2,
-    "time": "07",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik II 4/6 · Soru çözümü: Electric potential (üni W5). En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
-    "steps": [
-     "Fizik II 4/6 · Soru çözümü: Electric potential (üni W5).",
-     "En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler.",
-     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "20:30"
-   },
-   {
-    "date": "2026-10-29",
-    "day": 3,
-    "time": "01",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik II 5/6 · Öğren 1/2: Capacitance, dielectrics (üni W6). Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
-    "steps": [
-     "Fizik II 5/6 · Öğren 1/2: Capacitance, dielectrics (üni W6).",
-     "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
-     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
-    ],
-    "links": [
-     [
-      "Kondansatör",
-      "https://www.youtube.com/watch?v=PYsoArhn1uU&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=20",
-      ""
-     ],
-     [
-      "Silindirik ve Küresel Kondansatör",
-      "https://www.youtube.com/watch?v=hUj0U8bSjLM&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=21",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "09:00"
-   },
-   {
-    "date": "2026-10-29",
-    "day": 3,
-    "time": "02",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik II 5/6 · Örnekler 2/2: Capacitance, dielectrics (üni W6). Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
-    "steps": [
-     "Fizik II 5/6 · Örnekler 2/2: Capacitance, dielectrics (üni W6).",
-     "Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et.",
-     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "10:15"
-   },
-   {
-    "date": "2026-10-29",
-    "day": 3,
-    "time": "03",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik II 5/6 · Soru çözümü: Capacitance, dielectrics (üni W6). En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
-    "steps": [
-     "Fizik II 5/6 · Soru çözümü: Capacitance, dielectrics (üni W6).",
-     "En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler.",
-     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "12:30"
-   },
-   {
-    "date": "2026-10-29",
-    "day": 3,
-    "time": "04",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik II 6/6 · Öğren 1/2: Current, resistance, power (üni W7). Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
-    "steps": [
-     "Fizik II 6/6 · Öğren 1/2: Current, resistance, power (üni W7).",
-     "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
-     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
-    ],
-    "links": [
-     [
-      "Elektrik Akımı",
-      "https://www.youtube.com/watch?v=b5JlQv1pT6o&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=24",
-      ""
-     ],
-     [
-      "Direnç & Ohm Kanunu",
-      "https://www.youtube.com/watch?v=xJsQa3dWBOk&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=25",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "13:45"
-   },
-   {
-    "date": "2026-10-29",
-    "day": 3,
-    "time": "05",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik II 6/6 · Örnekler 2/2: Current, resistance, power (üni W7). Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
-    "steps": [
-     "Fizik II 6/6 · Örnekler 2/2: Current, resistance, power (üni W7).",
-     "Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et.",
-     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
     "clock": "15:00"
    },
    {
@@ -1332,11 +1072,11 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "Fizik II 6/6 · Soru çözümü: Current, resistance, power (üni W7). En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
+    "text": "Fizik II 2/6 · Örnekler 2/2: Electric field (point/continuous charges), field lines (üni W3). Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
     "steps": [
-     "Fizik II 6/6 · Soru çözümü: Current, resistance, power (üni W7).",
-     "En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler.",
-     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
+     "Fizik II 2/6 · Örnekler 2/2: Electric field (point/continuous charges), field lines (üni W3).",
+     "Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et.",
+     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
     ],
     "links": [],
     "how": [],
@@ -1366,11 +1106,11 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "Fizik II · DERS SONU DENEME (W2–W7). kapalı kitap 6 problem (Coulomb, alan, Gauss, potansiyel, kondansatör, akım); 45 dk süre tut, 15 dk yanlış analizi. Bitti sayılır: %70 ve üstü. Altındaysa en zayıf konunun soru bloğunu tekrar et; sonraki derse ancak bundan sonra geç.",
+    "text": "Fizik II 2/6 · Soru çözümü: Electric field (point/continuous charges), field lines (üni W3). En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
     "steps": [
-     "Fizik II · DERS SONU DENEME (W2–W7).",
-     "kapalı kitap 6 problem (Coulomb, alan, Gauss, potansiyel, kondansatör, akım); 45 dk süre tut, 15 dk yanlış analizi.",
-     "Bitti sayılır: %70 ve üstü. Altındaysa en zayıf konunun soru bloğunu tekrar et; sonraki derse ancak bundan sonra geç."
+     "Fizik II 2/6 · Soru çözümü: Electric field (point/continuous charges), field lines (üni W3).",
+     "En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler.",
+     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
     ],
     "links": [],
     "how": [],
@@ -1381,6 +1121,284 @@
     "date": "2026-10-30",
     "day": 4,
     "time": "02",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik II 3/6 · Öğren 1/2: Gauss's law (üni W4). Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
+    "steps": [
+     "Fizik II 3/6 · Öğren 1/2: Gauss's law (üni W4).",
+     "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
+     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
+    ],
+    "links": [
+     [
+      "Elektrik Akı & Gauss Yasası",
+      "https://www.youtube.com/watch?v=vQoGOzPN16w&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=13",
+      ""
+     ],
+     [
+      "Gauss Yasası Uygulamaları",
+      "https://www.youtube.com/watch?v=M_y2dH_sDt8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=14",
+      ""
+     ]
+    ],
+    "how": [],
+    "lab_note": null,
+    "clock": "16:00"
+   },
+   {
+    "date": "2026-10-30",
+    "day": 4,
+    "time": "03",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik II 3/6 · Örnekler 2/2: Gauss's law (üni W4). Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
+    "steps": [
+     "Fizik II 3/6 · Örnekler 2/2: Gauss's law (üni W4).",
+     "Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et.",
+     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "17:15"
+   },
+   {
+    "date": "2026-10-30",
+    "day": 4,
+    "time": "04",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik II 3/6 · Soru çözümü: Gauss's law (üni W4). En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
+    "steps": [
+     "Fizik II 3/6 · Soru çözümü: Gauss's law (üni W4).",
+     "En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler.",
+     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "19:15"
+   },
+   {
+    "date": "2026-10-30",
+    "day": 4,
+    "time": "05",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik II 4/6 · Öğren 1/2: Electric potential (üni W5). Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
+    "steps": [
+     "Fizik II 4/6 · Öğren 1/2: Electric potential (üni W5).",
+     "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
+     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
+    ],
+    "links": [
+     [
+      "Elektrik Potansiyel Fark/Enerji",
+      "https://www.youtube.com/watch?v=6-9DjW33Ed4&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=15",
+      ""
+     ],
+     [
+      "Noktasal Yükün Potansiyeli",
+      "https://www.youtube.com/watch?v=DWQDY0DIYo8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=16",
+      ""
+     ]
+    ],
+    "how": [],
+    "lab_note": null,
+    "clock": "20:30"
+   },
+   {
+    "date": "2026-10-30",
+    "day": 4,
+    "time": "06",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik II 4/6 · Örnekler 2/2: Electric potential (üni W5). Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
+    "steps": [
+     "Fizik II 4/6 · Örnekler 2/2: Electric potential (üni W5).",
+     "Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et.",
+     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "21:45"
+   },
+   {
+    "date": "2026-10-31",
+    "day": 5,
+    "time": "01",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik II 4/6 · Soru çözümü: Electric potential (üni W5). En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
+    "steps": [
+     "Fizik II 4/6 · Soru çözümü: Electric potential (üni W5).",
+     "En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler.",
+     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "09:30"
+   },
+   {
+    "date": "2026-10-31",
+    "day": 5,
+    "time": "02",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik II 5/6 · Öğren 1/2: Capacitance, dielectrics (üni W6). Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
+    "steps": [
+     "Fizik II 5/6 · Öğren 1/2: Capacitance, dielectrics (üni W6).",
+     "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
+     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
+    ],
+    "links": [
+     [
+      "Kondansatör",
+      "https://www.youtube.com/watch?v=PYsoArhn1uU&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=20",
+      ""
+     ],
+     [
+      "Silindirik ve Küresel Kondansatör",
+      "https://www.youtube.com/watch?v=hUj0U8bSjLM&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=21",
+      ""
+     ]
+    ],
+    "how": [],
+    "lab_note": null,
+    "clock": "10:45"
+   },
+   {
+    "date": "2026-10-31",
+    "day": 5,
+    "time": "03",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik II 5/6 · Örnekler 2/2: Capacitance, dielectrics (üni W6). Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
+    "steps": [
+     "Fizik II 5/6 · Örnekler 2/2: Capacitance, dielectrics (üni W6).",
+     "Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et.",
+     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "12:30"
+   },
+   {
+    "date": "2026-10-31",
+    "day": 5,
+    "time": "04",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik II 5/6 · Soru çözümü: Capacitance, dielectrics (üni W6). En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
+    "steps": [
+     "Fizik II 5/6 · Soru çözümü: Capacitance, dielectrics (üni W6).",
+     "En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler.",
+     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "13:45"
+   },
+   {
+    "date": "2026-10-31",
+    "day": 5,
+    "time": "05",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik II 6/6 · Öğren 1/2: Current, resistance, power (üni W7). Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram. Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun.",
+    "steps": [
+     "Fizik II 6/6 · Öğren 1/2: Current, resistance, power (üni W7).",
+     "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku. Bu blok 1/2: kavram.",
+     "Bitti sayılır: konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun."
+    ],
+    "links": [
+     [
+      "Elektrik Akımı",
+      "https://www.youtube.com/watch?v=b5JlQv1pT6o&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=24",
+      ""
+     ],
+     [
+      "Direnç & Ohm Kanunu",
+      "https://www.youtube.com/watch?v=xJsQa3dWBOk&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=25",
+      ""
+     ]
+    ],
+    "how": [],
+    "lab_note": null,
+    "clock": "15:00"
+   },
+   {
+    "date": "2026-10-31",
+    "day": 5,
+    "time": "06",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik II 6/6 · Örnekler 2/2: Current, resistance, power (üni W7). Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et. Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun.",
+    "steps": [
+     "Fizik II 6/6 · Örnekler 2/2: Current, resistance, power (üni W7).",
+     "Çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et.",
+     "Bitti sayılır: çözümlü örnekleri bakmadan çözebiliyorsun."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "16:15"
+   },
+   {
+    "date": "2026-10-31",
+    "day": 5,
+    "time": "07",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik II 6/6 · Soru çözümü: Current, resistance, power (üni W7). En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler. Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
+    "steps": [
+     "Fizik II 6/6 · Soru çözümü: Current, resistance, power (üni W7).",
+     "En az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler.",
+     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "17:30"
+   },
+   {
+    "date": "2026-10-31",
+    "day": 5,
+    "time": "08",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "Fizik II · DERS SONU DENEME (W2–W7). kapalı kitap 6 problem (Coulomb, alan, Gauss, potansiyel, kondansatör, akım); 45 dk süre tut, 15 dk yanlış analizi. Bitti sayılır: %70 ve üstü. Altındaysa en zayıf konunun soru bloğunu tekrar et; sonraki derse ancak bundan sonra geç.",
+    "steps": [
+     "Fizik II · DERS SONU DENEME (W2–W7).",
+     "kapalı kitap 6 problem (Coulomb, alan, Gauss, potansiyel, kondansatör, akım); 45 dk süre tut, 15 dk yanlış analizi.",
+     "Bitti sayılır: %70 ve üstü. Altındaysa en zayıf konunun soru bloğunu tekrar et; sonraki derse ancak bundan sonra geç."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "19:15"
+   },
+   {
+    "date": "2026-11-01",
+    "day": 6,
+    "time": "01",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -1404,12 +1422,12 @@
     ],
     "how": [],
     "lab_note": null,
-    "clock": "16:00"
+    "clock": "09:30"
    },
    {
-    "date": "2026-10-30",
-    "day": 4,
-    "time": "03",
+    "date": "2026-11-01",
+    "day": 6,
+    "time": "02",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -1433,12 +1451,12 @@
     ],
     "how": [],
     "lab_note": null,
-    "clock": "17:15"
+    "clock": "10:45"
    },
    {
-    "date": "2026-10-30",
-    "day": 4,
-    "time": "04",
+    "date": "2026-11-01",
+    "day": 6,
+    "time": "03",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -1462,12 +1480,12 @@
     ],
     "how": [],
     "lab_note": null,
-    "clock": "19:15"
+    "clock": "12:30"
    },
    {
-    "date": "2026-10-30",
-    "day": 4,
-    "time": "05",
+    "date": "2026-11-01",
+    "day": 6,
+    "time": "04",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -1480,12 +1498,12 @@
     "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "20:30"
+    "clock": "13:45"
    },
    {
-    "date": "2026-10-30",
-    "day": 4,
-    "time": "06",
+    "date": "2026-11-01",
+    "day": 6,
+    "time": "05",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -1507,262 +1525,6 @@
       ""
      ]
     ],
-    "how": [],
-    "lab_note": null,
-    "clock": "21:45"
-   },
-   {
-    "date": "2026-10-31",
-    "day": 5,
-    "time": "01",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "CS 1011 (Etik) 4/6 · Soru çözümü: Binary representation: 2's complement, ASCII, strings (üni W5). Konunun soru tipleri: Sorular sekmesindeki o haftanın soruları + slayttaki örnekleri bakmadan yeniden çöz (doğruluk tablosu, sayı dönüşümü, 2's complement). Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
-    "steps": [
-     "CS 1011 (Etik) 4/6 · Soru çözümü: Binary representation: 2's complement, ASCII, strings (üni W5).",
-     "Konunun soru tipleri: Sorular sekmesindeki o haftanın soruları + slayttaki örnekleri bakmadan yeniden çöz (doğruluk tablosu, sayı dönüşümü, 2's complement).",
-     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "09:30"
-   },
-   {
-    "date": "2026-10-31",
-    "day": 5,
-    "time": "02",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "CS 1011 (Etik) 5/6 · Öğren: Von Neumann architecture: machine instructions, fetch–decode–execute (üni W6). Akkaya videosunu izle, sonra LMS slaytlarını/konu anlatımı PDF'ini oku. Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
-    "steps": [
-     "CS 1011 (Etik) 5/6 · Öğren: Von Neumann architecture: machine instructions, fetch–decode–execute (üni W6).",
-     "Akkaya videosunu izle, sonra LMS slaytlarını/konu anlatımı PDF'ini oku. Her yeni tanımı/formülü karta yaz.",
-     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
-    ],
-    "links": [
-     [
-      "02 Veri İşleme #1 (CPU, makine dili)",
-      "https://www.youtube.com/watch?v=ToWKCcA-Y4Q&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=6",
-      ""
-     ],
-     [
-      "02 Veri İşleme #2 (fetch–decode–execute)",
-      "https://www.youtube.com/watch?v=_PLmTK6Jk_8&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=7",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "10:45"
-   },
-   {
-    "date": "2026-10-31",
-    "day": 5,
-    "time": "03",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "CS 1011 (Etik) 6/6 · Öğren: Registers (MAR/MDR/IR/PC); assemblers, higher-level languages (üni W7). Akkaya videosunu izle, sonra LMS slaytlarını/konu anlatımı PDF'ini oku. Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
-    "steps": [
-     "CS 1011 (Etik) 6/6 · Öğren: Registers (MAR/MDR/IR/PC); assemblers, higher-level languages (üni W7).",
-     "Akkaya videosunu izle, sonra LMS slaytlarını/konu anlatımı PDF'ini oku. Her yeni tanımı/formülü karta yaz.",
-     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
-    ],
-    "links": [
-     [
-      "02 Veri İşleme #1 (CPU, makine dili)",
-      "https://www.youtube.com/watch?v=ToWKCcA-Y4Q&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=6",
-      ""
-     ],
-     [
-      "02 Veri İşleme #2 (fetch–decode–execute)",
-      "https://www.youtube.com/watch?v=_PLmTK6Jk_8&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=7",
-      ""
-     ]
-    ],
-    "how": [],
-    "lab_note": null,
-    "clock": "12:30"
-   },
-   {
-    "date": "2026-10-31",
-    "day": 5,
-    "time": "04",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "CS 1011 (Etik) 6/6 · Soru çözümü: Registers (MAR/MDR/IR/PC); assemblers, higher-level languages (üni W7). Konunun soru tipleri: Sorular sekmesindeki o haftanın soruları + slayttaki örnekleri bakmadan yeniden çöz (doğruluk tablosu, sayı dönüşümü, 2's complement). Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
-    "steps": [
-     "CS 1011 (Etik) 6/6 · Soru çözümü: Registers (MAR/MDR/IR/PC); assemblers, higher-level languages (üni W7).",
-     "Konunun soru tipleri: Sorular sekmesindeki o haftanın soruları + slayttaki örnekleri bakmadan yeniden çöz (doğruluk tablosu, sayı dönüşümü, 2's complement).",
-     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "13:45"
-   },
-   {
-    "date": "2026-10-31",
-    "day": 5,
-    "time": "05",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "CS 1011 (Etik) · DERS SONU DENEME (W2–W7). kapalı kitap: 10 kavram sorusu + 2 kapı/doğruluk tablosu + 3 sayı dönüşümü; 45 dk süre tut, 15 dk yanlış analizi. Bitti sayılır: %70 ve üstü. Altındaysa en zayıf konunun soru bloğunu tekrar et; sonraki derse ancak bundan sonra geç.",
-    "steps": [
-     "CS 1011 (Etik) · DERS SONU DENEME (W2–W7).",
-     "kapalı kitap: 10 kavram sorusu + 2 kapı/doğruluk tablosu + 3 sayı dönüşümü; 45 dk süre tut, 15 dk yanlış analizi.",
-     "Bitti sayılır: %70 ve üstü. Altındaysa en zayıf konunun soru bloğunu tekrar et; sonraki derse ancak bundan sonra geç."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "15:00"
-   },
-   {
-    "date": "2026-10-31",
-    "day": 5,
-    "time": "06",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "CS 1001 1/9 · Öğren: Introduction to computers and programming (üni W1). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
-    "steps": [
-     "CS 1001 1/9 · Öğren: Introduction to computers and programming (üni W1).",
-     "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz.",
-     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "16:15"
-   },
-   {
-    "date": "2026-10-31",
-    "day": 5,
-    "time": "07",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "CS 1001 2/9 · Öğren: Data types, variables, input/output, casting (üni W2). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
-    "steps": [
-     "CS 1001 2/9 · Öğren: Data types, variables, input/output, casting (üni W2).",
-     "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz.",
-     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "17:30"
-   },
-   {
-    "date": "2026-10-31",
-    "day": 5,
-    "time": "08",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "CS 1001 2/9 · Kod yaz: Data types, variables, input/output, casting (üni W2). Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz. Bitti sayılır: programlar bakmadan çalışıyor.",
-    "steps": [
-     "CS 1001 2/9 · Kod yaz: Data types, variables, input/output, casting (üni W2).",
-     "Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz.",
-     "Bitti sayılır: programlar bakmadan çalışıyor."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "19:15"
-   },
-   {
-    "date": "2026-11-01",
-    "day": 6,
-    "time": "01",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "CS 1001 3/9 · Öğren: Operators & conditionals (decision making) (üni W3). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
-    "steps": [
-     "CS 1001 3/9 · Öğren: Operators & conditionals (decision making) (üni W3).",
-     "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz.",
-     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "09:30"
-   },
-   {
-    "date": "2026-11-01",
-    "day": 6,
-    "time": "02",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "CS 1001 3/9 · Kod yaz: Operators & conditionals (decision making) (üni W3). Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz. Bitti sayılır: programlar bakmadan çalışıyor.",
-    "steps": [
-     "CS 1001 3/9 · Kod yaz: Operators & conditionals (decision making) (üni W3).",
-     "Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz.",
-     "Bitti sayılır: programlar bakmadan çalışıyor."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "10:45"
-   },
-   {
-    "date": "2026-11-01",
-    "day": 6,
-    "time": "03",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "CS 1001 4/9 · Öğren: Chapter 4: Loops (while, for, range) (üni W4). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
-    "steps": [
-     "CS 1001 4/9 · Öğren: Chapter 4: Loops (while, for, range) (üni W4).",
-     "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz.",
-     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "12:30"
-   },
-   {
-    "date": "2026-11-01",
-    "day": 6,
-    "time": "04",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "CS 1001 4/9 · Kod yaz: Chapter 4: Loops (while, for, range) (üni W4). Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz. Bitti sayılır: programlar bakmadan çalışıyor.",
-    "steps": [
-     "CS 1001 4/9 · Kod yaz: Chapter 4: Loops (while, for, range) (üni W4).",
-     "Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz.",
-     "Bitti sayılır: programlar bakmadan çalışıyor."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "13:45"
-   },
-   {
-    "date": "2026-11-01",
-    "day": 6,
-    "time": "05",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "CS 1001 5/9 · Öğren: Loops (devam) + functions'a giriş (tahmini) (üni W5). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
-    "steps": [
-     "CS 1001 5/9 · Öğren: Loops (devam) + functions'a giriş (tahmini) (üni W5).",
-     "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz.",
-     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
-    ],
-    "links": [],
     "how": [],
     "lab_note": null,
     "clock": "15:00"
@@ -1808,11 +1570,11 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "CS 1001 5/9 · Kod yaz: Loops (devam) + functions'a giriş (tahmini) (üni W5). Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz. Bitti sayılır: programlar bakmadan çalışıyor.",
+    "text": "CS 1011 (Etik) 4/6 · Soru çözümü: Binary representation: 2's complement, ASCII, strings (üni W5). Konunun soru tipleri: Sorular sekmesindeki o haftanın soruları + slayttaki örnekleri bakmadan yeniden çöz (doğruluk tablosu, sayı dönüşümü, 2's complement). Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
     "steps": [
-     "CS 1001 5/9 · Kod yaz: Loops (devam) + functions'a giriş (tahmini) (üni W5).",
-     "Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz.",
-     "Bitti sayılır: programlar bakmadan çalışıyor."
+     "CS 1011 (Etik) 4/6 · Soru çözümü: Binary representation: 2's complement, ASCII, strings (üni W5).",
+     "Konunun soru tipleri: Sorular sekmesindeki o haftanın soruları + slayttaki örnekleri bakmadan yeniden çöz (doğruluk tablosu, sayı dönüşümü, 2's complement).",
+     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
     ],
     "links": [],
     "how": [],
@@ -1826,13 +1588,24 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "CS 1001 6/9 · Öğren: Functions (tahmini) (üni W6). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
+    "text": "CS 1011 (Etik) 5/6 · Öğren: Von Neumann architecture: machine instructions, fetch–decode–execute (üni W6). Akkaya videosunu izle, sonra LMS slaytlarını/konu anlatımı PDF'ini oku. Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
     "steps": [
-     "CS 1001 6/9 · Öğren: Functions (tahmini) (üni W6).",
-     "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz.",
+     "CS 1011 (Etik) 5/6 · Öğren: Von Neumann architecture: machine instructions, fetch–decode–execute (üni W6).",
+     "Akkaya videosunu izle, sonra LMS slaytlarını/konu anlatımı PDF'ini oku. Her yeni tanımı/formülü karta yaz.",
      "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
     ],
-    "links": [],
+    "links": [
+     [
+      "02 Veri İşleme #1 (CPU, makine dili)",
+      "https://www.youtube.com/watch?v=ToWKCcA-Y4Q&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=6",
+      ""
+     ],
+     [
+      "02 Veri İşleme #2 (fetch–decode–execute)",
+      "https://www.youtube.com/watch?v=_PLmTK6Jk_8&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=7",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "19:15"
@@ -1844,13 +1617,24 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "CS 1001 6/9 · Kod yaz: Functions (tahmini) (üni W6). Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz. Bitti sayılır: programlar bakmadan çalışıyor.",
+    "text": "CS 1011 (Etik) 6/6 · Öğren: Registers (MAR/MDR/IR/PC); assemblers, higher-level languages (üni W7). Akkaya videosunu izle, sonra LMS slaytlarını/konu anlatımı PDF'ini oku. Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
     "steps": [
-     "CS 1001 6/9 · Kod yaz: Functions (tahmini) (üni W6).",
-     "Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz.",
-     "Bitti sayılır: programlar bakmadan çalışıyor."
+     "CS 1011 (Etik) 6/6 · Öğren: Registers (MAR/MDR/IR/PC); assemblers, higher-level languages (üni W7).",
+     "Akkaya videosunu izle, sonra LMS slaytlarını/konu anlatımı PDF'ini oku. Her yeni tanımı/formülü karta yaz.",
+     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
     ],
-    "links": [],
+    "links": [
+     [
+      "02 Veri İşleme #1 (CPU, makine dili)",
+      "https://www.youtube.com/watch?v=ToWKCcA-Y4Q&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=6",
+      ""
+     ],
+     [
+      "02 Veri İşleme #2 (fetch–decode–execute)",
+      "https://www.youtube.com/watch?v=_PLmTK6Jk_8&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=7",
+      ""
+     ]
+    ],
     "how": [],
     "lab_note": null,
     "clock": "20:30"
@@ -1867,7 +1651,7 @@
   "month": 0,
   "semester": "fall",
   "badge": "KAMP — vize haftası (bootcamp durdu, yalnızca üniversite)",
-  "plain": "Vize kampı (Kaan, 21 Ekim 2026: sıfırdan, ders ders). Sıra: Matematik I → Fizik I → Fizik II → CS 1011 (Etik) → CS 1001 → İngilizce. Bir dersin bütün vize konuları ve kapalı kitap denemesi bitmeden sonraki derse geçilmez; bitmeyen görev ertesi günün başına gelir. Her görev 60 dk, 15 dk mola. Hocanın mail/LMS'te duyurduğu vize konuları görevin içinde görünür (studyhub); kapsam farklıysa duyuru geçerlidir. Dersler ve lablar devam ediyor: derse gir, derste anlatılanı not al. OBS vize programı gelince ders sırası sınav tarihine göre yeniden kurulur (sınavı önce olan önce).",
+  "plain": "Vize kampı (Kaan, 21 Ekim 2026: sıfırdan, ders ders; 23 Ekim Cuma 21:47 yeniden başladı, Matematik I Ders 1 ve Ders 2 8.2'ye kadar bitti). Sıra: Matematik I → Fizik I → Fizik II → CS 1011 (Etik) → CS 1001 → İngilizce. Bir dersin bütün vize konuları ve kapalı kitap denemesi bitmeden sonraki derse geçilmez; bitmeyen görev ertesi günün başına gelir. Her görev 60 dk, 15 dk mola. Hocanın mail/LMS'te duyurduğu vize konuları görevin içinde görünür (studyhub); kapsam farklıysa duyuru geçerlidir. Dersler ve lablar devam ediyor: derse gir, derste anlatılanı not al. OBS vize programı gelince ders sırası sınav tarihine göre yeniden kurulur (sınavı önce olan önce).",
   "goal": "Vize haftası: kalan dersin konuları bitince sınav öncesi tekrar turları: hata defteri + kartlar + zayıf konulardan soru; sınavdan önceki akşam o dersin kartları.",
   "why": "3.70 hedefi: sınavdan 2 hafta önce bootcamp durur; içerik haftaları ertelenir, kaybolmaz.",
   "topics": [],
@@ -1907,7 +1691,7 @@
   },
   "assignment": "Yok (kamp)",
   "project": "Yok (kamp)",
-  "uni": "Vize kampı (Kaan, 21 Ekim 2026: sıfırdan, ders ders). Sıra: Matematik I → Fizik I → Fizik II → CS 1011 (Etik) → CS 1001 → İngilizce. Bir dersin bütün vize konuları ve kapalı kitap denemesi bitmeden sonraki derse geçilmez; bitmeyen görev ertesi günün başına gelir. Her görev 60 dk, 15 dk mola. Hocanın mail/LMS'te duyurduğu vize konuları görevin içinde görünür (studyhub); kapsam farklıysa duyuru geçerlidir. Dersler ve lablar devam ediyor: derse gir, derste anlatılanı not al. OBS vize programı gelince ders sırası sınav tarihine göre yeniden kurulur (sınavı önce olan önce).",
+  "uni": "Vize kampı (Kaan, 21 Ekim 2026: sıfırdan, ders ders; 23 Ekim Cuma 21:47 yeniden başladı, Matematik I Ders 1 ve Ders 2 8.2'ye kadar bitti). Sıra: Matematik I → Fizik I → Fizik II → CS 1011 (Etik) → CS 1001 → İngilizce. Bir dersin bütün vize konuları ve kapalı kitap denemesi bitmeden sonraki derse geçilmez; bitmeyen görev ertesi günün başına gelir. Her görev 60 dk, 15 dk mola. Hocanın mail/LMS'te duyurduğu vize konuları görevin içinde görünür (studyhub); kapsam farklıysa duyuru geçerlidir. Dersler ve lablar devam ediyor: derse gir, derste anlatılanı not al. OBS vize programı gelince ders sırası sınav tarihine göre yeniden kurulur (sınavı önce olan önce).",
   "gate": [
    "Günün kamp görevleri bitti (bitmeyen ertesi günün başına gelir)",
    "Biten dersin kapalı kitap denemesi %70+",
@@ -1924,11 +1708,11 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "CS 1001 7/9 · Öğren: Functions deep dive (tahmini) (üni W7). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
+    "text": "CS 1011 (Etik) 6/6 · Soru çözümü: Registers (MAR/MDR/IR/PC); assemblers, higher-level languages (üni W7). Konunun soru tipleri: Sorular sekmesindeki o haftanın soruları + slayttaki örnekleri bakmadan yeniden çöz (doğruluk tablosu, sayı dönüşümü, 2's complement). Bitti sayılır: sorular bitti, yanlışlar hata defterinde.",
     "steps": [
-     "CS 1001 7/9 · Öğren: Functions deep dive (tahmini) (üni W7).",
-     "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz.",
-     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
+     "CS 1011 (Etik) 6/6 · Soru çözümü: Registers (MAR/MDR/IR/PC); assemblers, higher-level languages (üni W7).",
+     "Konunun soru tipleri: Sorular sekmesindeki o haftanın soruları + slayttaki örnekleri bakmadan yeniden çöz (doğruluk tablosu, sayı dönüşümü, 2's complement).",
+     "Bitti sayılır: sorular bitti, yanlışlar hata defterinde."
     ],
     "links": [],
     "how": [],
@@ -1942,11 +1726,11 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "CS 1001 7/9 · Kod yaz: Functions deep dive (tahmini) (üni W7). Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz. Bitti sayılır: programlar bakmadan çalışıyor.",
+    "text": "CS 1011 (Etik) · DERS SONU DENEME (W2–W7). kapalı kitap: 10 kavram sorusu + 2 kapı/doğruluk tablosu + 3 sayı dönüşümü; 45 dk süre tut, 15 dk yanlış analizi. Bitti sayılır: %70 ve üstü. Altındaysa en zayıf konunun soru bloğunu tekrar et; sonraki derse ancak bundan sonra geç.",
     "steps": [
-     "CS 1001 7/9 · Kod yaz: Functions deep dive (tahmini) (üni W7).",
-     "Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz.",
-     "Bitti sayılır: programlar bakmadan çalışıyor."
+     "CS 1011 (Etik) · DERS SONU DENEME (W2–W7).",
+     "kapalı kitap: 10 kavram sorusu + 2 kapı/doğruluk tablosu + 3 sayı dönüşümü; 45 dk süre tut, 15 dk yanlış analizi.",
+     "Bitti sayılır: %70 ve üstü. Altındaysa en zayıf konunun soru bloğunu tekrar et; sonraki derse ancak bundan sonra geç."
     ],
     "links": [],
     "how": [],
@@ -1960,9 +1744,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "CS 1001 8/9 · Öğren: Strings (vize kapsamı: mail/LMS duyurusuna bak) (üni W8). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
+    "text": "CS 1001 1/9 · Öğren: Introduction to computers and programming (üni W1). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
     "steps": [
-     "CS 1001 8/9 · Öğren: Strings (vize kapsamı: mail/LMS duyurusuna bak) (üni W8).",
+     "CS 1001 1/9 · Öğren: Introduction to computers and programming (üni W1).",
      "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz.",
      "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
     ],
@@ -1978,11 +1762,11 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "CS 1001 8/9 · Kod yaz: Strings (vize kapsamı: mail/LMS duyurusuna bak) (üni W8). Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz. Bitti sayılır: programlar bakmadan çalışıyor.",
+    "text": "CS 1001 2/9 · Öğren: Data types, variables, input/output, casting (üni W2). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
     "steps": [
-     "CS 1001 8/9 · Kod yaz: Strings (vize kapsamı: mail/LMS duyurusuna bak) (üni W8).",
-     "Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz.",
-     "Bitti sayılır: programlar bakmadan çalışıyor."
+     "CS 1001 2/9 · Öğren: Data types, variables, input/output, casting (üni W2).",
+     "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz.",
+     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
     ],
     "links": [],
     "how": [],
@@ -1996,11 +1780,11 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "CS 1001 9/9 · Öğren: Lists (syllabus: vize Lists'e kadar) (üni W9). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
+    "text": "CS 1001 2/9 · Kod yaz: Data types, variables, input/output, casting (üni W2). Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz. Bitti sayılır: programlar bakmadan çalışıyor.",
     "steps": [
-     "CS 1001 9/9 · Öğren: Lists (syllabus: vize Lists'e kadar) (üni W9).",
-     "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz.",
-     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
+     "CS 1001 2/9 · Kod yaz: Data types, variables, input/output, casting (üni W2).",
+     "Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz.",
+     "Bitti sayılır: programlar bakmadan çalışıyor."
     ],
     "links": [],
     "how": [],
@@ -2014,11 +1798,11 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "CS 1001 9/9 · Kod yaz: Lists (syllabus: vize Lists'e kadar) (üni W9). Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz. Bitti sayılır: programlar bakmadan çalışıyor.",
+    "text": "CS 1001 3/9 · Öğren: Operators & conditionals (decision making) (üni W3). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
     "steps": [
-     "CS 1001 9/9 · Kod yaz: Lists (syllabus: vize Lists'e kadar) (üni W9).",
-     "Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz.",
-     "Bitti sayılır: programlar bakmadan çalışıyor."
+     "CS 1001 3/9 · Öğren: Operators & conditionals (decision making) (üni W3).",
+     "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz.",
+     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
     ],
     "links": [],
     "how": [],
@@ -2032,11 +1816,11 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "CS 1001 · DERS SONU DENEME (W1–W9). bakmadan 4 program yaz (koşul, döngü, fonksiyon, string/list) + 3 kod izleme (çıktıyı tahmin et); 45 dk süre tut, 15 dk yanlış analizi. Bitti sayılır: %70 ve üstü. Altındaysa en zayıf konunun soru bloğunu tekrar et; sonraki derse ancak bundan sonra geç.",
+    "text": "CS 1001 3/9 · Kod yaz: Operators & conditionals (decision making) (üni W3). Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz. Bitti sayılır: programlar bakmadan çalışıyor.",
     "steps": [
-     "CS 1001 · DERS SONU DENEME (W1–W9).",
-     "bakmadan 4 program yaz (koşul, döngü, fonksiyon, string/list) + 3 kod izleme (çıktıyı tahmin et); 45 dk süre tut, 15 dk yanlış analizi.",
-     "Bitti sayılır: %70 ve üstü. Altındaysa en zayıf konunun soru bloğunu tekrar et; sonraki derse ancak bundan sonra geç."
+     "CS 1001 3/9 · Kod yaz: Operators & conditionals (decision making) (üni W3).",
+     "Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz.",
+     "Bitti sayılır: programlar bakmadan çalışıyor."
     ],
     "links": [],
     "how": [],
@@ -2047,6 +1831,240 @@
     "date": "2026-11-03",
     "day": 1,
     "time": "01",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "CS 1001 4/9 · Öğren: Chapter 4: Loops (while, for, range) (üni W4). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
+    "steps": [
+     "CS 1001 4/9 · Öğren: Chapter 4: Loops (while, for, range) (üni W4).",
+     "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz.",
+     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "09:00"
+   },
+   {
+    "date": "2026-11-03",
+    "day": 1,
+    "time": "02",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "CS 1001 4/9 · Kod yaz: Chapter 4: Loops (while, for, range) (üni W4). Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz. Bitti sayılır: programlar bakmadan çalışıyor.",
+    "steps": [
+     "CS 1001 4/9 · Kod yaz: Chapter 4: Loops (while, for, range) (üni W4).",
+     "Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz.",
+     "Bitti sayılır: programlar bakmadan çalışıyor."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "10:15"
+   },
+   {
+    "date": "2026-11-03",
+    "day": 1,
+    "time": "03",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "CS 1001 5/9 · Öğren: Loops (devam) + functions'a giriş (tahmini) (üni W5). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
+    "steps": [
+     "CS 1001 5/9 · Öğren: Loops (devam) + functions'a giriş (tahmini) (üni W5).",
+     "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz.",
+     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "12:30"
+   },
+   {
+    "date": "2026-11-03",
+    "day": 1,
+    "time": "04",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "CS 1001 5/9 · Kod yaz: Loops (devam) + functions'a giriş (tahmini) (üni W5). Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz. Bitti sayılır: programlar bakmadan çalışıyor.",
+    "steps": [
+     "CS 1001 5/9 · Kod yaz: Loops (devam) + functions'a giriş (tahmini) (üni W5).",
+     "Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz.",
+     "Bitti sayılır: programlar bakmadan çalışıyor."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "13:45"
+   },
+   {
+    "date": "2026-11-03",
+    "day": 1,
+    "time": "05",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "CS 1001 6/9 · Öğren: Functions (tahmini) (üni W6). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
+    "steps": [
+     "CS 1001 6/9 · Öğren: Functions (tahmini) (üni W6).",
+     "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz.",
+     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "15:00"
+   },
+   {
+    "date": "2026-11-03",
+    "day": 1,
+    "time": "06",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "CS 1001 6/9 · Kod yaz: Functions (tahmini) (üni W6). Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz. Bitti sayılır: programlar bakmadan çalışıyor.",
+    "steps": [
+     "CS 1001 6/9 · Kod yaz: Functions (tahmini) (üni W6).",
+     "Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz.",
+     "Bitti sayılır: programlar bakmadan çalışıyor."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "16:15"
+   },
+   {
+    "date": "2026-11-03",
+    "day": 1,
+    "time": "07",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "CS 1001 7/9 · Öğren: Functions deep dive (tahmini) (üni W7). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
+    "steps": [
+     "CS 1001 7/9 · Öğren: Functions deep dive (tahmini) (üni W7).",
+     "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz.",
+     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "17:30"
+   },
+   {
+    "date": "2026-11-04",
+    "day": 2,
+    "time": "01",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "CS 1001 7/9 · Kod yaz: Functions deep dive (tahmini) (üni W7). Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz. Bitti sayılır: programlar bakmadan çalışıyor.",
+    "steps": [
+     "CS 1001 7/9 · Kod yaz: Functions deep dive (tahmini) (üni W7).",
+     "Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz.",
+     "Bitti sayılır: programlar bakmadan çalışıyor."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "09:00"
+   },
+   {
+    "date": "2026-11-04",
+    "day": 2,
+    "time": "02",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "CS 1001 8/9 · Öğren: Strings (vize kapsamı: mail/LMS duyurusuna bak) (üni W8). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
+    "steps": [
+     "CS 1001 8/9 · Öğren: Strings (vize kapsamı: mail/LMS duyurusuna bak) (üni W8).",
+     "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz.",
+     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "10:15"
+   },
+   {
+    "date": "2026-11-04",
+    "day": 2,
+    "time": "03",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "CS 1001 8/9 · Kod yaz: Strings (vize kapsamı: mail/LMS duyurusuna bak) (üni W8). Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz. Bitti sayılır: programlar bakmadan çalışıyor.",
+    "steps": [
+     "CS 1001 8/9 · Kod yaz: Strings (vize kapsamı: mail/LMS duyurusuna bak) (üni W8).",
+     "Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz.",
+     "Bitti sayılır: programlar bakmadan çalışıyor."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "12:30"
+   },
+   {
+    "date": "2026-11-04",
+    "day": 2,
+    "time": "04",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "CS 1001 9/9 · Öğren: Lists (syllabus: vize Lists'e kadar) (üni W9). Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz. Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun.",
+    "steps": [
+     "CS 1001 9/9 · Öğren: Lists (syllabus: vize Lists'e kadar) (üni W9).",
+     "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok). Her yeni tanımı/formülü karta yaz.",
+     "Bitti sayılır: konuyu 5 maddede bakmadan anlatabiliyorsun."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "13:45"
+   },
+   {
+    "date": "2026-11-04",
+    "day": 2,
+    "time": "05",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "CS 1001 9/9 · Kod yaz: Lists (syllabus: vize Lists'e kadar) (üni W9). Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz. Bitti sayılır: programlar bakmadan çalışıyor.",
+    "steps": [
+     "CS 1001 9/9 · Kod yaz: Lists (syllabus: vize Lists'e kadar) (üni W9).",
+     "Bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz.",
+     "Bitti sayılır: programlar bakmadan çalışıyor."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "15:00"
+   },
+   {
+    "date": "2026-11-04",
+    "day": 2,
+    "time": "06",
+    "kind": "uni_study",
+    "minutes": 60,
+    "role": "camp",
+    "text": "CS 1001 · DERS SONU DENEME (W1–W9). bakmadan 4 program yaz (koşul, döngü, fonksiyon, string/list) + 3 kod izleme (çıktıyı tahmin et); 45 dk süre tut, 15 dk yanlış analizi. Bitti sayılır: %70 ve üstü. Altındaysa en zayıf konunun soru bloğunu tekrar et; sonraki derse ancak bundan sonra geç.",
+    "steps": [
+     "CS 1001 · DERS SONU DENEME (W1–W9).",
+     "bakmadan 4 program yaz (koşul, döngü, fonksiyon, string/list) + 3 kod izleme (çıktıyı tahmin et); 45 dk süre tut, 15 dk yanlış analizi.",
+     "Bitti sayılır: %70 ve üstü. Altındaysa en zayıf konunun soru bloğunu tekrar et; sonraki derse ancak bundan sonra geç."
+    ],
+    "links": [],
+    "how": [],
+    "lab_note": null,
+    "clock": "16:15"
+   },
+   {
+    "date": "2026-11-04",
+    "day": 2,
+    "time": "07",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -2070,12 +2088,12 @@
     ],
     "how": [],
     "lab_note": null,
-    "clock": "09:00"
+    "clock": "17:30"
    },
    {
-    "date": "2026-11-03",
-    "day": 1,
-    "time": "02",
+    "date": "2026-11-05",
+    "day": 3,
+    "time": "01",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -2099,12 +2117,12 @@
     ],
     "how": [],
     "lab_note": null,
-    "clock": "10:15"
+    "clock": "09:00"
    },
    {
-    "date": "2026-11-03",
-    "day": 1,
-    "time": "03",
+    "date": "2026-11-05",
+    "day": 3,
+    "time": "02",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -2128,12 +2146,12 @@
     ],
     "how": [],
     "lab_note": null,
-    "clock": "12:30"
+    "clock": "10:15"
    },
    {
-    "date": "2026-11-03",
-    "day": 1,
-    "time": "04",
+    "date": "2026-11-05",
+    "day": 3,
+    "time": "03",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -2157,12 +2175,12 @@
     ],
     "how": [],
     "lab_note": null,
-    "clock": "13:45"
+    "clock": "12:30"
    },
    {
-    "date": "2026-11-03",
-    "day": 1,
-    "time": "05",
+    "date": "2026-11-05",
+    "day": 3,
+    "time": "04",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -2186,12 +2204,12 @@
     ],
     "how": [],
     "lab_note": null,
-    "clock": "15:00"
+    "clock": "13:45"
    },
    {
-    "date": "2026-11-03",
-    "day": 1,
-    "time": "06",
+    "date": "2026-11-05",
+    "day": 3,
+    "time": "05",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -2204,12 +2222,12 @@
     "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "16:15"
+    "clock": "15:00"
    },
    {
-    "date": "2026-11-03",
-    "day": 1,
-    "time": "07",
+    "date": "2026-11-05",
+    "day": 3,
+    "time": "06",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
@@ -2222,11 +2240,11 @@
     "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "17:30"
+    "clock": "16:15"
    },
    {
-    "date": "2026-11-04",
-    "day": 2,
+    "date": "2026-11-06",
+    "day": 4,
     "time": "01",
     "kind": "uni_study",
     "minutes": 60,
@@ -2243,8 +2261,8 @@
     "clock": "09:00"
    },
    {
-    "date": "2026-11-04",
-    "day": 2,
+    "date": "2026-11-06",
+    "day": 4,
     "time": "02",
     "kind": "uni_study",
     "minutes": 60,
@@ -2261,8 +2279,8 @@
     "clock": "10:15"
    },
    {
-    "date": "2026-11-04",
-    "day": 2,
+    "date": "2026-11-06",
+    "day": 4,
     "time": "03",
     "kind": "uni_study",
     "minutes": 60,
@@ -2279,8 +2297,8 @@
     "clock": "12:30"
    },
    {
-    "date": "2026-11-04",
-    "day": 2,
+    "date": "2026-11-06",
+    "day": 4,
     "time": "04",
     "kind": "uni_study",
     "minutes": 60,
@@ -2297,8 +2315,8 @@
     "clock": "13:45"
    },
    {
-    "date": "2026-11-04",
-    "day": 2,
+    "date": "2026-11-06",
+    "day": 4,
     "time": "05",
     "kind": "uni_study",
     "minutes": 60,
@@ -2315,8 +2333,8 @@
     "clock": "15:00"
    },
    {
-    "date": "2026-11-04",
-    "day": 2,
+    "date": "2026-11-06",
+    "day": 4,
     "time": "06",
     "kind": "uni_study",
     "minutes": 60,
@@ -2333,8 +2351,8 @@
     "clock": "16:15"
    },
    {
-    "date": "2026-11-04",
-    "day": 2,
+    "date": "2026-11-06",
+    "day": 4,
     "time": "07",
     "kind": "uni_study",
     "minutes": 60,
@@ -2351,8 +2369,8 @@
     "clock": "17:30"
    },
    {
-    "date": "2026-11-05",
-    "day": 3,
+    "date": "2026-11-07",
+    "day": 5,
     "time": "01",
     "kind": "uni_study",
     "minutes": 60,
@@ -2366,11 +2384,11 @@
     "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "09:00"
+    "clock": "09:30"
    },
    {
-    "date": "2026-11-05",
-    "day": 3,
+    "date": "2026-11-07",
+    "day": 5,
     "time": "02",
     "kind": "uni_study",
     "minutes": 60,
@@ -2384,11 +2402,11 @@
     "links": [],
     "how": [],
     "lab_note": null,
-    "clock": "10:15"
+    "clock": "10:45"
    },
    {
-    "date": "2026-11-05",
-    "day": 3,
+    "date": "2026-11-07",
+    "day": 5,
     "time": "03",
     "kind": "uni_study",
     "minutes": 60,
@@ -2405,8 +2423,8 @@
     "clock": "12:30"
    },
    {
-    "date": "2026-11-05",
-    "day": 3,
+    "date": "2026-11-07",
+    "day": 5,
     "time": "04",
     "kind": "uni_study",
     "minutes": 60,
@@ -2423,8 +2441,8 @@
     "clock": "13:45"
    },
    {
-    "date": "2026-11-05",
-    "day": 3,
+    "date": "2026-11-07",
+    "day": 5,
     "time": "05",
     "kind": "uni_study",
     "minutes": 60,
@@ -2441,8 +2459,8 @@
     "clock": "15:00"
    },
    {
-    "date": "2026-11-05",
-    "day": 3,
+    "date": "2026-11-07",
+    "day": 5,
     "time": "06",
     "kind": "uni_study",
     "minutes": 60,
@@ -2459,249 +2477,15 @@
     "clock": "16:15"
    },
    {
-    "date": "2026-11-06",
-    "day": 4,
-    "time": "01",
+    "date": "2026-11-07",
+    "day": 5,
+    "time": "07",
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
     "text": "Fizik I · sınav öncesi tekrar 3. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
     "steps": [
      "Fizik I · sınav öncesi tekrar 3.",
-     "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
-     "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "09:00"
-   },
-   {
-    "date": "2026-11-06",
-    "day": 4,
-    "time": "02",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik II · sınav öncesi tekrar 3. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
-    "steps": [
-     "Fizik II · sınav öncesi tekrar 3.",
-     "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
-     "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "10:15"
-   },
-   {
-    "date": "2026-11-06",
-    "day": 4,
-    "time": "03",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "CS 1011 (Etik) · sınav öncesi tekrar 3. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
-    "steps": [
-     "CS 1011 (Etik) · sınav öncesi tekrar 3.",
-     "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
-     "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "12:30"
-   },
-   {
-    "date": "2026-11-06",
-    "day": 4,
-    "time": "04",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "CS 1001 · sınav öncesi tekrar 3. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
-    "steps": [
-     "CS 1001 · sınav öncesi tekrar 3.",
-     "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
-     "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "13:45"
-   },
-   {
-    "date": "2026-11-06",
-    "day": 4,
-    "time": "05",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "İngilizce · sınav öncesi tekrar 3. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
-    "steps": [
-     "İngilizce · sınav öncesi tekrar 3.",
-     "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
-     "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "15:00"
-   },
-   {
-    "date": "2026-11-06",
-    "day": 4,
-    "time": "06",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Matematik I · sınav öncesi tekrar 4. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
-    "steps": [
-     "Matematik I · sınav öncesi tekrar 4.",
-     "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
-     "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "16:15"
-   },
-   {
-    "date": "2026-11-06",
-    "day": 4,
-    "time": "07",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik I · sınav öncesi tekrar 4. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
-    "steps": [
-     "Fizik I · sınav öncesi tekrar 4.",
-     "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
-     "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "17:30"
-   },
-   {
-    "date": "2026-11-07",
-    "day": 5,
-    "time": "01",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik II · sınav öncesi tekrar 4. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
-    "steps": [
-     "Fizik II · sınav öncesi tekrar 4.",
-     "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
-     "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "09:30"
-   },
-   {
-    "date": "2026-11-07",
-    "day": 5,
-    "time": "02",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "CS 1011 (Etik) · sınav öncesi tekrar 4. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
-    "steps": [
-     "CS 1011 (Etik) · sınav öncesi tekrar 4.",
-     "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
-     "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "10:45"
-   },
-   {
-    "date": "2026-11-07",
-    "day": 5,
-    "time": "03",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "CS 1001 · sınav öncesi tekrar 4. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
-    "steps": [
-     "CS 1001 · sınav öncesi tekrar 4.",
-     "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
-     "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "12:30"
-   },
-   {
-    "date": "2026-11-07",
-    "day": 5,
-    "time": "04",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "İngilizce · sınav öncesi tekrar 4. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
-    "steps": [
-     "İngilizce · sınav öncesi tekrar 4.",
-     "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
-     "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "13:45"
-   },
-   {
-    "date": "2026-11-07",
-    "day": 5,
-    "time": "05",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Matematik I · sınav öncesi tekrar 5. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
-    "steps": [
-     "Matematik I · sınav öncesi tekrar 5.",
-     "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
-     "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "15:00"
-   },
-   {
-    "date": "2026-11-07",
-    "day": 5,
-    "time": "06",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik I · sınav öncesi tekrar 5. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
-    "steps": [
-     "Fizik I · sınav öncesi tekrar 5.",
-     "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
-     "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
-    ],
-    "links": [],
-    "how": [],
-    "lab_note": null,
-    "clock": "16:15"
-   },
-   {
-    "date": "2026-11-07",
-    "day": 5,
-    "time": "07",
-    "kind": "uni_study",
-    "minutes": 60,
-    "role": "camp",
-    "text": "Fizik II · sınav öncesi tekrar 5. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
-    "steps": [
-     "Fizik II · sınav öncesi tekrar 5.",
      "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
      "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
     ],
@@ -2717,9 +2501,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "CS 1011 (Etik) · sınav öncesi tekrar 5. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
+    "text": "Fizik II · sınav öncesi tekrar 3. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
     "steps": [
-     "CS 1011 (Etik) · sınav öncesi tekrar 5.",
+     "Fizik II · sınav öncesi tekrar 3.",
      "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
      "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
     ],
@@ -2735,9 +2519,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "CS 1001 · sınav öncesi tekrar 5. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
+    "text": "CS 1011 (Etik) · sınav öncesi tekrar 3. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
     "steps": [
-     "CS 1001 · sınav öncesi tekrar 5.",
+     "CS 1011 (Etik) · sınav öncesi tekrar 3.",
      "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
      "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
     ],
@@ -2753,9 +2537,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "İngilizce · sınav öncesi tekrar 5. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
+    "text": "CS 1001 · sınav öncesi tekrar 3. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
     "steps": [
-     "İngilizce · sınav öncesi tekrar 5.",
+     "CS 1001 · sınav öncesi tekrar 3.",
      "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
      "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
     ],
@@ -2771,9 +2555,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "Matematik I · sınav öncesi tekrar 6. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
+    "text": "İngilizce · sınav öncesi tekrar 3. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
     "steps": [
-     "Matematik I · sınav öncesi tekrar 6.",
+     "İngilizce · sınav öncesi tekrar 3.",
      "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
      "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
     ],
@@ -2789,9 +2573,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "Fizik I · sınav öncesi tekrar 6. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
+    "text": "Matematik I · sınav öncesi tekrar 4. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
     "steps": [
-     "Fizik I · sınav öncesi tekrar 6.",
+     "Matematik I · sınav öncesi tekrar 4.",
      "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
      "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
     ],
@@ -2807,9 +2591,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "Fizik II · sınav öncesi tekrar 6. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
+    "text": "Fizik I · sınav öncesi tekrar 4. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
     "steps": [
-     "Fizik II · sınav öncesi tekrar 6.",
+     "Fizik I · sınav öncesi tekrar 4.",
      "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
      "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
     ],
@@ -2859,9 +2643,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "CS 1011 (Etik) · sınav öncesi tekrar 6. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
+    "text": "Fizik II · sınav öncesi tekrar 4. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
     "steps": [
-     "CS 1011 (Etik) · sınav öncesi tekrar 6.",
+     "Fizik II · sınav öncesi tekrar 4.",
      "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
      "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
     ],
@@ -2877,9 +2661,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "CS 1001 · sınav öncesi tekrar 6. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
+    "text": "CS 1011 (Etik) · sınav öncesi tekrar 4. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
     "steps": [
-     "CS 1001 · sınav öncesi tekrar 6.",
+     "CS 1011 (Etik) · sınav öncesi tekrar 4.",
      "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
      "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
     ],
@@ -2895,9 +2679,9 @@
     "kind": "uni_study",
     "minutes": 60,
     "role": "camp",
-    "text": "İngilizce · sınav öncesi tekrar 6. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
+    "text": "CS 1001 · sınav öncesi tekrar 4. Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan). OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku.",
     "steps": [
-     "İngilizce · sınav öncesi tekrar 6.",
+     "CS 1001 · sınav öncesi tekrar 4.",
      "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan).",
      "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
     ],
