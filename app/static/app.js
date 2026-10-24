@@ -1,13 +1,13 @@
 /* studyhub — vanilla JS istemci.
    Yönlendirme adres çubuğundaki #'tan okunur (geri tuşu çalışsın, sayfa yenilense de aynı yerde kalınsın):
-     #/today/2026-10-05   #/week/4   #/week/4/review   #/assignments   #/notes   #/questions   #/questions/item/12   #/questions/week/1
+     #/today/2026-10-05   #/week/4   #/week/4/review   #/notes   #/questions   #/questions/item/12   #/questions/week/1
    Veri: /api/* (Flask). Her ekran render* fonksiyonu: API'den çek → HTML üret → olayları bağla. */
 (function () {
   'use strict';
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const main = $('#main');
-  const state = { day: null, week: null, weeks: null, open: new Set(), assignFilter: 'open', revealed: new Set() };
+  const state = { day: null, week: null, weeks: null, open: new Set(), revealed: new Set() };
   const DAYNAMES = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
   const SHORT = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
   const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -103,7 +103,6 @@
       const st = await api('/api/status');
       const f = (x, name) => !x ? `${name} —` : `${name} ${x.ok ? '✓' : '<span class="bad">✗</span>'} ${utc(x.at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`;
       $('#sync').innerHTML = `${f(st.lms, 'LMS')} · ${f(st.outlook, 'Mail')}`;
-      $('#cnt-assign').textContent = st.open_assignments || '';
       $('#cnt-notes').textContent = ((st.unseen_lms || 0) + (st.unread_important || 0)) || '';
     } catch (e) { $('#sync').textContent = 'sunucuya ulaşılamadı'; }
   }
@@ -112,7 +111,7 @@
   // BUGÜN
   // =====================================================================
   async function renderToday(date) {
-    const [day, assigns, lms] = await Promise.all([api('/api/day?date=' + date), api('/api/assignments'), api('/api/lms?limit=40')]);
+    const [day, lms] = await Promise.all([api('/api/day?date=' + date), api('/api/lms?limit=40')]);
     state.day = day;
     const isToday = date === todayISO();
     const mon = mondayOf(date);
@@ -127,8 +126,6 @@
     ].filter(Boolean).map(s => `<span>${s}</span>`).join('');
     const tasks = taskList(day), flow = timeline(day);
     const beforeStart = day.plan_start && date < day.plan_start;
-    // Ödevler günün işi: bugün bakarken teslimine 7 günden az kalan (ya da tarihi girilmemiş) açık ödevler listenin başında.
-    const hw = isToday ? sortOpen(assigns).filter(a => !a.due || Date.parse(a.due) - Date.now() < 7 * 864e5) : [];
 
     main.innerHTML = `<div class="wrap">
       <header class="day">
@@ -144,7 +141,6 @@
         <div id="next"></div>
       </header>
       <section class="flow" aria-labelledby="todoh"><h2 id="todoh">Günün akışı</h2>
-        ${hw.length ? `<div class="hw"><p class="k2">Ödevler — teslime 7 günden az kalan ya da tarihi girilmemiş</p>${hw.map(hwItem).join('')}</div>` : ''}
         ${tasks.some(it => isTask(it.b)) ? '<p class="hint">Saatler öneri: işin çıkarsa görevi aç, saatini değiştir. Liste yeni saate göre dizilir.</p>' : ''}
         ${tasks.some(it => it.b.overdue) ? `<p class="hint late">Önce kalanlar: önceki günlerden kalan ${tasks.filter(it => it.b.overdue).length} görev en üstte (ders sırası bozulmasın).${day.held ? ' Günlük tekrar/hazırlık telafi bitince açılır.' : ''}</p>` : ''}
         ${flow.length ? flow.map(it => `<div class="tl"><div class="time">${it.type === 'class' ? `${esc(it.c.start)}<br>${esc(it.c.end)}`
@@ -153,18 +149,10 @@
             ? `<div class="empty">Plan ${esc(fmtLong(day.plan_start))} ${esc(DAYNAMES[weekdayIdx(day.plan_start)])} başlıyor. <button type="button" class="btn small" data-go="${esc(day.plan_start)}">İlk güne git</button></div>`
             : '<div class="empty">Bu gün için görev yok.</div>')}
       </section>
-      <aside aria-label="Takip">${assignPanel(assigns)}${lmsPanel(lms)}</aside>
+      <aside aria-label="Takip">${lmsPanel(lms)}</aside>
     </div>`;
     updateDayChrome();
     bindToday();
-  }
-
-  function hwItem(a) {
-    const d = dueInfo(a);
-    return `<article class="card hwi" data-aid="${a.id}"><span class="due ${d.cls}">${esc(d.txt)}</span>
-      <div><div><b>${esc(a.course || '')}</b> ${a.url ? `<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : esc(a.title)}</div>
-        ${a.details && a.details.what ? `<div class="muted">${esc(a.details.what)}</div>` : ''}
-        <div class="acts"><button type="button" class="btn small" data-hwdone="${a.id}">Teslim ettim</button><a class="btn small" href="#/assignments">Ayrıntı</a></div></div></article>`;
   }
 
   function classItem(day, it) {
@@ -290,11 +278,6 @@
         const c = state.day.classes.find(x => x.slot_id === +box.dataset.slot); if (c) c.attended = val;
         return;
       }
-      const hwd = e.target.closest('[data-hwdone]');
-      if (hwd) {
-        if (await save('/api/assignments/' + hwd.dataset.hwdone, { status: 'done' })) { hwd.closest('.hwi').remove(); toast('Ödev teslim edildi olarak işaretlendi'); refreshStatus(); }
-        return;
-      }
       const cr = e.target.closest('[data-clockreset]');
       if (cr) {
         if (await save('/api/block/' + cr.dataset.clockreset, { clock: '' })) { toast('Planın saatine dönüldü'); renderToday(state.day.date); }
@@ -322,34 +305,6 @@
     };
   }
 
-  function dueInfo(a) {
-    if (!a.due) return { cls: 'ok', txt: 'tarih yok' };
-    const d = new Date(a.due), left = d - Date.now();
-    const txt = d.toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-    return { cls: left < 0 ? 'crit' : left < 3 * 864e5 ? 'warn' : 'ok', txt: left < 0 ? 'geçti · ' + txt : txt };
-  }
-  const SRC = { lms_homework: 'LMS dosyası', lms_assign: 'LMS ödevi', lms_calendar: 'LMS takvimi', mail: 'mail', manual: 'elle eklendi' };
-  // Ödevin "ne isteniyor" açıklaması (worker dosyadan/maildan çıkarır; çözüm içermez). Kısa cümle hep görünür, ayrıntı açılır.
-  function detailsHtml(d) {
-    if (!d || !d.what) return '';
-    const li = a => (a && a.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
-    const more = [
-      d.parts && d.parts.length ? `<p class="k2">İstenenler</p>${li(d.parts)}` : '',
-      d.topics && d.topics.length ? `<p><b>Konular:</b> ${esc(d.topics.join(', '))}</p>` : '',
-      d.prep ? `<p><b>Başlamadan önce tekrar et:</b> ${esc(d.prep)}</p>` : '',
-      d.deliver ? `<p><b>Teslim:</b> ${esc(d.deliver)}</p>` : ''].join('');
-    return `<p class="what">${esc(d.what)}</p>${more ? `<details class="adet"><summary>Ayrıntılar</summary>${more}</details>` : ''}`;
-  }
-  function sortOpen(list) {
-    return list.filter(a => a.status === 'open').sort((x, y) => (x.due ? Date.parse(x.due) : Infinity) - (y.due ? Date.parse(y.due) : Infinity));
-  }
-  function assignPanel(list) {
-    const open = sortOpen(list);
-    const rows = open.slice(0, 6).map(a => { const d = dueInfo(a); return `<div class="task"><span class="due ${d.cls}">${esc(d.txt)}</span>
-      <span>${a.url ? `<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : esc(a.title)}</span><span class="src">${[a.course, SRC[a.source] || a.source].filter(Boolean).map(esc).join(' · ')}</span>${a.details && a.details.what ? `<span class="src">${esc(a.details.what)}</span>` : ''}</div>`; }).join('');
-    return `<section class="panel" aria-labelledby="ap"><h3 id="ap">Yaklaşan ödevler <a class="btn small" href="#/assignments">Tümü${open.length > 6 ? ` (${open.length})` : ''}</a></h3>
-      ${rows || '<p class="muted">Açık ödev yok.</p>'}</section>`;
-  }
   function lmsPanel(lms) {
     const unseen = lms.filter(i => !i.seen).slice(0, 6);
     const rows = unseen.map(i => `<div class="task"><span class="due ok">${esc(i.course)}</span>
@@ -470,49 +425,6 @@
           : '<p class="muted">Henüz değerlendirme yok.</p>';
       } catch (err) { delete det.dataset.loaded; $('#past').innerHTML = `<p class="muted">Yüklenemedi: ${esc(err.message)}</p>`; }
     });
-  }
-
-  // =====================================================================
-  // ÖDEVLER
-  // =====================================================================
-  async function renderAssignments() {
-    const [list, courses] = await Promise.all([api('/api/assignments'), api('/api/courses')]);
-    const open = sortOpen(list);
-    const shown = state.assignFilter === 'open' ? open : list;
-    const row = a => { const d = dueInfo(a); return `<article class="card assign ${a.status !== 'open' ? 'done' : ''}" data-id="${a.id}">
-      <span class="due ${a.status === 'open' ? d.cls : 'ok'}">${esc(d.txt)}</span>
-      <div><div><b>${esc(a.course || '')}</b> ${a.url ? `<a href="${safeUrl(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : esc(a.title)}</div>
-        <div class="muted">${esc(SRC[a.source] || a.source)}${a.status !== 'open' ? ' · ' + (a.status === 'done' ? 'yapıldı' : 'yok sayıldı') : ''}${a.description && !(a.source === 'lms_homework' && a.due) && !(a.source === 'mail' && a.details) ? ' · ' + esc(a.description) : ''}</div>
-        ${detailsHtml(a.details)}</div>
-      <div class="acts">${a.status === 'open' ? `<label class="setdue">Teslim<input type="datetime-local" class="a-setdue" value="${esc((a.due || '').slice(0, 16))}"></label><button type="button" class="btn small" data-st="done">Yapıldı</button><button type="button" class="btn small" data-st="ignored">Yok say</button>` : '<button type="button" class="btn small" data-st="open">Geri al</button>'}</div></article>`; };
-    main.innerHTML = `<div class="page">
-      <h1>Ödevler</h1>
-      <p class="muted">LMS ödevleri, LMS takvimi, maillerden çıkan işler ve elle eklediklerin. Kırmızı: süresi geçti; turuncu: 3 günden az kaldı.</p>
-      <div class="seg" role="group" aria-label="Filtre">
-        <button type="button" class="btn small" data-filter="open" aria-pressed="${state.assignFilter === 'open'}">Açık (${open.length})</button>
-        <button type="button" class="btn small" data-filter="all" aria-pressed="${state.assignFilter === 'all'}">Tümü (${list.length})</button></div>
-      ${shown.map(row).join('') || '<div class="empty">Kayıt yok.</div>'}
-      <details class="sec"><summary>Elle ödev ekle</summary><div class="inner">
-        <div class="grid"><label class="f">Ders<select id="a-course"><option value="">Ders yok</option>${courses.map(c => `<option value="${esc(c.code)}">${esc(c.code)} · ${esc(c.name)}</option>`).join('')}</select></label>
-          <label class="f">Başlık<input id="a-title" placeholder="Ödev 1 teslim"></label><label class="f">Teslim<input id="a-due" type="datetime-local"></label></div>
-        <div class="row"><button type="button" class="btn primary" id="a-add">Ekle</button></div></div></details>
-    </div>`;
-    main.onclick = async e => {
-      const f = e.target.closest('[data-filter]');
-      if (f) { state.assignFilter = f.dataset.filter; renderAssignments(); return; }
-      const st = e.target.closest('[data-st]');
-      if (st) { if (await save('/api/assignments/' + st.closest('[data-id]').dataset.id, { status: st.dataset.st })) { refreshStatus(); renderAssignments(); } return; }
-      if (e.target.id === 'a-add') {
-        const title = $('#a-title').value.trim();
-        if (!title) { toast('Ödev başlığı gerekli'); $('#a-title').focus(); return; }
-        if (await save('/api/assignments', { course: $('#a-course').value, title, due: $('#a-due').value || null })) { toast('Ödev eklendi'); refreshStatus(); renderAssignments(); }
-      }
-    };
-    // LMS'te tarihi olmayan ödevler (ör. dosya olarak konan "Homework") için teslim tarihini elle gir.
-    main.onchange = async e => {
-      if (!e.target.classList.contains('a-setdue')) return;
-      if (await save('/api/assignments/' + e.target.closest('[data-id]').dataset.id, { due: e.target.value })) { toast('Teslim tarihi kaydedildi'); renderAssignments(); }
-    };
   }
 
   // =====================================================================
@@ -652,20 +564,19 @@
   // =====================================================================
   function parseHash() {
     const p = location.hash.replace(/^#\/?/, '').split('/');
-    const tab = ['today', 'week', 'assignments', 'notes', 'questions'].includes(p[0]) ? p[0] : 'today';
+    const tab = ['today', 'week', 'notes', 'questions'].includes(p[0]) ? p[0] : 'today';
     return { tab, arg: p[1] || null, sub: p[2] || null };
   }
   let lastTab = null;
   async function render() {
     const { tab, arg, sub } = parseHash();
     $$('#tabs button').forEach(b => { if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    const titles = { today: 'Bugün', week: 'Hafta', assignments: 'Ödevler', notes: 'Notlar', questions: 'Sorular' };
+    const titles = { today: 'Bugün', week: 'Hafta', notes: 'Notlar', questions: 'Sorular' };
     document.title = `${titles[tab]} · studyhub`;
     main.onclick = null; main.onchange = null;
     try {
       if (tab === 'today') await renderToday(/^\d{4}-\d\d-\d\d$/.test(arg || '') ? arg : todayISO());
       else if (tab === 'week') await renderWeek(arg && /^\d+$/.test(arg) ? +arg : null, sub);
-      else if (tab === 'assignments') await renderAssignments();
       else if (tab === 'questions') await renderQuestions(arg, sub);
       else await renderNotes();
     } catch (e) {

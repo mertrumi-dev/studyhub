@@ -1,4 +1,4 @@
-"""Kısa model çağrıları (özet, mail sınıflandırma, ödev açıklaması); sağlayıcı worker/llm.py'de seçilir. Anahtar yoksa hepsi sessizce atlanır.
+"""Kısa model çağrıları (özet, mail sınıflandırma, sınav duyurusu); sağlayıcı worker/llm.py'de seçilir. Anahtar yoksa hepsi sessizce atlanır.
 Not: Bu uygulama bootcamp'in dışında bir araçtır; model yalnızca okul materyalini ve mailleri özetler, bootcamp problemlerini çözmez."""
 import json, logging
 from . import llm
@@ -52,27 +52,6 @@ def exam_scope(sender, subject, body, courses):
         return json.loads(out[out.find("{"):out.rfind("}") + 1])
     except Exception:
         log.warning("sınav JSON parse edilemedi: %s", out[:200]); return None
-
-
-def describe_assignment(course_name, title, text, images=None):
-    """Ödevin ne istediğini öğrenciye net anlatır. ÇÖZÜM VERMEZ (notlu ödev). dict döner:
-    {what, parts[], topics[], due, deliver, prep} — boş alanlar "" / []."""
-    sys = ("Bir üniversite 1. sınıf öğrencisine hocanın verdiği ödevi anlatıyorsun. Amaç: öğrenci ödevi açmadan ne yapacağını, ne zaman ve nasıl teslim edeceğini bilsin. "
-           "KESİNLİKLE çözüm, cevap, formül uygulaması, ipucu veya adım adım yol verme; yalnızca ne istendiğini anlat. Uydurma: metinde olmayan tarih/soru sayısı yazma. "
-           "Türkçe yaz, teknik terimleri İngilizce koru. Yalnızca JSON döndür: "
-           '{"what":"1-2 cümle: bu ödev ne istiyor (konu + kaç soru/iş)","parts":["her soru/iş için kısa madde: numara + ne isteniyor (çözmeden)"],'
-           '"topics":["ödevin kapsadığı konu başlıkları"],"due":"metinde teslim tarihi varsa YYYY-MM-DD HH:MM (saat yoksa 23:59), yoksa boş",'
-           '"deliver":"nasıl/nereye teslim (metinde yazıyorsa), yoksa boş","prep":"başlamadan önce tekrar edilmesi gereken 1-2 konu (ders materyaline göre), yoksa boş"}. '
-           "Madde sayısı en çok 12; soru çoksa grupla (ör. 'Soru 5–8: yüklü küre için alan').")
-    content = [{"type": "text", "text": f"Ders: {course_name}\nÖdev: {title}\n\nÖDEV METNİ:\n{(text or '')[:15000]}"}]
-    content += images or []
-    out = llm.ask(sys, content, max_tokens=900, tier="small")
-    if out is None:
-        return None
-    try:
-        return json.loads(out[out.find("{"):out.rfind("}") + 1])
-    except Exception:
-        log.warning("ödev JSON parse edilemedi: %s", out[:200]); return None
 
 
 def summarize_bootcamp_topic(week_title, block_text, topics):

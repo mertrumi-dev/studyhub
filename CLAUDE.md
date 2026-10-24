@@ -20,8 +20,8 @@ Kaan'ın kişisel canlı çalışma paneli: bootcamp planı (54 takvim haftası:
 ## Kod haritası
 - `app/models.py` — tablolar (Week.kind = content|camp; kamp haftası n = 100 + takvim haftası). `app/seed.py` — `data/*.json`'dan idempotent yükleme (kullanıcı verisi korunur).
 - `app/__init__.py` — REST API (/api/day, /api/week, /api/lms/<id>/explainer ...), HTTP Basic auth (APP_PASSWORD).
-- `app/static/` — vanilla JS SPA, 5 sekme (Bugün = ana ekran / Hafta / Ödevler / Sorular / Notlar); yönlendirme `#/today/<tarih>`, `#/week/<n>`. Renk standardı: Okul mavi, Bootcamp turuncu.
-- `worker/llm.py` — bütün model çağrıları (Gemini/Claude seçimi, sınır dolunca bekleme). `worker/run.py` — tur: sync_lms → sync_outlook → classify_pending → … → summarize_pending → explain_pending → quiz_pending. `worker/quiz.py` — PDF başına 15 soru (bootcamp soruları modelsiz, plandan). `worker/explain.py` — konu anlatımı (metin yoksa slayt görselleri → vision) + fpdf2 PDF.
+- `app/static/` — vanilla JS SPA, 4 sekme (Bugün = ana ekran / Hafta / Sorular / Notlar; Ödevler 21 Ekim 2026'da kaldırıldı); yönlendirme `#/today/<tarih>`, `#/week/<n>`. Renk standardı: Okul mavi, Bootcamp turuncu.
+- `worker/llm.py` — bütün model çağrıları (Gemini/Claude seçimi, sınır dolunca bekleme). `worker/run.py` — tur: sync_lms → sync_outlook → classify_pending → exam_scope_pending → summarize_pending → explain_pending → quiz_pending. `worker/quiz.py` — PDF başına 15 soru (bootcamp soruları modelsiz, plandan). `worker/explain.py` — konu anlatımı (metin yoksa slayt görselleri → vision) + fpdf2 PDF.
 - `data/weeks.json`, `data/university.json` — plan verisi; ÜRETİLMİŞ dosyalar (kaynak: bootcamp planlama reposu `export.py`). Elle düzenleme yerine orada değiştir.
 
 ## Kurallar (değişmez)

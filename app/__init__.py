@@ -1,10 +1,10 @@
 import os, json, re
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from functools import wraps
 from flask import Flask, jsonify, request, send_from_directory, Response
 from sqlalchemy import func
 from .db import SessionLocal, init_db
-from .models import (Course, ClassSlot, Attendance, Week, Block, GateCheck, Review, LmsItem, Assignment, Mail, Note, Setting, SyncLog, Question, utcnow)
+from .models import (Course, ClassSlot, Attendance, Week, Block, GateCheck, Review, LmsItem, Mail, Note, Setting, SyncLog, Question, utcnow)
 
 DAYNAMES = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 AYLAR = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
@@ -39,13 +39,6 @@ def create_app():
     def setting(s, key, default=None):
         st = s.get(Setting, key)
         return st.value if st else default
-
-    def _details(raw):
-        """Assignment.details JSON metni → sözlük (bozuk/boşsa None)."""
-        try:
-            return json.loads(raw) if raw else None
-        except ValueError:
-            return None
 
     def uni_week_of(s, d):
         start = date.fromisoformat(setting(s, "semester_start", "2026-09-14"))
@@ -385,37 +378,6 @@ def create_app():
             out.append(dict(week_n=rv.week_n, title=w.title if w else "", dates=w.dates if w else "", hours=rv.hours, problems=rv.problems, hard=rv.hard, cannot=rv.cannot, errors=rv.errors, gate=rv.gate, scores=rv.scores or {}, blocks_done=done, blocks_total=total))
         return jsonify(out)
 
-    # ---------- ödevler ----------
-    @app.get("/api/assignments")
-    @auth_required
-    def api_assignments():
-        s = SessionLocal()
-        q = s.query(Assignment).order_by(Assignment.due.asc().nullslast() if hasattr(Assignment.due.asc(), 'nullslast') else Assignment.due.asc())
-        return jsonify([dict(id=a.id, course=a.course_code, source=a.source, title=a.title, due=a.due.isoformat() if a.due else None, url=a.url, description=a.description, status=a.status, details=_details(a.details)) for a in q.all()])
-
-    @app.post("/api/assignments")
-    @auth_required
-    def api_assignment_add():
-        s = SessionLocal(); j = request.json
-        title = (j.get("title") or "").strip()
-        if not title:
-            return jsonify(error="başlık gerekli"), 400
-        # "Ders yok" seçilince arayüz "" gönderir; foreign key için boş kod yerine NULL yaz (PostgreSQL "" kodunu reddeder).
-        a = Assignment(course_code=j.get("course") or None, source="manual", source_key=f"manual:{utcnow().timestamp()}", title=title, due=datetime.fromisoformat(j["due"]) if j.get("due") else None, description=j.get("description"))
-        s.add(a); s.commit(); return jsonify(id=a.id)
-
-    @app.post("/api/assignments/<int:aid>")
-    @auth_required
-    def api_assignment_status(aid):
-        s = SessionLocal(); a = s.get(Assignment, aid); j = request.json or {}
-        if a is None:
-            return jsonify(error="yok"), 404
-        if j.get("status") in ("open", "done", "ignored"):
-            a.status = j["status"]
-        if "due" in j:                                           # teslim tarihi elle girilebilir ("" → tarihi sil)
-            a.due = datetime.fromisoformat(j["due"]) if j["due"] else None
-        s.commit(); return jsonify(ok=True)
-
     # ---------- LMS / mail / notlar ----------
     @app.get("/api/lms")
     @auth_required
@@ -578,7 +540,6 @@ def create_app():
             out[src] = None if not last else dict(at=last.at.isoformat(), ok=last.ok, message=last.message)
         out["unseen_lms"] = s.query(func.count(LmsItem.id)).filter(LmsItem.seen == False).scalar()
         out["unread_important"] = s.query(func.count(Mail.id)).filter(Mail.read == False, Mail.importance == "high").scalar()
-        out["open_assignments"] = s.query(func.count(Assignment.id)).filter(Assignment.status == "open").scalar()
         out["glossary"] = json.loads(setting(s, "glossary", "[]"))
         out["calendar"] = json.loads(setting(s, "calendar", "{}"))
         return jsonify(out)
