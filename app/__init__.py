@@ -4,16 +4,13 @@ from functools import wraps
 from flask import Flask, jsonify, request, send_from_directory, Response
 from sqlalchemy import func
 from .db import SessionLocal, init_db
-from .models import (Course, ClassSlot, Attendance, Week, Block, GateCheck, Review, LmsItem, Mail, Note, Setting, SyncLog, Question, utcnow)
+from .models import (Course, ClassSlot, Attendance, Week, Block, GateCheck, Review, Setting, utcnow)
+
+# 24 Ekim 2026 (Kaan): "sadece ders programı ve kaçta yapacağım olsun; notları, LMS ve mail bağlantısını tamamen kaldır".
+# LMS/mail/not/soru uçları ve worker senkronu kaldırıldı; eski tablolar veritabanında durur, kullanılmaz.
 
 DAYNAMES = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 AYLAR = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
-
-
-def _ai():
-    """Model anahtarı var mı (Gemini ya da Claude; seçim worker/llm.py'de)."""
-    from worker import llm
-    return llm.enabled()
 
 
 def create_app():
@@ -58,39 +55,8 @@ def create_app():
                     start=b.clock_user or b.clock or "", minutes=b.minutes, role=b.role, text=b.text,
                     steps=b.steps or [], links=b.links or [], how=b.how or [], lab_note=b.lab_note, summary=b.summary, done=bool(b.done), note=b.note)
 
-    def ser_item(i):
-        return dict(id=i.id, course=i.course_code, cmid=i.cmid, modtype=i.modtype, name=i.name, url=i.url, file_name=i.file_name, file_url=i.file_url, mime=i.mime,
-                    section=i.section, first_seen=i.first_seen.isoformat() if i.first_seen else None, summary=i.summary, lecture_date=i.lecture_date.isoformat() if i.lecture_date else None, seen=bool(i.seen),
-                    explainer=bool(i.explainer_path), explainer_url=(f"/api/lms/{i.id}/explainer" if i.explainer_path else None),
-                    quiz=i.quiz_status, quizable=quiz_ok(i))
-
-    def quiz_ok(i):
-        from worker.quiz import eligible
-        return eligible(i)
-
-    def ser_q(q):
-        return dict(id=q.id, idx=q.idx, kind=q.kind, topic=q.topic, question=q.question, choices=q.choices, answer=q.answer, explanation=q.explanation,
-                    user_answer=q.user_answer, result=q.result)
-
-    def q_stats(rows):
-        """[(result, ...)] → toplam / cevaplanan / doğru."""
-        return dict(total=len(rows), answered=sum(1 for r in rows if r is not None), correct=sum(1 for r in rows if r is True))
-
-    # Ders çalışması bloğunun metninde geçen derslerin LMS'teki son dosyaları (özet / konu anlatımı) bloğa bağlanır.
     COURSE_PATTERNS = [("MATH1001", r"Matematik I\b"), ("PHYS1001", r"Fizik I\b"), ("PHYS1002", r"Fizik II\b"),
                        ("CS1001", r"CS 1001"), ("CS1011", r"CS 1011|Etik"), ("ENEN1001", r"İngilizce")]
-
-    def materials_for(s, text, cache, per_course=2):
-        out = []
-        for code, pat in COURSE_PATTERNS:
-            if not re.search(pat, text or ""):
-                continue
-            if code not in cache:
-                q = (s.query(LmsItem).filter(LmsItem.course_code == code, (LmsItem.summary != None) | (LmsItem.explainer_path != None))
-                     .order_by(LmsItem.first_seen.desc()).limit(per_course).all())
-                cache[code] = [ser_item(i) for i in q]
-            out += cache[code]
-        return out
 
     def topic_overrides(s):
         """Derste gerçekte işlenen konu (Kaan ders kartından düzeltir): {"CS1001": {"4": "Chapter 4: while"}}. Syllabus'tan önce gelir."""
@@ -98,32 +64,6 @@ def create_app():
             return json.loads(setting(s, "topic_override", "{}") or "{}")
         except ValueError:
             return {}
-
-    def pick_items(s, code, uw, topic, n=3):
-        """Ders kartındaki LMS dosyaları: önce bu haftaya/bölüme ait olanlar (adında ya da bölüm başlığında "Week 4", "Hafta 4",
-        konu "Chapter 4" ise "Chapter 4"/"Ch4" geçen), sonra en yeniler. Eski haftanın slaytı en üste çıkmasın."""
-        pats = [rf"\b(week|hafta)\s*0?{uw}\b", rf"\b0?{uw}\.?\s*(hafta|week)\b"]
-        m = re.search(r"chapter\s*(\d+)", topic or "", re.I)
-        if m:
-            pats.append(rf"\b(chapter|ch\.?|bölüm)\s*0?{m.group(1)}\b")
-        rx = re.compile("|".join(pats), re.I)
-        q = s.query(LmsItem).filter_by(course_code=code).order_by(LmsItem.first_seen.desc()).limit(40).all()
-        return sorted(q, key=lambda i: 0 if rx.search(f"{i.name or ''} {i.section or ''}") else 1)[:n]   # sorted kararlı: eşitlerde yenilik sırası korunur
-
-    def exam_scopes(s):
-        """{ders kodu: [duyuru, ...]}: mailden çıkarılan sınav tarihi/konuları (worker exam_scope_pending), en yeni önce, ders başına en çok 3."""
-        out = {}
-        for m in s.query(Mail).filter(Mail.exam_course != None).order_by(Mail.received.desc()).limit(60).all():
-            lst = out.setdefault(m.exam_course, [])
-            if len(lst) >= 3:
-                continue
-            try:
-                topics = json.loads(m.exam_topics or "[]")
-            except ValueError:
-                topics = []
-            lst.append(dict(kind=m.exam_kind, at=m.exam_at.isoformat() if m.exam_at else None, topics=topics, note=m.exam_note,
-                            subject=m.subject, sender=m.sender, received=m.received.isoformat() if m.received else None))
-        return out
 
     def camp_course(text):
         """Kamp görevinin dersi: metin ders adıyla başlar ("Fizik I — konu 2/6 (üni W3): ...")."""
@@ -184,9 +124,8 @@ def create_app():
             att = s.query(Attendance).filter_by(slot_id=sl.id, on_date=d).one_or_none()
             syl = (c.syllabus or {}).get(str(uw)) if c and c.syllabus else None
             topic = overrides.get(sl.course_code, {}).get(str(uw)) or syl
-            items = [ser_item(i) for i in pick_items(s, sl.course_code, uw, topic)] if c else []
             classes.append(dict(slot_id=sl.id, code=sl.course_code, name=c.name if c else sl.course_code, start=sl.start, end=sl.end, room=sl.room, biweekly=sl.biweekly,
-                                attended=None if not att else att.attended, note=att.note if att else None, uni_week=uw, topic=topic, topic_edited=topic != syl, latest=items))
+                                attended=None if not att else att.attended, note=att.note if att else None, uni_week=uw, topic=topic, topic_edited=topic != syl))
         blocks = [ser_block(b) for b in s.query(Block).filter_by(on_date=d).order_by(Block.time).all()]
         # Önce telafi (Kaan, 8 Ekim): geçmiş günlerden kalan bitmemiş telafiler bugünün başına gelir; telafi kuyruğu
         # bitmeden günlük tekrar/hazırlık (rolü boş okul çalışması) gösterilmez. Yalnızca bugün için; geçmiş günler olduğu gibi.
@@ -206,21 +145,9 @@ def create_app():
                 held = len(blocks) - len(keep)
                 blocks = late + keep
         blocks.sort(key=lambda b: (b["start"] or "", b["time"] or ""))      # saate göre; saatsizler (kalan telafiler) en üstte
-        cache = {}; scopes = None; overrides = topic_overrides(s)
         for b in blocks:
-            code = camp_course(b["text"]) if b["role"] == "camp" else None
-            if code:
-                # Kamp görevi: o dersin o haftasına ait LMS dosyaları (konu anlatımı PDF'i, özet, sorular) + mailde duyurulan sınav kapsamı
-                m = re.search(r"üni W(\d+)", b["text"])
-                c = s.query(Course).filter_by(code=code).one_or_none()
-                uwk = int(m.group(1)) if m else None
-                topic = overrides.get(code, {}).get(str(uwk)) or ((c.syllabus or {}).get(str(uwk)) if c and uwk else None)
-                b["course"] = code
-                b["materials"] = [ser_item(i) for i in pick_items(s, code, uwk, topic)] if uwk else materials_for(s, b["text"], cache)
-                scopes = exam_scopes(s) if scopes is None else scopes
-                b["exam_scope"] = scopes.get(code, [])
-            elif b["kind"] == "uni_study":
-                b["materials"] = materials_for(s, b["text"], cache)
+            if b["role"] == "camp":
+                b["course"] = camp_course(b["text"])
         w = wk
         lab_today = [c["code"] for c in classes if c["biweekly"]]
         labs_week = [n for code, n in (("PHYL1001", "Fizik I Lab (Pzt)"), ("PHYL1002", "Fizik II Lab (Per)")) if lab_on(w, code)]
@@ -233,9 +160,7 @@ def create_app():
         s = SessionLocal()
         try:
             weeks = s.query(func.count(Week.n)).scalar()
-            last = s.query(SyncLog).order_by(SyncLog.at.desc()).first()
-            return jsonify(ok=True, db=True, weeks=weeks, last_sync=(last.at.isoformat() + "Z") if last else None,
-                           last_sync_ok=(bool(last.ok) if last else None))
+            return jsonify(ok=True, db=True, weeks=weeks)
         except Exception as e:
             return jsonify(ok=False, db=False, error=type(e).__name__), 503
 
@@ -376,172 +301,6 @@ def create_app():
             done = s.query(func.count(Block.id)).filter(Block.week_n == rv.week_n, Block.kind == "bootcamp", Block.done == True).scalar()
             total = s.query(func.count(Block.id)).filter(Block.week_n == rv.week_n, Block.kind == "bootcamp").scalar()
             out.append(dict(week_n=rv.week_n, title=w.title if w else "", dates=w.dates if w else "", hours=rv.hours, problems=rv.problems, hard=rv.hard, cannot=rv.cannot, errors=rv.errors, gate=rv.gate, scores=rv.scores or {}, blocks_done=done, blocks_total=total))
-        return jsonify(out)
-
-    # ---------- LMS / mail / notlar ----------
-    @app.get("/api/lms")
-    @auth_required
-    def api_lms():
-        s = SessionLocal()
-        q = s.query(LmsItem).order_by(LmsItem.first_seen.desc())
-        if request.args.get("course"): q = q.filter_by(course_code=request.args["course"])
-        return jsonify([ser_item(i) for i in q.limit(int(request.args.get("limit", 100))).all()])
-
-    @app.get("/api/lms/<int:iid>/explainer")
-    @auth_required
-    def api_lms_explainer(iid):
-        """Hoca materyalinden üretilen konu anlatımı (PDF; PDF üretilemediyse Markdown)."""
-        s = SessionLocal(); i = s.get(LmsItem, iid)
-        if not i or not i.explainer_path or not os.path.exists(i.explainer_path):
-            return jsonify({"error": "explainer yok"}), 404
-        from flask import send_file
-        return send_file(i.explainer_path, as_attachment=False, download_name=f"{i.course_code}_{(i.name or 'konu')[:40]}.{i.explainer_path.rsplit('.',1)[-1]}")
-
-    @app.post("/api/lms/<int:iid>/seen")
-    @auth_required
-    def api_lms_seen(iid):
-        s = SessionLocal(); i = s.get(LmsItem, iid); i.seen = True; s.commit(); return jsonify(ok=True)
-
-    # ---------- Sorular (pekiştirme) ----------
-    @app.get("/api/questions")
-    @auth_required
-    def api_questions():
-        """Sorular sekmesinin listesi: derslere göre hoca dosyaları (soru durumu + puan) ve başlamış bootcamp haftaları."""
-        s = SessionLocal()
-        res = {}
-        for lid, wn, r in s.query(Question.lms_item_id, Question.week_n, Question.result).all():
-            res.setdefault(("i", lid) if lid else ("w", wn), []).append(r)
-        courses = []
-        for c in s.query(Course).order_by(Course.code).all():
-            items = [i for i in s.query(LmsItem).filter_by(course_code=c.code, modtype="resource").order_by(LmsItem.first_seen.desc()).all() if quiz_ok(i)]
-            if items:
-                courses.append(dict(code=c.code, name=c.name, items=[dict(id=i.id, name=i.name, url=i.url, quiz=i.quiz_status, first_seen=i.first_seen.isoformat() if i.first_seen else None,
-                                                                            **q_stats(res.get(("i", i.id), []))) for i in items]))
-        weeks = [dict(n=w.n, title=w.title, dates=w.dates, **q_stats(res.get(("w", w.n), [])))
-                 for w in s.query(Week).filter(Week.start <= date.today(), Week.kind == "content").order_by(Week.start).all()]
-        return jsonify(courses=courses, weeks=weeks, ai=_ai())
-
-    @app.get("/api/questions/item/<int:iid>")
-    @auth_required
-    def api_questions_item(iid):
-        s = SessionLocal(); i = s.get(LmsItem, iid)
-        if not i:
-            return jsonify(error="dosya yok"), 404
-        qs = s.query(Question).filter_by(lms_item_id=iid).order_by(Question.idx).all()
-        return jsonify(item=ser_item(i), questions=[ser_q(q) for q in qs], ai=_ai())
-
-    @app.post("/api/questions/item/<int:iid>/generate")
-    @auth_required
-    def api_questions_generate(iid):
-        """Soruları hemen üret (worker'ı beklemeden; model ~1 dk sürer). Zaten varsa olduğu gibi döner."""
-        from worker import quiz, moodle, llm
-        s = SessionLocal(); i = s.get(LmsItem, iid)
-        if not i:
-            return jsonify(error="dosya yok"), 404
-        if not _ai():
-            return jsonify(error="model anahtarı yok (GEMINI_API_KEY); soru üretilemez"), 503
-        if not quiz.eligible(i):
-            return jsonify(error="Bu bir ödev/sınav dosyası; notlu iş olduğu için soru-cevap üretilmez"), 400
-        i.quiz_status = None                                # "üretilemedi" daha önce yazıldıysa yeniden dene
-        try:
-            quiz.generate_for_item(s, i, lambda url: moodle.shared().download(url, int(os.environ.get("MAX_FILE_MB", "40")) * 1_000_000))
-        except llm.RateLimited:
-            s.rollback(); return jsonify(error="modelin dakikalık/günlük ücretsiz sınırı doldu; biraz sonra yeniden dene"), 429
-        except Exception as e:
-            s.rollback(); return jsonify(error=f"model hatası: {type(e).__name__}"), 502
-        return api_questions_item(iid)
-
-    @app.get("/api/questions/week/<int:n>")
-    @auth_required
-    def api_questions_week(n):
-        """Bootcamp haftasının soruları (plandan, modelsiz; ilk açılışta oluşur)."""
-        from worker import quiz
-        s = SessionLocal(); w = s.get(Week, n)
-        if not w:
-            return jsonify(error="hafta yok"), 404
-        quiz.ensure_week(s, n)
-        qs = s.query(Question).filter_by(week_n=n).order_by(Question.idx).all()
-        return jsonify(week=dict(n=w.n, title=w.title, dates=w.dates, resources=w.resources or []), questions=[ser_q(q) for q in qs])
-
-    @app.post("/api/question/<int:qid>")
-    @auth_required
-    def api_question(qid):
-        """Cevap kaydet: {"user_answer": "...", "result": true|false|null}. mcq'da doğruluk sunucuda hesaplanır."""
-        s = SessionLocal(); q = s.get(Question, qid); j = request.json or {}
-        if not q:
-            return jsonify(error="soru yok"), 404
-        if "user_answer" in j:
-            q.user_answer = (str(j["user_answer"]) if j["user_answer"] is not None else None)
-            if q.kind == "mcq" and q.user_answer is not None:
-                q.result = q.user_answer == q.answer
-        if "result" in j and q.kind != "mcq":
-            q.result = None if j["result"] is None else bool(j["result"])
-        q.answered_at = utcnow() if q.result is not None else None
-        s.commit(); return jsonify(ser_q(q))
-
-    @app.post("/api/questions/reset")
-    @auth_required
-    def api_questions_reset():
-        """Baştan çöz (tekrar için): {"item": id} ya da {"week": n} → cevaplar silinir, sorular kalır."""
-        s = SessionLocal(); j = request.json or {}
-        q = s.query(Question)
-        if j.get("item"):
-            q = q.filter_by(lms_item_id=int(j["item"]))
-        elif j.get("week"):
-            q = q.filter_by(week_n=int(j["week"]))
-        else:
-            return jsonify(error="item ya da week gerekli"), 400
-        q.update({Question.user_answer: None, Question.result: None, Question.answered_at: None}); s.commit()
-        return jsonify(ok=True)
-
-    @app.get("/api/mails")
-    @auth_required
-    def api_mails():
-        s = SessionLocal()
-        q = s.query(Mail).order_by(Mail.received.desc()).limit(int(request.args.get("limit", 100))).all()
-        return jsonify([dict(id=m.id, received=m.received.isoformat() if m.received else None, sender=m.sender, subject=m.subject, preview=m.preview, importance=m.importance, category=m.category, summary=m.summary, action=m.action, action_due=m.action_due.isoformat() if m.action_due else None, read=bool(m.read)) for m in q])
-
-    @app.post("/api/mails/<int:mid>/read")
-    @auth_required
-    def api_mail_read(mid):
-        s = SessionLocal(); m = s.get(Mail, mid); m.read = True; s.commit(); return jsonify(ok=True)
-
-    @app.get("/api/notes")
-    @auth_required
-    def api_notes():
-        s = SessionLocal()
-        q = s.query(Note).order_by(Note.pinned.desc(), Note.created_at.desc()).limit(200).all()
-        return jsonify([dict(id=n.id, created_at=n.created_at.isoformat(), kind=n.kind, course=n.course_code, title=n.title, body=n.body, pinned=bool(n.pinned), ref_type=n.ref_type, ref_id=n.ref_id) for n in q])
-
-    @app.post("/api/notes")
-    @auth_required
-    def api_note_add():
-        s = SessionLocal(); j = request.json
-        n = Note(kind="user", course_code=j.get("course"), title=j.get("title", "Not"), body=j.get("body", ""), pinned=bool(j.get("pinned")))
-        s.add(n); s.commit(); return jsonify(id=n.id)
-
-    @app.post("/api/notes/<int:nid>")
-    @auth_required
-    def api_note_update(nid):
-        s = SessionLocal(); n = s.get(Note, nid); j = request.json or {}
-        if j.get("delete"):
-            s.delete(n); s.commit(); return jsonify(ok=True)
-        for k in ("title", "body", "pinned"):
-            if k in j: setattr(n, k, j[k])
-        s.commit(); return jsonify(ok=True)
-
-    @app.get("/api/status")
-    @auth_required
-    def api_status():
-        s = SessionLocal()
-        out = {}
-        for src in ("lms", "outlook", "summarize"):
-            last = s.query(SyncLog).filter_by(source=src).order_by(SyncLog.at.desc()).first()
-            out[src] = None if not last else dict(at=last.at.isoformat(), ok=last.ok, message=last.message)
-        out["unseen_lms"] = s.query(func.count(LmsItem.id)).filter(LmsItem.seen == False).scalar()
-        out["unread_important"] = s.query(func.count(Mail.id)).filter(Mail.read == False, Mail.importance == "high").scalar()
-        out["glossary"] = json.loads(setting(s, "glossary", "[]"))
-        out["calendar"] = json.loads(setting(s, "calendar", "{}"))
         return jsonify(out)
 
     @app.get("/api/courses")

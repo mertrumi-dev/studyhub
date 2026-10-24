@@ -55,8 +55,7 @@ h2{font:700 13px var(--f-display);text-transform:uppercase;letter-spacing:.08em;
 .lab{color:var(--warn);font-weight:700}
 
 /* BUGÜN: düzen */
-.wrap{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1fr) 320px;align-items:start}}
+.wrap{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);max-width:860px;margin:0 auto}     /* 24 Ekim 2026: yan panel (LMS) kalktı, tek sütun */
 header.day{grid-column:1/-1;display:grid;gap:14px;padding-top:8px}
 .daynav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;flex:1;min-width:0}

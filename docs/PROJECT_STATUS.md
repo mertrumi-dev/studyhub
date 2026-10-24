@@ -1,4 +1,4 @@
-# Proje durumu — 23 Ekim 2026
+# Proje durumu — 24 Ekim 2026
 
 İki repo, tek sistem:
 
@@ -48,7 +48,8 @@ MATH1001 → BUders Calculus-1 · PHYS1001 → Rehber Mühendis Genel Fizik I (+
 ## 2. studyhub
 
 **Yapılanlar (kod hazır, test edildi):**
-- Flask + SQLAlchemy 2 + vanilla JS; 4 sekme: Bugün / Hafta / Sorular / Notlar (Ödevler 21 Ekim 2026'da kaldırıldı). Ders kartı: sınıf, o haftanın syllabus konusu, LMS'teki son materyal + özeti, katılım tiki. Bootcamp bloğu: adımlar, linkler, konu özeti, bitti kutusu.
+- **24 Ekim 2026 (Kaan: "notları ve maile bağlanmayı da kaldır, LMS ve maile bağlantı tamamen kalksın; sadece ders programı ve kaçta yapacağım olsun"):** panel yalnızca Bugün + Hafta. LMS taraması, mail (Outlook/IMAP), model çağrıları (özet, konu anlatımı, sorular, sınav kapsamı) ve Notlar/Sorular sekmeleri kaldırıldı; worker servisi boşta bekler. Aşağıdaki LMS/mail/model maddeleri geçmiş kayıttır.
+- Flask + SQLAlchemy 2 + vanilla JS; 2 sekme: Bugün / Hafta (Ödevler 21 Ekim, Sorular/Notlar 24 Ekim 2026'da kaldırıldı). Ders kartı: sınıf, o haftanın syllabus konusu, LMS'teki son materyal + özeti, katılım tiki. Bootcamp bloğu: adımlar, linkler, konu özeti, bitti kutusu.
 - **Konu anlatımı v2 (8 Ekim 2026):** Kaan'ın isteğiyle anlatım komutu değişti: konu eksiksiz ve sıfırdan anlatılır (her sembol açıklanır, benzetme, "neden", ara adımları yazılı örnekler, sık karışanlar, sınavda nasıl sorulur, cevaplı "Sıra sende"). `explain.VERSION` değişince worker bütün anlatımları bir kez yeniden üretir (en yeni dosyadan başlayarak tur başına 4; eski PDF yenisi gelene kadar açılır, yenilenen için yeni not düşülmez).
 - **Konu anlatımı v3 (9 Ekim 2026):** Kaan v2'yi "slayt çevirisi gibi" buldu, sohbetteki anlatımı anlıyor. Komut artık her kavramda somut durum (para, sayaç) → kural → hemen orada adım adım örnek → "Kontrol:" → neden çalışıyor → formül en son → "Dikkat:" sırasını istiyor ve sohbetteki anlatımdan kısa bir üslup örneği içeriyor; örnekleri başka bölüme ertelemek yasak. Ayrıca PDF hatası düzeltildi: VDS'teki Arial'de ⁻ ₙ ₋ ⁱ glifleri yok ve fpdf2 bunları sessizce atlıyordu ("2⁻¹" PDF'te "2¹" görünüyordu); fontta olmayan üs/alt indis dizileri artık 2^(-1), d_(n-1) diye yazılıyor (`explain.fit_scripts`).
 - **Sorular sekmesi (8 Ekim 2026):** her hoca dosyası (PDF/slayt) için model 15 pekiştirme sorusu üretir (5 hatırla, 6 çoktan seçmeli, 4 uygula; cevap + kısa açıklama). Kaynak: dosya metni → yoksa konu anlatımı → yoksa slayt görselleri. Worker her turda en yeni 3 dosyayı işler (`quiz_pending`, konu anlatımından sonra); panelden "15 soruyu şimdi üret" ile beklemeden üretilir. Ödev/quiz/sınav adlı dosyalardan soru üretilmez (notlu iş). Çoktan seçmeli sunucuda puanlanır; diğerlerinde cevabı göster → Bildim/Bilemedim. "Baştan çöz" cevapları siler. Bootcamp haftalarının soruları **modelsiz**, plandan (konular + Mastery Gate); cevap haftanın resmi kaynağında. Tablo `questions`, `LmsItem.quiz_status`.
