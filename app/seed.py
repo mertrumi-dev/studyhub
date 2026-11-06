@@ -9,7 +9,7 @@ Plan değişince (blok saatleri kayınca) geçmiş günler olduğu gibi kalır, 
 import json, os, re
 from datetime import date
 from .db import SessionLocal, init_db
-from .models import Course, ClassSlot, Week, Block, Setting
+from .models import Course, ClassSlot, Week, Block, Setting, GateCheck, Review, Question
 
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 
@@ -104,6 +104,19 @@ def seed(today=None):
             else:
                 s.delete(old); removed += 1
 
+    # Planda artık olmayan haftalar (6 Kasım 2026: plan 9 Kasım'da bootcamp Hafta 1 ile başlıyor, vize kampı haftaları 104–106
+    # plandan çıktı). Kalsalar Hafta sekmesinde ve ileri/geri gezinmede eski kamp görünürdü. İlerleme taşınıyorsa (carry)
+    # bitti/notlu bloğu olan hafta korunur; sıfırlamada hepsi silinir. Block/GateCheck/Review/Question önce silinir (PostgreSQL FK).
+    plan_ns = {w["n"] for w in weeks}
+    dropped = 0
+    for row in s.query(Week).filter(~Week.n.in_(plan_ns)).all():
+        if carry and any(_has_user_data(b) for b in s.query(Block).filter_by(week_n=row.n)):
+            continue
+        for M in (Block, GateCheck, Review, Question):
+            s.query(M).filter_by(week_n=row.n).delete(synchronize_session=False)
+        s.delete(row); dropped += 1
+    s.flush()
+
     for k, v in (("semester_start", uni["semester_start"]), ("lab_start", uni["lab_start"]), ("calendar", json.dumps(uni["calendar"])), ("glossary", json.dumps(uni["glossary"], ensure_ascii=False)),
                  ("camps", json.dumps(uni.get("camps", []))), ("videos", json.dumps(uni.get("videos", {}), ensure_ascii=False)), ("video_map", json.dumps(uni.get("video_map", {}), ensure_ascii=False)), ("program_end", uni.get("program_end", "")),
                  ("plan_start", plan_start.isoformat()), ("plan_version", version or "")):
@@ -114,7 +127,8 @@ def seed(today=None):
             st.value = v
     s.commit(); s.close()
     print("seed ok:", len(weeks), "weeks", "| plan baştan kuruldu: " + version if reset else "",
-          f"| plandan çıkan blok: {removed} silindi, {kept} korundu (bitti/notlu)" if removed or kept else "")
+          f"| plandan çıkan blok: {removed} silindi, {kept} korundu (bitti/notlu)" if removed or kept else "",
+          f"| plandan çıkan hafta: {dropped} silindi" if dropped else "")
 
 
 if __name__ == "__main__":
