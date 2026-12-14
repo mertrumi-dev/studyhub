@@ -1,0 +1,4 @@
+# Örnek: alan adın varsa otomatik HTTPS. studyhub.ornek.com yerine kendi alan adını yaz.
+studyhub.ornek.com {
+    reverse_proxy 127.0.0.1:8000
+}

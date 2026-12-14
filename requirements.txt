@@ -1,0 +1,14 @@
+flask==3.1.*
+gunicorn==23.*
+SQLAlchemy==2.0.*
+psycopg[binary]==3.2.*
+requests==2.32.*
+beautifulsoup4==4.12.*
+pypdf==5.*
+anthropic>=0.40
+msal==1.31.*
+fpdf2==2.8.*
+waitress==3.*
+python-dotenv==1.*
+truststore>=0.10
+tzdata>=2024.1

@@ -1,0 +1,1725 @@
+{
+ "schedule": [
+  {
+   "code": "PHYL1001",
+   "name": "Fizik I Laboratuvarı",
+   "day": 0,
+   "start": "09:00",
+   "end": "12:00",
+   "room": "AG-14/15/16 Fizik Lab",
+   "biweekly": true
+  },
+  {
+   "code": "CS1011",
+   "name": "Bilgisayar Mühendisliğine Giriş ve Etik",
+   "day": 0,
+   "start": "12:00",
+   "end": "14:00",
+   "room": "A1-76 Amfi",
+   "biweekly": false
+  },
+  {
+   "code": "CS1001",
+   "name": "Programlamaya Giriş I",
+   "day": 0,
+   "start": "16:00",
+   "end": "17:50",
+   "room": "A1-12 Sanal 1 (sanal derslik)",
+   "biweekly": false
+  },
+  {
+   "code": "PHYS1002",
+   "name": "Fizik II",
+   "day": 1,
+   "start": "14:00",
+   "end": "16:00",
+   "room": "A2-89/90 Amfi",
+   "biweekly": false
+  },
+  {
+   "code": "PHYS1002",
+   "name": "Fizik II",
+   "day": 2,
+   "start": "11:00",
+   "end": "12:00",
+   "room": "A2-89/90 Amfi",
+   "biweekly": false
+  },
+  {
+   "code": "MATH1001",
+   "name": "Matematik I",
+   "day": 3,
+   "start": "09:00",
+   "end": "11:00",
+   "room": "A2-89/90 Amfi",
+   "biweekly": false
+  },
+  {
+   "code": "PHYL1002",
+   "name": "Fizik II Laboratuvarı",
+   "day": 3,
+   "start": "09:00",
+   "end": "12:00",
+   "room": "AG-14/15/16 Fizik Lab",
+   "biweekly": true
+  },
+  {
+   "code": "PHYS1001",
+   "name": "Fizik I",
+   "day": 3,
+   "start": "11:00",
+   "end": "13:00",
+   "room": "A2-89/90 Amfi",
+   "biweekly": false
+  },
+  {
+   "code": "ENEN1001",
+   "name": "Mühendisler için İngilizce I",
+   "day": 3,
+   "start": "13:00",
+   "end": "16:00",
+   "room": "A1-04 / A1-05",
+   "biweekly": false
+  },
+  {
+   "code": "CS1001",
+   "name": "Programlamaya Giriş I",
+   "day": 3,
+   "start": "16:00",
+   "end": "16:50",
+   "room": "",
+   "biweekly": false
+  },
+  {
+   "code": "MATH1001",
+   "name": "Matematik I",
+   "day": 4,
+   "start": "09:00",
+   "end": "11:00",
+   "room": "A2-89/90 Amfi",
+   "biweekly": false
+  },
+  {
+   "code": "PHYS1001",
+   "name": "Fizik I",
+   "day": 4,
+   "start": "11:00",
+   "end": "12:00",
+   "room": "A2-89/90 Amfi",
+   "biweekly": false
+  },
+  {
+   "code": "CS1001",
+   "name": "Programlamaya Giriş I",
+   "day": 4,
+   "start": "14:00",
+   "end": "15:50",
+   "room": "",
+   "biweekly": false
+  }
+ ],
+ "courses": [
+  {
+   "code": "CS1001",
+   "name": "CS 1001 Introduction to Programming I",
+   "lms_id": 9421,
+   "instructor": "Aslı Bay",
+   "grading": "Quiz %10 · Lab %15 · Vize %30 · Final %45"
+  },
+  {
+   "code": "CS1011",
+   "name": "CS 1011 Intro to Computer Engineering and Ethics",
+   "lms_id": 9310,
+   "instructor": "Hilal Kazan",
+   "grading": "Ödev %15 · Vize %35 · Final %50"
+  },
+  {
+   "code": "ENEN1001",
+   "name": "ENEN 1001 English for Engineers",
+   "lms_id": 9247,
+   "instructor": "Şenol Sarı",
+   "grading": "Vize %40 · Final %40 · Speaking %10 · Teacher %10"
+  },
+  {
+   "code": "MATH1001",
+   "name": "MATH 1001 Calculus 1",
+   "lms_id": 9187,
+   "instructor": "Sevgi Şengül Ayan",
+   "grading": "Vize %50 · Final %50"
+  },
+  {
+   "code": "PHYS1001",
+   "name": "PHYS 1001 Physics I",
+   "lms_id": 9271,
+   "instructor": "Gençay Sevim",
+   "grading": "Vize %40 · Final %60"
+  },
+  {
+   "code": "PHYS1001B",
+   "name": "PHYS 1001 Physics I (Fatih Bay şubesi — materyal)",
+   "lms_id": 9624,
+   "instructor": "M. Fatih Bay",
+   "grading": "Vize %40 · Final %60"
+  },
+  {
+   "code": "PHYS1002",
+   "name": "PHYS 1002 Physics II",
+   "lms_id": 9572,
+   "instructor": "Murat Serhatlıoğlu",
+   "grading": "—"
+  },
+  {
+   "code": "PHYL1001",
+   "name": "Fizik I Laboratuvarı",
+   "lms_id": null,
+   "instructor": "",
+   "grading": "Lab"
+  },
+  {
+   "code": "PHYL1002",
+   "name": "Fizik II Laboratuvarı",
+   "lms_id": null,
+   "instructor": "",
+   "grading": "Lab"
+  }
+ ],
+ "syllabus": {
+  "CS1001": {
+   "1": "Introduction to computers and programming",
+   "2": "Data types, variables, input/output, casting",
+   "3": "Operators & conditionals (decision making)",
+   "4": "Chapter 4: Loops (while, for, range)",
+   "5": "Loops (devam) + functions'a giriş (tahmini)",
+   "6": "Functions (tahmini)",
+   "7": "Functions deep dive (tahmini)",
+   "8": "Strings + QUIZ 1 (Strings'e kadar)",
+   "9": "Strings & lists + MIDTERM (Lists'e kadar, %30)",
+   "10": "Lists",
+   "11": "Tuples",
+   "12": "Sets",
+   "13": "Dictionaries + QUIZ 2 (Dictionaries'e kadar)",
+   "14": "File I/O (persistence)",
+   "15": "Dönem sonu / final hazırlığı"
+  },
+  "MATH1001": {
+   "3": "Tangents and derivative, differentiation rules",
+   "4": "Applications of differentiation: max/min, mean value theorem",
+   "5": "Curve sketching, L'Hospital, optimization",
+   "6": "Area/distance, definite integrals, Fundamental Theorem of Calculus",
+   "7": "Area between curves, volume",
+   "8": "Area between curves, volume (devam)",
+   "9": "Integration techniques: substitution, by parts",
+   "10": "Midterm (syllabus W10) / integration techniques",
+   "11": "Trigonometric integrals, rational functions",
+   "12": "Improper integrals, applications",
+   "13": "Further applications of integration",
+   "14": "Further applications of integration",
+   "15": "Final tekrarı"
+  },
+  "PHYS1001": {
+   "3": "Motion in one dimension, kinematic equations, free fall",
+   "4": "Vectors: components, addition, scalar multiplication",
+   "5": "Motion in two dimensions, projectile",
+   "6": "Uniform circular motion, centripetal/tangential acceleration",
+   "7": "Laws of motion: Newton 1–2, force, mass",
+   "8": "Newton 3, friction — MIDTERM dönemi",
+   "9": "Circular motion, centripetal force, accelerated frames",
+   "10": "Energy: work, scalar product, variable force, spring",
+   "11": "Kinetic energy, work–energy theorem, potential energy",
+   "12": "Conservation of energy, power, linear momentum",
+   "13": "Collisions, center of mass",
+   "14": "Rotation of a rigid object",
+   "15": "Final tekrarı"
+  },
+  "ENEN1001": {
+   "3": "Evolution of engineering; instructional writing; past tense",
+   "4": "Descriptive paragraph",
+   "5": "Process writing; passive voice",
+   "6": "Space exploration; plagiarism; reflection paragraph",
+   "7": "Midterm practice (29 Ekim tatil)",
+   "8": "Midterm week (ders yok)",
+   "9": "Cause and effect paragraph",
+   "10": "Energy",
+   "11": "Problem–solution paragraph",
+   "12": "AI revolutionizing our world",
+   "13": "Space elevators",
+   "14": "Speaking task (group debates)",
+   "15": "Final exam practice"
+  },
+  "CS1011": {
+   "3": "Computing & computation: digital vs analog; switches, transistors, gates",
+   "4": "Basic gates, Boolean logic, truth tables",
+   "5": "Binary representation: 2's complement, ASCII, strings",
+   "6": "Von Neumann architecture: machine instructions, fetch–decode–execute",
+   "7": "Registers (MAR/MDR/IR/PC); assemblers, higher-level languages",
+   "8": "Vize dönemi",
+   "9": "Other components: BIOS, boot, MBR, OS",
+   "10": "Interrupts; virtual memory, physical/logical addresses",
+   "11": "Computer networks",
+   "12": "Limits of computing",
+   "13": "Computing and ethics",
+   "14": "Dönem sonu",
+   "15": "Final hazırlığı"
+  }
+ },
+ "semester_start": "2026-09-14",
+ "lab_start": "2026-10-19",
+ "calendar": {
+  "fall_midterm": [
+   "2026-10-31",
+   "2026-11-08"
+  ],
+  "fall_final": [
+   "2027-01-04",
+   "2027-01-17"
+  ],
+  "spring_start": "2027-02-22",
+  "spring_midterm": [
+   "2027-04-10",
+   "2027-04-18"
+  ],
+  "spring_final": [
+   "2027-06-05",
+   "2027-06-18"
+  ],
+  "holidays": [
+   "2026-10-29",
+   "2027-01-01",
+   "2027-03-08",
+   "2027-03-09",
+   "2027-03-10",
+   "2027-03-11",
+   "2027-04-23",
+   "2027-05-01",
+   "2027-05-15",
+   "2027-05-16",
+   "2027-05-17",
+   "2027-05-18",
+   "2027-05-19"
+  ]
+ },
+ "glossary": [
+  [
+   "Deep work / blok",
+   "Telefonsuz, bildirimsiz, tek işe odaklı 60–90 dakikalık çalışma. Plandaki her bootcamp satırı bir bloktur."
+  ],
+  [
+   "Lecture",
+   "Ders videosu. 'Lecture 3' = o kursun 3. dersi. Pasif izlenmez: 20 dakikada bir durdurup kendi cümlelerinle not alırsın."
+  ],
+  [
+   "Finger exercise",
+   "MIT'nin ders sonrası 5–10 dakikalık minik alıştırmaları; parmak ısıtma gibi."
+  ],
+  [
+   "Mikro egzersiz",
+   "5–15 satırlık, tek kavramı çalıştıran küçük program. '8 mikro egzersiz' = o gün 8 tane böyle program yazacaksın."
+  ],
+  [
+   "Problem set (PS)",
+   "Birkaç kavramı birleştiren 20–60 satırlık problemler listesi. 'Problem Set W2' bu programın kendi problem seti; 'MIT PS1' MIT'nin ödevi."
+  ],
+  [
+   "Trace / trace table",
+   "Kodu çalıştırmadan, satır satır kağıtta izleyip her adımda değişkenlerin değerini tabloya yazmak. Programcılığın en önemli alışkanlığı."
+  ],
+  [
+   "Retrieval practice",
+   "Not bakmadan hatırlamaya çalışmak: 'bu haftanın 5 kavramını yaz' gibi. Yeniden okumaktan çok daha etkili öğrenme yöntemi."
+  ],
+  [
+   "Spaced repetition",
+   "Bir konuyu öğrendikten 1 hafta, 1 ay sonra tekrar sormak. Bu yüzden her haftada önceki haftalardan sorular var."
+  ],
+  [
+   "Kod okuma",
+   "Başkasının yazdığı (ders) kodu satır satır okuyup her satırın ne yaptığını yorum olarak yazmak. Yazmak kadar önemli."
+  ],
+  [
+   "Debugging",
+   "Hata bulma. Plandaki 6 adım: belirti → tahmin (hipotez) → kanıt topla → asıl neden → en küçük düzeltme → doğrula."
+  ],
+  [
+   "Debugger",
+   "Programı satır satır durdurup değişkenleri gösteren araç (VS Code'da F5, C'de lldb). 'Breakpoint' = durma noktası."
+  ],
+  [
+   "Guided assignment",
+   "Adımları verilen kontrollü ödev: ne yapacağın belli, sen kodlarsın."
+  ],
+  [
+   "Semi-guided assignment",
+   "Şartname (ne istendiği) verilir, tasarım (nasıl yapılacağı) senden."
+  ],
+  [
+   "Independent project",
+   "Her şey senden: problem, tasarım, kod. Yalnızca son ayda."
+  ],
+  [
+   "Mastery Gate",
+   "Haftanın sonunda 'geçtim mi?' listesi. Hepsini işaretleyemiyorsan sonraki haftanın ilk iki bloğu tekrar olur; sıra değişmez."
+  ],
+  [
+   "Checkpoint",
+   "Her 4 haftada bir, kendine uyguladığın kapalı kitap sınav: kavram soruları + kod yazma + hata bulma + sesli anlatma. %75 altı → tekrar planı."
+  ],
+  [
+   "Weekly Review",
+   "Pazar 45 dakika: kaç saat çalıştım, kaç problem çözdüm, en zor 3 konu, açıklayamadığım konu, sürekli hatalarım, 1–5 puanlar."
+  ],
+  [
+   "Exam Mode",
+   "Vize/final haftalarında bootcamp'in günde 60 dakikaya indiği, üniversitenin öne geçtiği düzen."
+  ],
+  [
+   "Lab haftası",
+   "Fizik labının olduğu hafta; sayfadaki anahtarı açınca Pazartesi ve Perşembe blokları buna göre kayar."
+  ],
+  [
+   "US bloğu (university self-study)",
+   "Ders dışında üniversite için kendi çalışman: problem çözme, ödev, sınav tekrarı. Bootcamp saatine sayılmaz."
+  ],
+  [
+   "25 dakika kuralı",
+   "Bir problemde çözüme bakmadan en az 25 dakika uğraş. Baktıysan kapat, ertesi gün sıfırdan yaz."
+  ],
+  [
+   "Problem şablonu (4 soru)",
+   "Week 13'ten itibaren her çözümde: neden çalışıyor? maliyeti (complexity) ne? uç durum (edge case) ne? alternatif var mı?"
+  ],
+  [
+   "Decomposition",
+   "Büyük problemi küçük fonksiyonlara bölmek."
+  ],
+  [
+   "Abstraction",
+   "Bir parçayı kullanırken içini bilmek zorunda olmamak (print'in içini bilmeden kullanman gibi)."
+  ],
+  [
+   "Mental model",
+   "Bir kavramın kafandaki doğru resmi: 'değişken bir kutu değil, bir isim etiketidir' gibi. Plan sözdizimi (syntax) ezberi değil, bu resimleri kurmayı hedefler."
+  ],
+  [
+   "Big-O / complexity",
+   "Bir algoritmanın girdi büyüdükçe ne kadar yavaşladığının ölçüsü. O(n): iki kat veri, iki kat süre; O(n²): iki kat veri, dört kat süre."
+  ],
+  [
+   "Edge case",
+   "Uç durum: boş liste, sıfır, negatif sayı, çok büyük girdi. Hataların çoğu burada çıkar."
+  ],
+  [
+   "Invariant",
+   "Döngünün her turunda doğru kalan cümle; kodun doğru olduğunu göstermenin yolu."
+  ],
+  [
+   "Prerequisite",
+   "Ön koşul: bir konu, dayandığı konu öğrenilmeden verilmez. Planın sırası buna göre."
+  ],
+  [
+   "Toolchain",
+   "Kod yazıp çalıştırmak için gereken araç zinciri: editör, derleyici/yorumlayıcı, debugger, terminal."
+  ],
+  [
+   "ASan (AddressSanitizer)",
+   "C'de bellek hatalarını yakalayan araç; Apple Silicon Mac'te valgrind çalışmadığı için bunu kullanıyoruz."
+  ],
+  [
+   "Regression",
+   "Bir değişiklikten sonra eskiden çalışan şeyin bozulması. 'Regression test' bunu yakalayan test."
+  ],
+  [
+   "Refactoring",
+   "Kodun davranışını değiştirmeden yapısını iyileştirmek; ancak testler varken güvenlidir."
+  ],
+  [
+   "PR / code review",
+   "Değişikliği bir 'pull request' olarak açıp (kendine bile) kontrol listesiyle gözden geçirmek."
+  ],
+  [
+   "Deployment",
+   "Uygulamayı kendi bilgisayarından çıkarıp internette çalışan bir sunucuya koymak."
+  ],
+  [
+   "Capstone",
+   "Programın sonundaki bağımsız bitirme projesi: frontend + backend + veritabanı + testler + canlıya alma + savunma."
+  ]
+ ],
+ "camps": [
+  {
+   "c": 4,
+   "start": "2026-10-19",
+   "end": "2026-10-25",
+   "label": "Kamp Güz Vize 1/3",
+   "exam": "vize",
+   "examweek": false
+  },
+  {
+   "c": 5,
+   "start": "2026-10-26",
+   "end": "2026-11-01",
+   "label": "Kamp Güz Vize 2/3",
+   "exam": "vize",
+   "examweek": false
+  },
+  {
+   "c": 6,
+   "start": "2026-11-02",
+   "end": "2026-11-08",
+   "label": "Kamp Güz Vize 3/3",
+   "exam": "vize",
+   "examweek": true
+  },
+  {
+   "c": 13,
+   "start": "2026-12-21",
+   "end": "2026-12-27",
+   "label": "Kamp Güz Final 1/4",
+   "exam": "final",
+   "examweek": false
+  },
+  {
+   "c": 14,
+   "start": "2026-12-28",
+   "end": "2027-01-03",
+   "label": "Kamp Güz Final 2/4",
+   "exam": "final",
+   "examweek": false
+  },
+  {
+   "c": 15,
+   "start": "2027-01-04",
+   "end": "2027-01-10",
+   "label": "Kamp Güz Final 3/4",
+   "exam": "final",
+   "examweek": true
+  },
+  {
+   "c": 16,
+   "start": "2027-01-11",
+   "end": "2027-01-17",
+   "label": "Kamp Güz Final 4/4",
+   "exam": "final",
+   "examweek": true
+  },
+  {
+   "c": 27,
+   "start": "2027-03-29",
+   "end": "2027-04-04",
+   "label": "Kamp Bahar Vize 1/3",
+   "exam": "vize",
+   "examweek": false
+  },
+  {
+   "c": 28,
+   "start": "2027-04-05",
+   "end": "2027-04-11",
+   "label": "Kamp Bahar Vize 2/3",
+   "exam": "vize",
+   "examweek": false
+  },
+  {
+   "c": 29,
+   "start": "2027-04-12",
+   "end": "2027-04-18",
+   "label": "Kamp Bahar Vize 3/3",
+   "exam": "vize",
+   "examweek": true
+  },
+  {
+   "c": 35,
+   "start": "2027-05-24",
+   "end": "2027-05-30",
+   "label": "Kamp Bahar Final 1/4",
+   "exam": "final",
+   "examweek": false
+  },
+  {
+   "c": 36,
+   "start": "2027-05-31",
+   "end": "2027-06-06",
+   "label": "Kamp Bahar Final 2/4",
+   "exam": "final",
+   "examweek": false
+  },
+  {
+   "c": 37,
+   "start": "2027-06-07",
+   "end": "2027-06-13",
+   "label": "Kamp Bahar Final 3/4",
+   "exam": "final",
+   "examweek": true
+  },
+  {
+   "c": 38,
+   "start": "2027-06-14",
+   "end": "2027-06-20",
+   "label": "Kamp Bahar Final 4/4",
+   "exam": "final",
+   "examweek": true
+  }
+ ],
+ "videos": {
+  "MATH1001": {
+   "name": "BUders Boğaziçiliden Özel Ders — Calculus-1 (Analiz-1)",
+   "playlist": "https://www.youtube.com/playlist?list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C",
+   "why": "Limit'ten hacim hesabına kadar syllabus'un tamamını sırayla kapsar; kısa (5–30 dk) tek konulu videolar, milyonlarca izlenme; Türkiye'de üniversite calculus'unun standart kaynağı.",
+   "backup": [
+    "Kuzey Kampüs — Calculus 1 Sıfırdan Zirveye (Şahin Aksankur, 104 video)",
+    "https://www.youtube.com/playlist?list=PLQMBWHXZe7fkMKnPDahblrm7dAK8ejwZ0"
+   ]
+  },
+  "PHYS1001": {
+   "name": "Rehber Mühendis — Genel Fizik I: Mekanik",
+   "playlist": "https://www.youtube.com/playlist?list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt",
+   "why": "Serway sırasını izler, her konuda ayrı soru çözüm videoları ve PDF notlar; 4.9 milyon izlenme, 2026'da hâlâ güncelleniyor. Uzun (30–60 dk) ama sınav odaklı.",
+   "backup": [
+    "Mekanik Şeyler — Temel Fizik 1 (Serway, 34 kısa video, 2025–26)",
+    "https://www.youtube.com/playlist?list=PLIBTSzITCrl7JqobpiGg3lrzc2XVAomM4"
+   ]
+  },
+  "PHYS1002": {
+   "name": "Rehber Mühendis — Genel Fizik II: Elektrik & Manyetizma",
+   "playlist": "https://www.youtube.com/playlist?list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP",
+   "why": "Coulomb'dan Ampere yasasına Serway 23–31 sırası; Fizik I ile aynı anlatıcı (tutarlı notasyon). Faraday/indüksiyon için yedek kaynak.",
+   "backup": [
+    "Oğuz Kağan Köksal — Fizik II Elektrik ve Manyetizma (UZEM, 12 ders)",
+    "https://www.youtube.com/playlist?list=PLzqNwB_w9FUMx1H2LAYYse9j7M1oUo2br"
+   ]
+  },
+  "CS1011": {
+   "name": "Abdullah Erhan Akkaya — Bilgisayar Mühendisliğine Giriş",
+   "playlist": "https://www.youtube.com/playlist?list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk",
+   "why": "Brookshear 'Computer Science: An Overview' sırasını izler: veri depolama (bit, kapılar, ikili sayılar), veri işleme (CPU, makine dili, fetch–decode–execute), işletim sistemleri, ağ, algoritmalar — CS 1011 syllabus'uyla birebir örtüşen tek Türkçe kaynak.",
+   "backup": [
+    "Crash Course Computer Science (İngilizce, Türkçe altyazı seçilebilir, 40 video)",
+    "https://www.youtube.com/playlist?list=PLH2l6uzC4UEW0s7-KewFLBC1D0l6XRfye"
+   ]
+  },
+  "ENEN1001": {
+   "name": "Hüseyin Demirtaş ile İngilizce — Essay / Writing Dersleri",
+   "playlist": "https://www.youtube.com/playlist?list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9",
+   "why": "Türkiye'nin en çok izlenen İngilizce öğretmeni; paragraf türleri (process, cause–effect, problem–solution, compare–contrast), thesis, cümle kurma ve hata düzeltme videoları ENEN kitapçığının yazma bölümleriyle örtüşür.",
+   "backup": [
+    "Purdue OWL — Academic Writing (İngilizce, yazılı referans)",
+    "https://owl.purdue.edu/owl/general_writing/academic_writing/index.html"
+   ]
+  }
+ },
+ "video_map": {
+  "MATH1001": {
+   "1": [],
+   "2": [
+    [
+     "Limit Nedir?",
+     "https://www.youtube.com/watch?v=x5gre8Pf-ZY&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=7"
+    ],
+    [
+     "Bir Noktada Limit Olma Şartı",
+     "https://www.youtube.com/watch?v=dsr-1Z268fA&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=8"
+    ],
+    [
+     "Çarpanlara Ayırma ile Belirsizlikler",
+     "https://www.youtube.com/watch?v=v_vYqDchk7M&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=12"
+    ],
+    [
+     "Trigonometrik Belirsizlikler",
+     "https://www.youtube.com/watch?v=dPL3nBb7EPI&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=14"
+    ],
+    [
+     "Sıkıştırma Teoremi",
+     "https://www.youtube.com/watch?v=3tvtw-6lFAo&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=15"
+    ],
+    [
+     "Sonsuza Giden Limit Kuralları",
+     "https://www.youtube.com/watch?v=L_g1oV4WN7Y&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=17"
+    ]
+   ],
+   "3": [
+    [
+     "Türevin Var Olma Şartları",
+     "https://www.youtube.com/watch?v=3fEn64MDM1c&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=28"
+    ],
+    [
+     "Türevin Tanım Kuralları",
+     "https://www.youtube.com/watch?v=Qa8A0qjh27Y&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=29"
+    ],
+    [
+     "Türev Kuralları (53 dk)",
+     "https://www.youtube.com/watch?v=9xzVkoNEfiw&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=30"
+    ],
+    [
+     "Çarpım ve Bölüm Türevi",
+     "https://www.youtube.com/watch?v=A2HKauJpFkU&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=31"
+    ],
+    [
+     "Zincir Kuralı",
+     "https://www.youtube.com/watch?v=bc3SIRH51rs&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=34"
+    ],
+    [
+     "Kapalı Fonksiyon Türevi",
+     "https://www.youtube.com/watch?v=CREPsKSV5QE&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=38"
+    ]
+   ],
+   "4": [
+    [
+     "Ortalama Değer Teoremi",
+     "https://www.youtube.com/watch?v=5LkxLs8MiMs&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=39"
+    ],
+    [
+     "Rolle Teoremi",
+     "https://www.youtube.com/watch?v=RwQAWifpimA&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=40"
+    ],
+    [
+     "1. Türevin Yorumu",
+     "https://www.youtube.com/watch?v=JgpN-A2LFsw&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=50"
+    ],
+    [
+     "Yerel/Mutlak Maks-Min",
+     "https://www.youtube.com/watch?v=ukH48VtJ9og&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=52"
+    ],
+    [
+     "Aralıkta Mutlak Maks/Min",
+     "https://www.youtube.com/watch?v=Sjh9mPrO9ok&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=53"
+    ],
+    [
+     "2. Türev Testi",
+     "https://www.youtube.com/watch?v=sJLPmw5bjfg&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=54"
+    ]
+   ],
+   "5": [
+    [
+     "L'Hospital Kuralı",
+     "https://www.youtube.com/watch?v=h1iQlw0OOjc&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=43"
+    ],
+    [
+     "0/0 L'Hospital",
+     "https://www.youtube.com/watch?v=0sQ8fnYR2UY&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=44"
+    ],
+    [
+     "∞/∞ L'Hospital",
+     "https://www.youtube.com/watch?v=lvr7OUbLWQs&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=45"
+    ],
+    [
+     "Optimizasyon Problemleri",
+     "https://www.youtube.com/watch?v=q7JTh2eOYlo&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=56"
+    ],
+    [
+     "Optimizasyon Örneği-1",
+     "https://www.youtube.com/watch?v=3ItuAbdU--4&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=57"
+    ],
+    [
+     "Asimptotlar",
+     "https://www.youtube.com/watch?v=OfdZ-eGkY6I&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=59"
+    ]
+   ],
+   "6": [
+    [
+     "İntegral Temel Bilgiler",
+     "https://www.youtube.com/watch?v=IiFc9w127Kw&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=67"
+    ],
+    [
+     "İntegral Alma Kuralları (49 dk)",
+     "https://www.youtube.com/watch?v=y-vBcb6k_vk&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=68"
+    ],
+    [
+     "Belirli İntegral",
+     "https://www.youtube.com/watch?v=FhKnxSdSUko&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=88"
+    ],
+    [
+     "Belirli İntegral Özellikleri",
+     "https://www.youtube.com/watch?v=xQNMfOPbClY&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=89"
+    ],
+    [
+     "Belirli İntegralin Türevi (FTC)",
+     "https://www.youtube.com/watch?v=e_-ww29CRuc&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=92"
+    ]
+   ],
+   "7": [
+    [
+     "İntegralde Alan Çeşitleri",
+     "https://www.youtube.com/watch?v=TPj9armytgI&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=97"
+    ],
+    [
+     "x-ekseni ile Alan",
+     "https://www.youtube.com/watch?v=bDa3ELie0LE&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=99"
+    ],
+    [
+     "y-ekseni ile Alan",
+     "https://www.youtube.com/watch?v=nf3FL2j-tRs&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=100"
+    ],
+    [
+     "İki Grafik Arasında Alan",
+     "https://www.youtube.com/watch?v=grXKTgICcn4&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=101"
+    ],
+    [
+     "Alan Örnek Sorular",
+     "https://www.youtube.com/watch?v=nezL-q_uwy0&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=102"
+    ]
+   ],
+   "8": [
+    [
+     "Hacim Hesaplama Çeşitleri",
+     "https://www.youtube.com/watch?v=BTr8DYO0Kz0&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=107"
+    ],
+    [
+     "Disk/Washer (x-ekseni)",
+     "https://www.youtube.com/watch?v=Zter8dFE3hY&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=108"
+    ],
+    [
+     "Disk/Washer (y-ekseni)",
+     "https://www.youtube.com/watch?v=p_39zZkbOHw&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=109"
+    ],
+    [
+     "Shell Metodu (y)",
+     "https://www.youtube.com/watch?v=I7PVgFLsKeg&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=114"
+    ],
+    [
+     "Hacim Örnek Soru-1",
+     "https://www.youtube.com/watch?v=U9-rtJ227UY&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=116"
+    ]
+   ],
+   "9": [
+    [
+     "u Substitution",
+     "https://www.youtube.com/watch?v=vSXy0RvJh0g&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=70"
+    ],
+    [
+     "Integration by Parts",
+     "https://www.youtube.com/watch?v=1gQpfwapdA8&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=71"
+    ],
+    [
+     "Değişken Değiştirme + Kısmi İntegral",
+     "https://www.youtube.com/watch?v=RpkURJPlVys&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=83"
+    ],
+    [
+     "İntegral Örnek Sorular-1",
+     "https://www.youtube.com/watch?v=RBIEtJZX970&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=81"
+    ]
+   ],
+   "10": [
+    [
+     "Trigonometrik Dönüşüm (1)",
+     "https://www.youtube.com/watch?v=SlGBLYpyVno&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=74"
+    ],
+    [
+     "Trigonometrik Dönüşüm (2)",
+     "https://www.youtube.com/watch?v=heAb_UOiN9g&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=75"
+    ],
+    [
+     "Ters Trigonometrik Dönüşüm",
+     "https://www.youtube.com/watch?v=3SqzFdNFX7o&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=80"
+    ],
+    [
+     "İntegral Örnek Sorular-2",
+     "https://www.youtube.com/watch?v=KR4inyu5mp0&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=82"
+    ]
+   ],
+   "11": [
+    [
+     "Basit Kesirlere Ayırma",
+     "https://www.youtube.com/watch?v=jMapEaADrXQ&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=73"
+    ],
+    [
+     "Polinom Bölmesi ile İntegral",
+     "https://www.youtube.com/watch?v=5J3f_08mbOE&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=72"
+    ],
+    [
+     "Trigonometrik Dönüşüm (1)",
+     "https://www.youtube.com/watch?v=SlGBLYpyVno&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=74"
+    ],
+    [
+     "Trigonometrik Dönüşüm (2)",
+     "https://www.youtube.com/watch?v=heAb_UOiN9g&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=75"
+    ]
+   ],
+   "12": [
+    [
+     "Genelleştirilmiş İntegral Nedir?",
+     "https://www.youtube.com/watch?v=B5HtvsHYYBk&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=103"
+    ],
+    [
+     "Sınırda Sonsuz İçeren",
+     "https://www.youtube.com/watch?v=8c5oRJQ8eoM&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=104"
+    ],
+    [
+     "Sınırda Tanımsızlık İçeren",
+     "https://www.youtube.com/watch?v=WYT1-Ixydr4&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=105"
+    ],
+    [
+     "Genelleştirilmiş İntegral Örnekleri",
+     "https://www.youtube.com/watch?v=yQESHBfIgz8&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=106"
+    ]
+   ],
+   "13": [
+    [
+     "Yay Uzunluğu",
+     "https://www.youtube.com/watch?v=pw8bRvZ6_Mc&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=120"
+    ],
+    [
+     "İntegral ile Ortalama Değer",
+     "https://www.youtube.com/watch?v=Nbgz1o7VhFA&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=122"
+    ],
+    [
+     "Hacim Örnek Soru-2",
+     "https://www.youtube.com/watch?v=Y2kc6x5aEws&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=117"
+    ]
+   ],
+   "14": [
+    [
+     "Alan Örnek Sorular",
+     "https://www.youtube.com/watch?v=nezL-q_uwy0&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=102"
+    ],
+    [
+     "Hacim Örnek Soru-1",
+     "https://www.youtube.com/watch?v=U9-rtJ227UY&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=116"
+    ],
+    [
+     "Hacim Örnek Soru-2",
+     "https://www.youtube.com/watch?v=Y2kc6x5aEws&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=117"
+    ],
+    [
+     "İntegral Örnek Sorular-2",
+     "https://www.youtube.com/watch?v=KR4inyu5mp0&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=82"
+    ]
+   ],
+   "15": [
+    [
+     "Türev Kuralları (53 dk)",
+     "https://www.youtube.com/watch?v=9xzVkoNEfiw&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=30"
+    ],
+    [
+     "Curve Sketching (44 dk)",
+     "https://www.youtube.com/watch?v=KVvx5ufL7m8&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=63"
+    ],
+    [
+     "İntegral Alma Kuralları (49 dk)",
+     "https://www.youtube.com/watch?v=y-vBcb6k_vk&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=68"
+    ],
+    [
+     "Belirli İntegralin Türevi (FTC)",
+     "https://www.youtube.com/watch?v=e_-ww29CRuc&list=PLcNWqzWzYG2v5_R_uPyLRzGXSoYgjfd8C&index=92"
+    ]
+   ]
+  },
+  "PHYS1001": {
+   "1": [
+    [
+     "Fizik ve Ölçme | Giriş",
+     "https://www.youtube.com/watch?v=g9PUcmKRMnY&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=3"
+    ],
+    [
+     "Fiziksel Büyüklükler & Birim Dönüşümleri",
+     "https://www.youtube.com/watch?v=Zsm-souyRb8&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=4"
+    ],
+    [
+     "Anlamlı Rakamlar",
+     "https://www.youtube.com/watch?v=95KY3QT9R30&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=5"
+    ]
+   ],
+   "2": [
+    [
+     "Fizik ve Ölçme | Giriş",
+     "https://www.youtube.com/watch?v=g9PUcmKRMnY&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=3"
+    ],
+    [
+     "Fiziksel Büyüklükler & Birim Dönüşümleri",
+     "https://www.youtube.com/watch?v=Zsm-souyRb8&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=4"
+    ],
+    [
+     "Anlamlı Rakamlar",
+     "https://www.youtube.com/watch?v=95KY3QT9R30&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=5"
+    ],
+    [
+     "+PDF Vektörler – Vektörel İşlemler",
+     "https://www.youtube.com/watch?v=Rv9kWFGpMsw&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=6"
+    ]
+   ],
+   "3": [
+    [
+     "+PDF Bir Boyutta Hareket | Giriş",
+     "https://www.youtube.com/watch?v=klZvjMmDAkw&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=14"
+    ],
+    [
+     "Konum, Yer Değiştirme, Hız",
+     "https://www.youtube.com/watch?v=xu-idcRWfWE&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=15"
+    ],
+    [
+     "Ani Hız, İvme, Hareket Grafikleri",
+     "https://www.youtube.com/watch?v=nst34DFBRbs&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=16"
+    ],
+    [
+     "Bir Boyutta Hareket Soru-1",
+     "https://www.youtube.com/watch?v=VvRLtujVeNg&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=17"
+    ],
+    [
+     "Sabit İvmeli Hareket Denklemleri",
+     "https://www.youtube.com/watch?v=uJodWQ73RE0&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=21"
+    ],
+    [
+     "Sabit İvmeli Hareket Problem-1",
+     "https://www.youtube.com/watch?v=BmF1oLPnrB0&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=22"
+    ]
+   ],
+   "4": [
+    [
+     "+PDF Vektörler – Vektörel İşlemler",
+     "https://www.youtube.com/watch?v=Rv9kWFGpMsw&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=6"
+    ],
+    [
+     "Vektörlerde Bileşenlere Ayırma",
+     "https://www.youtube.com/watch?v=et7SAe71UI0&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=9"
+    ],
+    [
+     "Skaler Çarpım",
+     "https://www.youtube.com/watch?v=Jn68kIjVWsw&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=10"
+    ],
+    [
+     "Vektörel Çarpım",
+     "https://www.youtube.com/watch?v=yJjooa-i9bA&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=11"
+    ],
+    [
+     "Vektörler Soru Çözümü-1",
+     "https://www.youtube.com/watch?v=nbMGDoSeCN0&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=12"
+    ],
+    [
+     "Bir Boyutta Hareket Genel Özet",
+     "https://www.youtube.com/watch?v=JBX6126yU58&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=29"
+    ]
+   ],
+   "5": [
+    [
+     "İki Boyutta Sabit İvmeli Hareket",
+     "https://www.youtube.com/watch?v=_iez44u2M2Y&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=33"
+    ],
+    [
+     "Eğik Atış ve Çeşitleri (67 dk)",
+     "https://www.youtube.com/watch?v=kS8ujPz-P4Q&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=34"
+    ],
+    [
+     "Eğik Atış Soru Çözümü",
+     "https://www.youtube.com/watch?v=CbIyrAODRdQ&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=37"
+    ]
+   ],
+   "6": [
+    [
+     "Düzgün Dairesel Hareket, Teğetsel/Radyal İvme",
+     "https://www.youtube.com/watch?v=1e1c4MHYNDs&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=35"
+    ],
+    [
+     "Bağıl Hız, Bölüm Tekrarı",
+     "https://www.youtube.com/watch?v=qYyM9dbs49s&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=36"
+    ],
+    [
+     "Düzgün Dairesel Hareket-1",
+     "https://www.youtube.com/watch?v=qj_AZi5_Qmc&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=64"
+    ],
+    [
+     "Dairesel Hareket Soru-1",
+     "https://www.youtube.com/watch?v=f4qvfczVpzk&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=65"
+    ]
+   ],
+   "7": [
+    [
+     "Dinamik: Kuvvet ve Hareket Kanunları Giriş",
+     "https://www.youtube.com/watch?v=XSpAKhJ8URo&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=48"
+    ],
+    [
+     "Newton'un Hareket Yasaları",
+     "https://www.youtube.com/watch?v=K7CVC5eALpA&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=49"
+    ],
+    [
+     "Newton Yasaları Örnek Soru",
+     "https://www.youtube.com/watch?v=CwefPp3PzA8&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=50"
+    ],
+    [
+     "Yerçekimi ve Normal Kuvveti",
+     "https://www.youtube.com/watch?v=TvjOrxs5ixs&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=52"
+    ],
+    [
+     "Dinamik Örnek Soru-1",
+     "https://www.youtube.com/watch?v=fNCDztJbXS8&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=55"
+    ]
+   ],
+   "8": [
+    [
+     "Sürtünme Kuvveti ve FBD Çizimi",
+     "https://www.youtube.com/watch?v=egsr8IDW-kY&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=54"
+    ],
+    [
+     "Dinamik Örnek Soru-2",
+     "https://www.youtube.com/watch?v=E-ZWUNnrOkU&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=56"
+    ],
+    [
+     "Dairesel Hareket Newton Yasaları",
+     "https://www.youtube.com/watch?v=uAzhtqQL7QI&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=66"
+    ],
+    [
+     "Dairesel Hareket Soru-2",
+     "https://www.youtube.com/watch?v=L1LrnP2QFoA&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=67"
+    ],
+    [
+     "Genel Fizik 1 Ara Sınav Çalışması (86 dk)",
+     "https://www.youtube.com/watch?v=QrUtfRWq8WU&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=71"
+    ]
+   ],
+   "9": [
+    [
+     "Düzgün Dairesel Hareket-1",
+     "https://www.youtube.com/watch?v=qj_AZi5_Qmc&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=64"
+    ],
+    [
+     "Dairesel Hareket Newton Yasaları",
+     "https://www.youtube.com/watch?v=uAzhtqQL7QI&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=66"
+    ],
+    [
+     "Dairesel Hareket Soru-2",
+     "https://www.youtube.com/watch?v=L1LrnP2QFoA&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=67"
+    ]
+   ],
+   "10": [
+    [
+     "İş ve Enerji",
+     "https://www.youtube.com/watch?v=qRwrFILagLw&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=72"
+    ],
+    [
+     "Sabit Kuvvetin İşi Soru-1",
+     "https://www.youtube.com/watch?v=-aSA7rC430Y&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=73"
+    ],
+    [
+     "Değişken Kuvvetin İşi",
+     "https://www.youtube.com/watch?v=nK97OauFgvM&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=75"
+    ],
+    [
+     "Yayın Yaptığı İş",
+     "https://www.youtube.com/watch?v=sbHsN_RSO9c&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=78"
+    ]
+   ],
+   "11": [
+    [
+     "Kinetik Enerji ve İş–KE İlişkisi",
+     "https://www.youtube.com/watch?v=xiyMBdn6hgE&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=80"
+    ],
+    [
+     "İş Enerji Örnek Soru-1",
+     "https://www.youtube.com/watch?v=GbihI4d8oxM&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=81"
+    ],
+    [
+     "İş-Güç-Enerji Örnek Soru-2",
+     "https://www.youtube.com/watch?v=nfIfFRQZo7E&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=82"
+    ],
+    [
+     "Sürtünmeli Ortamda KE ve Güç",
+     "https://www.youtube.com/watch?v=CXKo5f8yJd4&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=83"
+    ]
+   ],
+   "12": [
+    [
+     "Potansiyel Enerji (Çekim & Esneklik)",
+     "https://www.youtube.com/watch?v=QCWZV1UEojg&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=86"
+    ],
+    [
+     "İş-Güç-Enerji Örnek Soru-4",
+     "https://www.youtube.com/watch?v=YqrxYweNuFw&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=87"
+    ],
+    [
+     "Tekrar: Potansiyel Enerji & Enerji Korunumu",
+     "https://www.youtube.com/watch?v=VEtgp_NKHrA&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=94"
+    ],
+    [
+     "Doğrusal Momentum ve Korunumu",
+     "https://www.youtube.com/watch?v=JBM22MEpXro&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=95"
+    ],
+    [
+     "İtme ve Momentum",
+     "https://www.youtube.com/watch?v=2dz34pbXiT0&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=96"
+    ]
+   ],
+   "13": [
+    [
+     "Momentum & Çarpışmalar",
+     "https://www.youtube.com/watch?v=MO8wWsFHayo&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=97"
+    ],
+    [
+     "Çarpışma Çeşitleri",
+     "https://www.youtube.com/watch?v=ojtLlNkkOsQ&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=98"
+    ],
+    [
+     "Çarpışmalar Soru Çözümü",
+     "https://www.youtube.com/watch?v=X30yAHOMT1k&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=99"
+    ],
+    [
+     "İtme-Momentum Örnek Soru-1",
+     "https://www.youtube.com/watch?v=CGQ0La4X5iY&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=100"
+    ]
+   ],
+   "14": [],
+   "15": [
+    [
+     "Genel Fizik 1 Ara Sınav Çalışması (86 dk)",
+     "https://www.youtube.com/watch?v=QrUtfRWq8WU&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=71"
+    ],
+    [
+     "Tekrar: Potansiyel Enerji & Enerji Korunumu",
+     "https://www.youtube.com/watch?v=VEtgp_NKHrA&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=94"
+    ],
+    [
+     "Çarpışmalar Soru Çözümü",
+     "https://www.youtube.com/watch?v=X30yAHOMT1k&list=PLAMR0zvBTS1O-uYk0Tg1MAReOBwkHbLAt&index=99"
+    ]
+   ]
+  },
+  "PHYS1002": {
+   "1": [],
+   "2": [
+    [
+     "Elektrik Alan Giriş | Yüklerin Özellikleri",
+     "https://www.youtube.com/watch?v=7zgQb55RNtE&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=1"
+    ],
+    [
+     "İletken ve Yalıtkan",
+     "https://www.youtube.com/watch?v=bzAqEr492mM&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=2"
+    ],
+    [
+     "Coulomb Yasası",
+     "https://www.youtube.com/watch?v=M27Py8rS6S0&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=3"
+    ],
+    [
+     "Coulomb Örnek-1",
+     "https://www.youtube.com/watch?v=xbukof8G6x0&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=4"
+    ]
+   ],
+   "3": [
+    [
+     "Coulomb Bileşke Kuvvet Örnek-3",
+     "https://www.youtube.com/watch?v=JNPThAILxGU&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=6"
+    ],
+    [
+     "Noktasal Yükün Elektrik Alanı",
+     "https://www.youtube.com/watch?v=JlrUfVxaI0g&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=7"
+    ],
+    [
+     "Sürekli Yüklerde Elektrik Alan",
+     "https://www.youtube.com/watch?v=SUceExZRkqg&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=9"
+    ],
+    [
+     "Alan Çizgileri | Alanda Parçacık Hareketi",
+     "https://www.youtube.com/watch?v=81sZSJrrZ68&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=10"
+    ],
+    [
+     "Elektrik Alan Soru Çözümü (61 dk)",
+     "https://www.youtube.com/watch?v=grn21KRoQi4&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=11"
+    ]
+   ],
+   "4": [
+    [
+     "Elektrik Akı & Gauss Yasası",
+     "https://www.youtube.com/watch?v=vQoGOzPN16w&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=13"
+    ],
+    [
+     "Gauss Yasası Uygulamaları",
+     "https://www.youtube.com/watch?v=M_y2dH_sDt8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=14"
+    ]
+   ],
+   "5": [
+    [
+     "Elektrik Potansiyel Fark/Enerji",
+     "https://www.youtube.com/watch?v=6-9DjW33Ed4&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=15"
+    ],
+    [
+     "Noktasal Yükün Potansiyeli",
+     "https://www.youtube.com/watch?v=DWQDY0DIYo8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=16"
+    ],
+    [
+     "Potansiyel Farkla Alan Bulma",
+     "https://www.youtube.com/watch?v=AC_tn8wQ6P8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=17"
+    ],
+    [
+     "Sürekli Yüklerin Potansiyeli",
+     "https://www.youtube.com/watch?v=dHuidQ6Kp1Y&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=18"
+    ]
+   ],
+   "6": [
+    [
+     "Kondansatör",
+     "https://www.youtube.com/watch?v=PYsoArhn1uU&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=20"
+    ],
+    [
+     "Silindirik ve Küresel Kondansatör",
+     "https://www.youtube.com/watch?v=hUj0U8bSjLM&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=21"
+    ],
+    [
+     "Dielektrikli Kondansatör & Enerji",
+     "https://www.youtube.com/watch?v=guqgpy0cszU&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=22"
+    ],
+    [
+     "Kondansatörlerin Bağlanması",
+     "https://www.youtube.com/watch?v=2K6a_CW5L5w&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=23"
+    ]
+   ],
+   "7": [
+    [
+     "Elektrik Akımı",
+     "https://www.youtube.com/watch?v=b5JlQv1pT6o&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=24"
+    ],
+    [
+     "Direnç & Ohm Kanunu",
+     "https://www.youtube.com/watch?v=xJsQa3dWBOk&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=25"
+    ],
+    [
+     "Direnç-Sıcaklık & Güç",
+     "https://www.youtube.com/watch?v=4nfqiOdtnL4&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=26"
+    ]
+   ],
+   "8": [
+    [
+     "Elektrik Alan Soru Çözümü (61 dk)",
+     "https://www.youtube.com/watch?v=grn21KRoQi4&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=11"
+    ],
+    [
+     "Gauss Yasası Uygulamaları",
+     "https://www.youtube.com/watch?v=M_y2dH_sDt8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=14"
+    ],
+    [
+     "Kondansatörlerin Bağlanması",
+     "https://www.youtube.com/watch?v=2K6a_CW5L5w&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=23"
+    ]
+   ],
+   "9": [
+    [
+     "DC Devreler – EMK",
+     "https://www.youtube.com/watch?v=SH4NjjHDzJE&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=27"
+    ],
+    [
+     "Seri ve Paralel Dirençler",
+     "https://www.youtube.com/watch?v=kJWxWHyorH4&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=28"
+    ],
+    [
+     "Eşdeğer Direnç",
+     "https://www.youtube.com/watch?v=cVQmvHFR2J4&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=30"
+    ],
+    [
+     "Kirchhoff Kuralları",
+     "https://www.youtube.com/watch?v=gHg8Zi2MapM&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=31"
+    ]
+   ],
+   "10": [
+    [
+     "RC Devreleri – Yüklenme",
+     "https://www.youtube.com/watch?v=CELyLoaf4ao&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=32"
+    ],
+    [
+     "RC Devreleri – Boşalma",
+     "https://www.youtube.com/watch?v=dAlYx6lBFrM&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=33"
+    ],
+    [
+     "Manyetik Alan",
+     "https://www.youtube.com/watch?v=TlfsFpZEaQ8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=34"
+    ],
+    [
+     "Manyetik Kuvvet",
+     "https://www.youtube.com/watch?v=Mcx5rNuJCfg&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=35"
+    ]
+   ],
+   "11": [
+    [
+     "Akım Taşıyan Telde Manyetik Kuvvet",
+     "https://www.youtube.com/watch?v=MQOXHqyBMus&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=36"
+    ],
+    [
+     "Manyetik Alanda Tork",
+     "https://www.youtube.com/watch?v=d08lv96uK5Y&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=37"
+    ],
+    [
+     "Manyetik Alanda Hareket",
+     "https://www.youtube.com/watch?v=OSvEoj6DdvA&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=38"
+    ],
+    [
+     "Biot–Savart Yasası",
+     "https://www.youtube.com/watch?v=UPzCbYZLIOE&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=39"
+    ]
+   ],
+   "12": [
+    [
+     "Biot–Savart Düz Tel",
+     "https://www.youtube.com/watch?v=pBhcsCPulJI&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=40"
+    ],
+    [
+     "Ampere Yasası-1",
+     "https://www.youtube.com/watch?v=2Cmkty4Rm1U&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=42"
+    ],
+    [
+     "Ampere Örnek",
+     "https://www.youtube.com/watch?v=M4_5Qxy5G1w&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=43"
+    ],
+    [
+     "Manyetik Akı",
+     "https://www.youtube.com/watch?v=aUjg4II2TR0&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=44"
+    ]
+   ],
+   "13": [
+    [
+     "Manyetik Akı",
+     "https://www.youtube.com/watch?v=aUjg4II2TR0&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=44"
+    ]
+   ],
+   "14": [
+    [
+     "Kirchhoff Kuralları",
+     "https://www.youtube.com/watch?v=gHg8Zi2MapM&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=31"
+    ],
+    [
+     "Manyetik Kuvvet",
+     "https://www.youtube.com/watch?v=Mcx5rNuJCfg&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=35"
+    ],
+    [
+     "Ampere Yasası-1",
+     "https://www.youtube.com/watch?v=2Cmkty4Rm1U&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=42"
+    ]
+   ],
+   "15": [
+    [
+     "Gauss Yasası Uygulamaları",
+     "https://www.youtube.com/watch?v=M_y2dH_sDt8&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=14"
+    ],
+    [
+     "Kondansatörlerin Bağlanması",
+     "https://www.youtube.com/watch?v=2K6a_CW5L5w&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=23"
+    ],
+    [
+     "Kirchhoff Kuralları",
+     "https://www.youtube.com/watch?v=gHg8Zi2MapM&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=31"
+    ],
+    [
+     "Biot–Savart Yasası",
+     "https://www.youtube.com/watch?v=UPzCbYZLIOE&list=PLAMR0zvBTS1PJ73Nn4nSGy9-m4rPeWhIP&index=39"
+    ]
+   ]
+  },
+  "CS1011": {
+   "1": [],
+   "2": [
+    [
+     "01 Veri Depolama #1 (bit, kapılar, Boolean)",
+     "https://www.youtube.com/watch?v=0ZXIx0A_eSY&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=1"
+    ],
+    [
+     "01 Veri Depolama #2 (bellek, ikili sayılar)",
+     "https://www.youtube.com/watch?v=j09FgdymP48&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=2"
+    ]
+   ],
+   "3": [
+    [
+     "01 Veri Depolama #1 (bit, kapılar, Boolean)",
+     "https://www.youtube.com/watch?v=0ZXIx0A_eSY&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=1"
+    ],
+    [
+     "01 Veri Depolama #2 (bellek, ikili sayılar)",
+     "https://www.youtube.com/watch?v=j09FgdymP48&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=2"
+    ]
+   ],
+   "4": [
+    [
+     "01 Veri Depolama #2 (bellek, ikili sayılar)",
+     "https://www.youtube.com/watch?v=j09FgdymP48&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=2"
+    ],
+    [
+     "01 Veri Depolama #3 (2'ye tümleyen, ASCII)",
+     "https://www.youtube.com/watch?v=RAB6I8wzDkI&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=3"
+    ]
+   ],
+   "5": [
+    [
+     "01 Veri Depolama #3 (2'ye tümleyen, ASCII)",
+     "https://www.youtube.com/watch?v=RAB6I8wzDkI&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=3"
+    ],
+    [
+     "01 Veri Depolama #4",
+     "https://www.youtube.com/watch?v=JULi0Io9-30&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=4"
+    ]
+   ],
+   "6": [
+    [
+     "02 Veri İşleme #1 (CPU, makine dili)",
+     "https://www.youtube.com/watch?v=ToWKCcA-Y4Q&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=6"
+    ],
+    [
+     "02 Veri İşleme #2 (fetch–decode–execute)",
+     "https://www.youtube.com/watch?v=_PLmTK6Jk_8&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=7"
+    ]
+   ],
+   "7": [
+    [
+     "02 Veri İşleme #1 (CPU, makine dili)",
+     "https://www.youtube.com/watch?v=ToWKCcA-Y4Q&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=6"
+    ],
+    [
+     "02 Veri İşleme #2 (fetch–decode–execute)",
+     "https://www.youtube.com/watch?v=_PLmTK6Jk_8&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=7"
+    ],
+    [
+     "01 Veri Depolama #5",
+     "https://www.youtube.com/watch?v=o85E6gejm80&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=5"
+    ]
+   ],
+   "8": [
+    [
+     "01 Veri Depolama #1 (bit, kapılar, Boolean)",
+     "https://www.youtube.com/watch?v=0ZXIx0A_eSY&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=1"
+    ],
+    [
+     "01 Veri Depolama #2 (bellek, ikili sayılar)",
+     "https://www.youtube.com/watch?v=j09FgdymP48&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=2"
+    ],
+    [
+     "01 Veri Depolama #3 (2'ye tümleyen, ASCII)",
+     "https://www.youtube.com/watch?v=RAB6I8wzDkI&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=3"
+    ],
+    [
+     "02 Veri İşleme #1 (CPU, makine dili)",
+     "https://www.youtube.com/watch?v=ToWKCcA-Y4Q&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=6"
+    ],
+    [
+     "02 Veri İşleme #2 (fetch–decode–execute)",
+     "https://www.youtube.com/watch?v=_PLmTK6Jk_8&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=7"
+    ]
+   ],
+   "9": [
+    [
+     "03 İşletim Sistemleri",
+     "https://www.youtube.com/watch?v=hany6tr18dE&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=8"
+    ]
+   ],
+   "10": [
+    [
+     "03 İşletim Sistemleri",
+     "https://www.youtube.com/watch?v=hany6tr18dE&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=8"
+    ]
+   ],
+   "11": [
+    [
+     "04 Ağ ve İnternet #1",
+     "https://www.youtube.com/watch?v=YW9OJtmFlog&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=9"
+    ],
+    [
+     "04 Ağ ve İnternet #2",
+     "https://www.youtube.com/watch?v=8XaYdwcN2Eg&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=10"
+    ]
+   ],
+   "12": [
+    [
+     "04 Ağ ve İnternet #3",
+     "https://www.youtube.com/watch?v=6ltHTG7zU8M&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=11"
+    ],
+    [
+     "04 Ağ ve İnternet #4",
+     "https://www.youtube.com/watch?v=VgaG2H_Ttf8&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=12"
+    ],
+    [
+     "05 Algoritmalar #1",
+     "https://www.youtube.com/watch?v=RHtbOe3dLCc&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=13"
+    ]
+   ],
+   "13": [
+    [
+     "07 Bilgisayar ve Yazılım Mühendisliği #1",
+     "https://www.youtube.com/watch?v=o2gYBhG_1wA&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=21"
+    ],
+    [
+     "07 Bilgisayar ve Yazılım Mühendisliği #2",
+     "https://www.youtube.com/watch?v=F7yCEmWQFkQ&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=22"
+    ]
+   ],
+   "14": [
+    [
+     "05 Algoritmalar #1",
+     "https://www.youtube.com/watch?v=RHtbOe3dLCc&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=13"
+    ],
+    [
+     "05 Algoritmalar #2",
+     "https://www.youtube.com/watch?v=DBWyENErWwo&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=14"
+    ]
+   ],
+   "15": [
+    [
+     "01 Veri Depolama #1 (bit, kapılar, Boolean)",
+     "https://www.youtube.com/watch?v=0ZXIx0A_eSY&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=1"
+    ],
+    [
+     "01 Veri Depolama #3 (2'ye tümleyen, ASCII)",
+     "https://www.youtube.com/watch?v=RAB6I8wzDkI&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=3"
+    ],
+    [
+     "02 Veri İşleme #1 (CPU, makine dili)",
+     "https://www.youtube.com/watch?v=ToWKCcA-Y4Q&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=6"
+    ],
+    [
+     "03 İşletim Sistemleri",
+     "https://www.youtube.com/watch?v=hany6tr18dE&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=8"
+    ],
+    [
+     "04 Ağ ve İnternet #1",
+     "https://www.youtube.com/watch?v=YW9OJtmFlog&list=PLGQMYWWwAmULbM5Xe8k85_PXfhuMPoECk&index=9"
+    ]
+   ]
+  },
+  "ENEN1001": {
+   "1": [],
+   "2": [
+    [
+     "Writing nasıl gelişir?",
+     "https://www.youtube.com/watch?v=bugt0Fnq41Y&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=1"
+    ],
+    [
+     "İngilizce Cümle Nasıl Kurulur?",
+     "https://www.youtube.com/watch?v=HDnRwdaZSnI&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=2"
+    ],
+    [
+     "Cümle Kurma Becerisi",
+     "https://www.youtube.com/watch?v=NJ14qDlQRZc&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=3"
+    ]
+   ],
+   "3": [
+    [
+     "İngilizce Cümle Nasıl Kurulur?",
+     "https://www.youtube.com/watch?v=HDnRwdaZSnI&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=2"
+    ],
+    [
+     "Cümle Kurma Becerisi",
+     "https://www.youtube.com/watch?v=NJ14qDlQRZc&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=3"
+    ],
+    [
+     "Basit Cümleleri Kompleks Cümlelere Çevirme",
+     "https://www.youtube.com/watch?v=67euB0KBnXM&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=26"
+    ]
+   ],
+   "4": [
+    [
+     "Essay Nasıl Yazılır – Adım Adım (34 dk)",
+     "https://www.youtube.com/watch?v=oCzjjcnjsWw&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=10"
+    ],
+    [
+     "Essay Çeşitleri",
+     "https://www.youtube.com/watch?v=9xl_xH2Hb08&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=21"
+    ]
+   ],
+   "5": [
+    [
+     "Process Essay Nedir",
+     "https://www.youtube.com/watch?v=ji7OIPBMsYk&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=13"
+    ],
+    [
+     "Essay Kontrol #2 – Process Essay",
+     "https://www.youtube.com/watch?v=6xc0pJiemtw&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=42"
+    ]
+   ],
+   "6": [
+    [
+     "Tekrardan Kurtulmak",
+     "https://www.youtube.com/watch?v=en-yvqxvJKI&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=25"
+    ],
+    [
+     "Essay Kalıpları Nasıl Kullanılır",
+     "https://www.youtube.com/watch?v=nnC2kbqsr-c&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=28"
+    ]
+   ],
+   "7": [
+    [
+     "Writing Sınavları için Tavsiyeler",
+     "https://www.youtube.com/watch?v=-5Qhgv-el1Q&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=38"
+    ],
+    [
+     "Gerçek Hayattan Writing Hataları",
+     "https://www.youtube.com/watch?v=g3ic7_QJlus&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=39"
+    ]
+   ],
+   "8": [
+    [
+     "Writing Sınavları için Tavsiyeler",
+     "https://www.youtube.com/watch?v=-5Qhgv-el1Q&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=38"
+    ]
+   ],
+   "9": [
+    [
+     "Cause Effect Essay Nedir",
+     "https://www.youtube.com/watch?v=cZP6MykQc1E&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=18"
+    ],
+    [
+     "Essay Kalıpları Nasıl Kullanılır",
+     "https://www.youtube.com/watch?v=nnC2kbqsr-c&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=28"
+    ]
+   ],
+   "10": [
+    [
+     "Bağlaçlar – Though",
+     "https://www.youtube.com/watch?v=2Z16tXQbZlw&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=29"
+    ],
+    [
+     "Basit Cümleleri Kompleks Cümlelere Çevirme",
+     "https://www.youtube.com/watch?v=67euB0KBnXM&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=26"
+    ]
+   ],
+   "11": [
+    [
+     "Problem Solution Essay Nedir",
+     "https://www.youtube.com/watch?v=0IWmgyl5m0I&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=14"
+    ],
+    [
+     "Problem Solution Essay Nasıl Yazılır (25 dk)",
+     "https://www.youtube.com/watch?v=8-q_TuyIaJk&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=30"
+    ]
+   ],
+   "12": [
+    [
+     "Compare Contrast Essay Nedir",
+     "https://www.youtube.com/watch?v=pMiW-OvNR9Q&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=19"
+    ],
+    [
+     "Writingde Neyi Yanlış Yapıyorum",
+     "https://www.youtube.com/watch?v=nO_F6-CEedE&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=27"
+    ]
+   ],
+   "13": [
+    [
+     "Essay Kontrol Örneği",
+     "https://www.youtube.com/watch?v=9ye6A7fphdM&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=37"
+    ],
+    [
+     "Essay Kontrol #1",
+     "https://www.youtube.com/watch?v=vAsDZ8IaYNM&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=41"
+    ]
+   ],
+   "14": [
+    [
+     "Contractions – Yazı Dilinde Kısaltmalar",
+     "https://www.youtube.com/watch?v=PJytEi-C06s&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=33"
+    ]
+   ],
+   "15": [
+    [
+     "Writing Sınavları için Tavsiyeler",
+     "https://www.youtube.com/watch?v=-5Qhgv-el1Q&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=38"
+    ],
+    [
+     "Gerçek Hayattan Writing Hataları",
+     "https://www.youtube.com/watch?v=g3ic7_QJlus&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=39"
+    ],
+    [
+     "Essay Kontrol Örneği",
+     "https://www.youtube.com/watch?v=9ye6A7fphdM&list=PLi35DK8T_m01J9O1bdc0EiMHvrhr23UL9&index=37"
+    ]
+   ]
+  }
+ },
+ "program_end": "2027-10-31",
+ "plan_start": "2026-10-23",
+ "plan_version": "2026-10-23-vize-kampi",
+ "vize_order": [
+  "MATH1001",
+  "PHYS1001",
+  "PHYS1002",
+  "CS1011",
+  "CS1001",
+  "ENEN1001"
+ ],
+ "reset_progress": "2026-10-23-vize-kampi"
+}

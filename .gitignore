@@ -1,0 +1,9 @@
+.env
+*.db
+__pycache__/
+*.pyc
+data/msal_cache.json
+logs/
+doctor.txt
+data/explainers/
+.venv/

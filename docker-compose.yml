@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: studyhub
+      POSTGRES_USER: studyhub
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U studyhub"], interval: 5s, retries: 10 }
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://studyhub:${DB_PASSWORD}@db:5432/studyhub
+      EXPLAINER_DIR: /data/explainers
+    volumes: ["workerdata:/data"]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: { db: { condition: service_healthy } }
+    command: sh -c "python -m app.seed && gunicorn -b 0.0.0.0:8000 -w 2 wsgi:app"
+  worker:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://studyhub:${DB_PASSWORD}@db:5432/studyhub
+      MSAL_CACHE: /data/msal_cache.json
+      EXPLAINER_DIR: /data/explainers
+    volumes: ["workerdata:/data"]
+    depends_on: { db: { condition: service_healthy } }
+    command: python -m worker.run
+volumes:
+  pgdata: {}
+  workerdata: {}
